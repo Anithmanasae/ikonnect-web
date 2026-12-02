@@ -13,7 +13,7 @@
   const db = app.firestore();
   window.hebballiSave = function (collection, data) {
     const doc = Object.assign({}, data, { createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-    if (collection === 'tourRequests') doc.status = 'new';
+    if (collection === 'tourRequests' || collection === 'orders') doc.status = 'new';
     return db.collection(collection).add(doc);
   };
 })();

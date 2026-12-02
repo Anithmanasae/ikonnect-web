@@ -30,6 +30,7 @@
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font:400 15.5px/1.65 var(--f-sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--paper)}
@@ -468,6 +469,96 @@ p{margin:0}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
+/* ---------- bag drawer ---------- */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(22,42,34,.42);opacity:0;transition:opacity .5s cubic-bezier(.2,.7,.2,1);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.scrim.on{opacity:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(440px,100%);display:flex;flex-direction:column;background:var(--paper);box-shadow:-30px 0 60px -40px rgba(0,0,0,.55);transform:translateX(102%);transition:transform .65s cubic-bezier(.76,0,.24,1);padding-top:env(safe-area-inset-top,0px)}
+.drawer.on{transform:none}
+.dr-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;border-bottom:1px solid var(--line)}
+.dr-head h2{font:400 28px/1 var(--f-serif)}
+.dr-head h2 span{margin-left:10px;font:400 13px var(--f-sans);color:var(--ink-3)}
+.dr-x{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px;background:none;border:0;cursor:pointer}
+.dr-ship{padding:16px 24px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink-2)}
+.dr-ship b{font-weight:500;color:var(--ink)}
+.dr-ship .bar{height:2px;margin-top:10px;background:var(--line);overflow:hidden}
+.dr-ship .bar i{display:block;height:100%;width:0;background:var(--brass);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.dr-list{flex:1;overflow-y:auto;margin:0;padding:0 24px;list-style:none;overscroll-behavior:contain}
+.line{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);animation:lineIn .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes lineIn{from{opacity:0;transform:translateX(16px)}}
+.line-ph{display:grid;place-items:center;aspect-ratio:4/5;background:radial-gradient(90% 70% at 50% 38%,#F9F8F4 0%,var(--tile) 72%)}
+.line-ph svg{width:72%;height:auto}
+.line h3{font:500 12px/1.4 var(--f-sans);letter-spacing:.16em;text-transform:uppercase}
+.line .roast{font:italic 400 14px/1.4 var(--f-serif);color:var(--ink-2)}
+.line select,.fld select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);border-radius:0;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2359605A' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);cursor:pointer}
+.line select{margin-top:8px;width:100%;max-width:190px;padding:7px 30px 7px 10px;font:400 13px var(--f-sans)}
+.qty{display:flex;align-items:center;width:max-content;margin-top:10px;border:1px solid var(--line);background:var(--white)}
+.qty button{width:34px;height:34px;background:none;border:0;cursor:pointer;font:400 17px/1 var(--f-sans)}
+.qty button:hover{background:var(--paper)}
+.qty output{min-width:26px;text-align:center;font:400 15px/1 var(--f-sans);font-variant-numeric:tabular-nums}
+.line-end{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:10px}
+.line-end .pr{font:400 17px/1 var(--f-serif);font-variant-numeric:tabular-nums}
+.rm{padding:4px 0;background:none;border:0;font-size:12px;letter-spacing:.06em;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rm:hover{color:var(--cherry)}
+.dr-foot{display:grid;gap:12px;padding:20px 24px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--white)}
+.sum-row{display:flex;justify-content:space-between;gap:16px;font-size:14.5px}
+.sum-row.big{font:400 22px/1.2 var(--f-serif)}
+.sum-note{font-size:12.5px;color:var(--ink-3)}
+.dr-foot .btn,.co-submit{justify-content:center;width:100%}
+.dr-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px 24px;text-align:center}
+.dr-empty p{font:italic 400 20px/1.4 var(--f-serif);color:var(--ink-2)}
+
+/* ---------- checkout ---------- */
+.view-page.enter{animation:pageIn .5s cubic-bezier(.2,.7,.2,1)}
+.co{padding-block:clamp(36px,5vw,64px) clamp(72px,8vw,120px)}
+.co-back{display:inline-flex;align-items:center;gap:8px;font:500 11px/1 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
+.co-back:hover{color:var(--ink)}
+.co-title{margin:18px 0 clamp(28px,4vw,44px);font:300 clamp(2.4rem,4.4vw,3.6rem)/1.05 var(--f-serif);letter-spacing:-.015em}
+.co-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:start}
+.co-form{display:flex;flex-direction:column;gap:36px}
+.co-form fieldset{display:grid;gap:14px;min-width:0;margin:0;padding:0;border:0}
+.co-form legend{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:0;font:400 24px/1.2 var(--f-serif)}
+.co-form legend b{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--brass);border-radius:50%;font:500 12px/1 var(--f-sans);color:var(--brass)}
+.bk-row3{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:12px}
+.fld select{width:100%;padding:13px 34px 13px 14px;font:400 15px var(--f-sans)}
+.fld textarea{width:100%;min-height:84px;padding:13px 14px;border:1px solid var(--line);border-radius:0;background:var(--white);font:400 15px/1.5 var(--f-sans);color:var(--ink);resize:vertical}
+.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest)}
+.fld .opt-l{text-transform:none;letter-spacing:0;font-weight:400}
+.fld.bad input,.fld.bad select{border-color:var(--cherry);box-shadow:inset 0 0 0 1px var(--cherry)}
+.co-help{font-size:14px;color:var(--ink-2);max-width:54ch}
+.pay{position:relative;display:grid;gap:10px}
+.pay .chip{flex-direction:row;align-items:flex-start;gap:14px}
+.pay .chip b{display:block;font:500 15px/1.3 var(--f-sans)}
+.pay .chip small{display:block;margin-top:3px;font:italic 400 14px/1.45 var(--f-serif)}
+.pay .chip .i{margin-top:1px;color:var(--brass)}
+.co-sum{position:sticky;top:120px;padding:clamp(22px,2.6vw,32px);background:var(--white);border:1px solid var(--line)}
+.co-sum h2{margin-bottom:6px;font:400 24px/1.2 var(--f-serif)}
+.co-sum ul{margin:0 0 18px;padding:0;list-style:none}
+.co-sum li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.co-sum li .line-ph{position:relative}
+.co-sum li .line-ph em{position:absolute;top:-7px;right:-7px;display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--forest);color:var(--cream);font:500 11px/1 var(--f-sans);font-style:normal}
+.co-sum li b{display:block;font:500 11.5px/1.4 var(--f-sans);letter-spacing:.14em;text-transform:uppercase}
+.co-sum li small{font:italic 400 13.5px/1.4 var(--f-serif);color:var(--ink-2)}
+.co-sum li span{font:400 16px/1 var(--f-serif);font-variant-numeric:tabular-nums}
+.co-sum .sum-row{padding:6px 0}
+.co-sum .sum-row.big{margin-top:8px;padding-top:14px;border-top:1px solid var(--line)}
+.co-sum .sum-note{margin-top:12px}
+.co-done{max-width:640px;margin-inline:auto;text-align:center;outline:none}
+.co-done .tick{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 26px;border:1px solid var(--brass);border-radius:50%;color:var(--brass)}
+.co-done .tick .i{width:30px;height:30px}
+.co-done .tick path,.co-done .tick polyline{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .9s .25s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.co-done h2{font:300 clamp(2.2rem,4vw,3.2rem)/1.08 var(--f-serif);letter-spacing:-.015em}
+.co-done .ref{display:inline-block;margin:18px 0 6px;padding:10px 18px;border:1px solid var(--line);background:var(--white);font:500 13px/1 var(--f-sans);letter-spacing:.2em}
+.co-done ol{display:grid;gap:14px;margin:34px 0;padding:0;list-style:none;text-align:left;counter-reset:s}
+.co-done ol li{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:18px 20px;background:var(--white);border:1px solid var(--line);counter-increment:s;font-size:15px;color:var(--ink-2)}
+.co-done ol li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--forest);color:var(--cream);font:500 12px/1 var(--f-sans)}
+.co-done ol b{color:var(--ink);font-weight:500}
+.co-done .ctas{justify-content:center}
+.co-empty{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.co-empty p{font:italic 400 20px/1.4 var(--f-serif);color:var(--ink-2)}
+@media (max-width:900px){.co-grid{grid-template-columns:1fr}.co-sum{position:static;order:-1}}
+@media (max-width:560px){.bk-row3{grid-template-columns:1fr 1fr}.bk-row3 .fld:first-child{grid-column:1/-1}.co-form .bk-row{grid-template-columns:1fr}}
+
 /* ---------- motion: loading screen, entrances, scroll reveals, parallax ---------- */
 :root{--ease:cubic-bezier(.2,.7,.2,1);--ease-io:cubic-bezier(.76,0,.24,1)}
 .pre{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(80% 60% at 50% 45%,#24443A 0%,var(--forest-deep) 70%);color:var(--cream);transition:transform 1s var(--ease-io);animation:preSafety .01s 4.5s forwards}
@@ -895,6 +986,62 @@ p{margin:0}
     </div>
   </section>
 </main>
+<main id="checkout" class="view-page" hidden aria-labelledby="coTitle">
+  <section class="co">
+    <div class="wrap">
+      <a class="co-back" href="#shop"><svg class="i"><use href="#i-back"/></svg> Continue shopping</a>
+      <h1 class="co-title" id="coTitle">Checkout</h1>
+      <div class="co-empty" id="coEmpty" hidden><p>Your bag is empty.</p><a class="btn btn-forest" href="#shop">Shop coffee <svg class="i"><use href="#i-arrow"/></svg></a></div>
+      <div class="co-grid" id="coGrid">
+        <form class="co-form" id="coForm" novalidate>
+          <fieldset>
+            <legend><b>1</b>Contact</legend>
+            <div class="bk-row">
+              <div class="fld"><label for="cName">Full name</label><input id="cName" autocomplete="name" maxlength="80"></div>
+              <div class="fld"><label for="cPhone">Phone number</label><input id="cPhone" type="tel" autocomplete="tel" placeholder="+91" maxlength="20"></div>
+            </div>
+            <div class="fld"><label for="cEmail">Email <span class="opt-l">(optional, for order updates)</span></label><input id="cEmail" type="email" autocomplete="email" maxlength="120"></div>
+          </fieldset>
+          <fieldset>
+            <legend><b>2</b>Delivery address</legend>
+            <div class="fld"><label for="cLine1">House, flat and street</label><input id="cLine1" autocomplete="address-line1" maxlength="160"></div>
+            <div class="fld"><label for="cLine2">Area and landmark <span class="opt-l">(optional)</span></label><input id="cLine2" autocomplete="address-line2" maxlength="160"></div>
+            <div class="bk-row3">
+              <div class="fld"><label for="cCity">City</label><input id="cCity" autocomplete="address-level2" maxlength="60"></div>
+              <div class="fld"><label for="cState">State</label><select id="cState" autocomplete="address-level1"><option>Karnataka</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option></select></div>
+              <div class="fld"><label for="cPin">PIN code</label><input id="cPin" inputmode="numeric" autocomplete="postal-code" maxlength="6"></div>
+            </div>
+            <div class="fld"><label for="cNotes">Delivery notes <span class="opt-l">(optional)</span></label><textarea id="cNotes" maxlength="300" placeholder="Gate code, best time to call, anything we should know"></textarea></div>
+          </fieldset>
+          <fieldset>
+            <legend><b>3</b>Payment</legend>
+            <p class="co-help">Nothing is charged on this website. We call you to confirm the order, then you pay the way you choose below.</p>
+            <div class="pay">
+              <input class="opt-in" type="radio" name="pay" id="payUpi" value="upi-on-call" checked>
+              <label class="chip" for="payUpi"><svg class="i"><use href="#i-check"/></svg><span><b>UPI or bank transfer</b><small>We call to confirm and share our UPI ID. Your coffee ships once payment arrives.</small></span></label>
+              <input class="opt-in" type="radio" name="pay" id="payCod" value="cod">
+              <label class="chip" for="payCod"><svg class="i"><use href="#i-check"/></svg><span><b>Cash on delivery</b><small>Pay the courier when your coffee arrives.</small></span></label>
+            </div>
+          </fieldset>
+          <div>
+            <button class="btn btn-forest co-submit" type="submit">Place order <span id="coBtnTotal"></span><svg class="i"><use href="#i-arrow"/></svg></button>
+            <p class="bk-msg" id="coMsg" role="status" aria-live="polite" style="margin-top:14px"></p>
+          </div>
+        </form>
+        <aside class="co-sum" aria-labelledby="sumTitle">
+          <h2 id="sumTitle">Your order</h2>
+          <ul id="coItems"></ul>
+          <div class="sum-row"><span>Subtotal</span><span id="coSub"></span></div>
+          <div class="sum-row"><span>Shipping</span><span id="coShip"></span></div>
+          <div class="sum-row big"><span>Total</span><span id="coTotal"></span></div>
+          <p class="sum-note" id="coNote"></p>
+        </aside>
+      </div>
+      <div class="co-done" id="coDone" tabindex="-1" hidden></div>
+    </div>
+  </section>
+</main>
+
 
 <footer class="ftr" id="contact">
   <div class="wrap">
@@ -939,6 +1086,11 @@ p{margin:0}
   </div>
 </footer>
 
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle" hidden>
+  <div class="dr-head"><h2 id="drTitle">Your bag<span id="drCount"></span></h2><button class="dr-x" id="drClose" aria-label="Close bag"><svg class="i"><use href="#i-close"/></svg></button></div>
+  <div id="drBody"></div>
+</aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1078,11 +1230,11 @@ p{margin:0}
   }).join('');
   $('#products').addEventListener('click', e => {
     const b = e.target.closest('.buy'); if (!b) return;
-    addToBag(byId[b.closest('.card').dataset.id].name);
+    addToBag(b.closest('.card').dataset.id);
   });
 
-  /* ---------- bag + toast ---------- */
-  let count = 0, tt;
+  /* ---------- bag, drawer and checkout ---------- */
+  let tt;
   const cc = $('#cartCount'), toastEl = $('#toast');
   function toast(msg) {
     toastEl.textContent = msg;
@@ -1090,14 +1242,197 @@ p{margin:0}
     clearTimeout(tt);
     tt = setTimeout(() => toastEl.classList.remove('show'), 2800);
   }
-  function addToBag(name) {
-    count++;
-    cc.textContent = count; cc.hidden = false;
-    cc.classList.remove('pop'); void cc.offsetWidth; cc.classList.add('pop');
-    $('#cartBtn').setAttribute('aria-label', `Bag, ${count} item${count > 1 ? 's' : ''}`);
-    toast(`Added ${name} to your bag`);
+  const FREE_SHIP = 999;
+  const GRINDS = ['Whole bean', 'Filter (South Indian)', 'Pour-over', 'French press', 'Espresso', 'Moka pot'];
+  let bag = [];
+  try { bag = (JSON.parse(localStorage.getItem('hb-bag')) || []).filter(l => byId[l.id] && GRINDS.includes(l.grind) && l.qty > 0); } catch (e) { bag = []; }
+  const save = () => { try { localStorage.setItem('hb-bag', JSON.stringify(bag)); } catch (e) {} };
+  const bagCount = () => bag.reduce((n, l) => n + l.qty, 0);
+  const subtotal = () => bag.reduce((n, l) => n + l.qty * byId[l.id].price, 0);
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function syncBadge(pop) {
+    const n = bagCount();
+    cc.textContent = n; cc.hidden = !n;
+    if (pop) { cc.classList.remove('pop'); void cc.offsetWidth; cc.classList.add('pop'); }
+    $('#cartBtn').setAttribute('aria-label', n ? `Bag, ${n} item${n > 1 ? 's' : ''}` : 'Bag, empty');
   }
-  $('#cartBtn').addEventListener('click', () => toast(count ? `${count} item${count > 1 ? 's' : ''} in your bag. Checkout comes with the full build.` : 'Your bag is empty.'));
+  function addToBag(id, grind = id === 'kaapi' ? 'Filter (South Indian)' : 'Whole bean') {
+    const l = bag.find(x => x.id === id && x.grind === grind);
+    if (l) l.qty = Math.min(l.qty + 1, 20); else bag.push({ id, grind, qty: 1 });
+    save(); syncBadge(true); renderBag();
+    openBag();
+  }
+
+  const drawer = $('#drawer'), scrim = $('#scrim'), drBody = $('#drBody');
+  let lastFocus = null;
+  function openBag() {
+    if (!drawer.hidden && drawer.classList.contains('on')) return;
+    lastFocus = document.activeElement;
+    renderBag();
+    drawer.hidden = scrim.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => { drawer.classList.add('on'); scrim.classList.add('on'); }));
+    document.documentElement.style.overflow = 'hidden';
+    setTimeout(() => $('#drClose').focus({ preventScroll: true }), 60);
+  }
+  function closeBag() {
+    if (drawer.hidden) return;
+    drawer.classList.remove('on'); scrim.classList.remove('on');
+    document.documentElement.style.overflow = '';
+    setTimeout(() => { if (!drawer.classList.contains('on')) drawer.hidden = scrim.hidden = true; }, 650);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  $('#cartBtn').addEventListener('click', openBag);
+  $('#drClose').addEventListener('click', closeBag);
+  scrim.addEventListener('click', closeBag);
+  document.addEventListener('keydown', e => {
+    if (drawer.hidden) return;
+    if (e.key === 'Escape') closeBag();
+    if (e.key === 'Tab') {
+      const f = $$('button, a[href], select', drawer).filter(x => !x.disabled && x.offsetParent);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  function shipLine(sub) {
+    const left = FREE_SHIP - sub;
+    return left > 0 ? `Add <b>${fmt(left)}</b> more for complimentary shipping.` : '<b>Your order ships free.</b>';
+  }
+  function renderBag() {
+    const n = bagCount(), sub = subtotal();
+    $('#drCount').textContent = n ? `${n} item${n > 1 ? 's' : ''}` : '';
+    if (!n) {
+      drBody.className = 'dr-empty';
+      drBody.innerHTML = `<p>Your bag is empty.</p><a class="btn btn-forest" href="#shop" data-close>Shop coffee <svg class="i"><use href="#i-arrow"/></svg></a>`;
+      return;
+    }
+    drBody.className = '';
+    drBody.style.cssText = 'display:flex;flex-direction:column;flex:1;min-height:0';
+    drBody.innerHTML = `
+      <div class="dr-ship">${shipLine(sub)}<div class="bar"><i style="width:${Math.min(100, sub / FREE_SHIP * 100)}%"></i></div></div>
+      <ul class="dr-list">${bag.map((l, i) => { const p = byId[l.id]; return `
+        <li class="line" data-i="${i}">
+          <div class="line-ph">${pouch(p, 'aria-hidden="true"')}</div>
+          <div>
+            <h3>${p.name}</h3>
+            <p class="roast">${p.roast} · 250 g</p>
+            <label class="sr" for="g${i}">Grind for ${p.name}</label>
+            <select id="g${i}" data-act="grind">${GRINDS.map(g => `<option${g === l.grind ? ' selected' : ''}>${g}</option>`).join('')}</select>
+            <div class="qty"><button type="button" data-act="dec" aria-label="One less ${p.name}">−</button><output aria-live="polite">${l.qty}</output><button type="button" data-act="inc" aria-label="One more ${p.name}"${l.qty >= 20 ? ' disabled' : ''}>+</button></div>
+          </div>
+          <div class="line-end"><span class="pr">${fmt(p.price * l.qty)}</span><button type="button" class="rm" data-act="rm">Remove</button></div>
+        </li>`; }).join('')}</ul>
+      <div class="dr-foot">
+        <div class="sum-row big"><span>Subtotal</span><span>${fmt(sub)}</span></div>
+        <p class="sum-note">${sub >= FREE_SHIP ? 'Shipping is on us.' : 'Shipping is confirmed when we call.'} No payment is taken online.</p>
+        <a class="btn btn-forest" href="#checkout" data-close>Checkout <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>`;
+  }
+  drBody.addEventListener('click', e => {
+    if (e.target.closest('[data-close]')) { closeBag(); return; }
+    const b = e.target.closest('[data-act]'); if (!b || b.tagName === 'SELECT') return;
+    const i = +b.closest('.line').dataset.i, l = bag[i];
+    if (b.dataset.act === 'inc') l.qty = Math.min(20, l.qty + 1);
+    if (b.dataset.act === 'dec') l.qty--;
+    if (b.dataset.act === 'rm' || l.qty < 1) bag.splice(i, 1);
+    save(); syncBadge(false); renderBag();
+    const again = $(`.line[data-i="${Math.min(i, bag.length - 1)}"] [data-act="${b.dataset.act}"]`, drBody);
+    (again || $('#drClose')).focus({ preventScroll: true });
+  });
+  drBody.addEventListener('change', e => {
+    if (e.target.dataset.act !== 'grind') return;
+    const i = +e.target.closest('.line').dataset.i, l = bag[i], g = e.target.value;
+    const twin = bag.findIndex((x, j) => j !== i && x.id === l.id && x.grind === g);
+    if (twin > -1) { bag[twin].qty = Math.min(20, bag[twin].qty + l.qty); bag.splice(i, 1); renderBag(); } else l.grind = g;
+    save(); syncBadge(false);
+  });
+
+  /* checkout page */
+  function renderCheckout() {
+    const n = bagCount(), sub = subtotal();
+    const done = !$('#coDone').hidden;
+    if (done) return;
+    $('#coEmpty').hidden = !!n; $('#coGrid').hidden = !n;
+    if (!n) return;
+    $('#coItems').innerHTML = bag.map(l => { const p = byId[l.id]; return `<li><div class="line-ph">${pouch(p, 'aria-hidden="true"')}<em>${l.qty}</em></div><div><b>${p.name}</b><small>${esc(l.grind)}</small></div><span>${fmt(p.price * l.qty)}</span></li>`; }).join('');
+    $('#coSub').textContent = fmt(sub);
+    $('#coShip').textContent = sub >= FREE_SHIP ? 'Free' : 'Confirmed on call';
+    $('#coTotal').textContent = fmt(sub) + (sub >= FREE_SHIP ? '' : ' + shipping');
+    $('#coBtnTotal').textContent = '· ' + fmt(sub);
+    $('#coNote').innerHTML = sub >= FREE_SHIP ? 'Complimentary shipping applies to this order.' : `Orders above ${fmt(FREE_SHIP)} ship free. ${shipLine(sub).replace(/<\/?b>/g, '')}`;
+  }
+  const coForm = $('#coForm'), coMsg = $('#coMsg');
+  const val = id => $('#' + id).value.trim();
+  function need(id, ok, msg) {
+    const f = $('#' + id).closest('.fld'); f.classList.toggle('bad', !ok);
+    if (!ok && !need.first) { need.first = { id, msg }; }
+    return ok;
+  }
+  coForm.addEventListener('input', e => { const f = e.target.closest('.fld'); if (f) f.classList.remove('bad'); });
+  coForm.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!bagCount()) { renderCheckout(); return; }
+    need.first = null;
+    need('cName', val('cName').length > 0, 'Add your name.');
+    need('cPhone', val('cPhone').replace(/\D/g, '').length >= 10, 'Add a phone number with at least 10 digits, so we can call to confirm.');
+    need('cEmail', !val('cEmail') || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('cEmail')), 'Check the email address, or leave it empty.');
+    need('cLine1', val('cLine1').length > 0, 'Add your house, flat and street.');
+    need('cCity', val('cCity').length > 0, 'Add your city.');
+    need('cPin', /^[1-9][0-9]{5}$/.test(val('cPin')), 'Add a 6-digit PIN code.');
+    if (need.first) { coMsg.textContent = need.first.msg; $('#' + need.first.id).focus(); return; }
+
+    const sub = subtotal();
+    const d = new Date(), ref = 'HB-' + String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    const order = {
+      ref,
+      items: bag.map(l => ({ id: l.id, name: byId[l.id].name, grind: l.grind, qty: l.qty, price: byId[l.id].price })),
+      itemCount: bagCount(), subtotal: sub,
+      shipping: sub >= FREE_SHIP ? 'free' : 'on-call',
+      payment: coForm.querySelector('input[name="pay"]:checked').value,
+      customer: { name: val('cName'), phone: val('cPhone'), email: val('cEmail') },
+      address: { line1: val('cLine1'), line2: val('cLine2'), city: val('cCity'), state: val('cState'), pin: val('cPin'), notes: val('cNotes') }
+    };
+    const btn = coForm.querySelector('.co-submit');
+    const finish = () => {
+      const pay = order.payment === 'cod' ? 'cash on delivery' : 'UPI or bank transfer';
+      $('#coDone').innerHTML = `
+        <div class="tick"><svg class="i" viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h2>Thank you, ${esc(order.customer.name.split(' ')[0])}.<br><em>Your order is in.</em></h2>
+        <p class="ref">ORDER ${ref}</p>
+        <p class="sum-note">${order.itemCount} item${order.itemCount > 1 ? 's' : ''} · ${fmt(sub)}${order.shipping === 'free' ? ' · free shipping' : ' + shipping'} · ${pay}</p>
+        <ol>
+          <li><span><b>We call you within a day</b> on ${esc(order.customer.phone)} to confirm your order${order.shipping === 'free' ? '' : ' and the shipping charge'}.</span></li>
+          <li><span>${order.payment === 'cod' ? '<b>We roast your coffee</b> and send it to ' + esc(order.address.city) + '.' : '<b>You pay by UPI or bank transfer</b> using the details we share on the call.'}</span></li>
+          <li><span>${order.payment === 'cod' ? '<b>You pay the courier</b> when it arrives.' : '<b>We roast and ship</b> to ' + esc(order.address.city) + ', usually within 72 hours.'}</span></li>
+        </ol>
+        <p class="sum-note" style="margin-bottom:28px">Questions? Call <a href="tel:+918618491951" style="text-decoration:underline">+91 86184 91951</a> and mention your order number.</p>
+        <div class="ctas"><a class="btn btn-forest" href="#shop">Continue shopping <svg class="i"><use href="#i-arrow"/></svg></a><a class="tlink" href="#plantation-tour">Visit the estate <svg class="i"><use href="#i-arrow"/></svg></a></div>`;
+      bag = []; save(); syncBadge(false); renderBag();
+      coForm.reset(); coMsg.textContent = ''; btn.disabled = false;
+      $('#coGrid').hidden = true; $('.co-title').hidden = true; $('.co-back').hidden = true;
+      $('#coDone').hidden = false;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      $('#coDone').focus({ preventScroll: true });
+    };
+    if (typeof window.hebballiSave === 'function') {
+      btn.disabled = true; coMsg.textContent = 'Placing your order…';
+      window.hebballiSave('orders', order).then(finish).catch(() => {
+        btn.disabled = false;
+        coMsg.textContent = "Sorry, your order didn't go through. Please try again, or call +91 86184 91951.";
+      });
+    } else {
+      finish();
+    }
+  });
+  function resetCheckout() {
+    if ($('#coDone').hidden) return;
+    $('#coDone').hidden = true; $('#coDone').innerHTML = '';
+    $('.co-title').hidden = false; $('.co-back').hidden = false;
+  }
+  syncBadge(false);
+
   $$('[data-soon]').forEach(b => b.addEventListener('click', () => toast(`${b.dataset.soon} comes with the full build.`)));
 
   /* ---------- header menus ---------- */
@@ -1189,7 +1524,7 @@ p{margin:0}
           </div>
         </div>
       </div>`;
-    $('#qAdd').addEventListener('click', () => addToBag(best.name));
+    $('#qAdd').addEventListener('click', () => addToBag(best.id));
     $('#qRestart').addEventListener('click', () => { qi = 0; Object.keys(ans).forEach(k => delete ans[k]); renderQ(true); });
     $('#qResTitle').focus({ preventScroll: true });
   }
@@ -1230,18 +1565,21 @@ p{margin:0}
     upd();
   }
 
-  /* ---------- views: the homepage, and the plantation tour page ---------- */
-  const homeV = $('#home'), tourV = $('#plantation-tour');
+  /* ---------- views: the homepage, the plantation tour page and checkout ---------- */
+  const homeV = $('#home'), tourV = $('#plantation-tour'), coV = $('#checkout'), VIEWS = [homeV, tourV, coV];
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
     const el = h ? document.getElementById(h) : null;
-    const onTour = h === 'plantation-tour' || (el && tourV.contains(el));
-    const wasTour = !tourV.hidden;
-    homeV.hidden = onTour;
-    tourV.hidden = !onTour;
-    if (onTour && !wasTour) { tourV.classList.remove('enter'); void tourV.offsetWidth; tourV.classList.add('enter'); }
-    if (h === 'plantation-tour') window.scrollTo({ top: 0, behavior: 'instant' });
-    else if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: wasTour === onTour ? 'smooth' : 'instant', block: 'start' }));
+    const view = (h === 'checkout' || (el && coV.contains(el))) ? coV : (h === 'plantation-tour' || (el && tourV.contains(el))) ? tourV : homeV;
+    const prev = VIEWS.find(v => !v.hidden) || homeV;
+    if (view !== coV) resetCheckout();
+    VIEWS.forEach(v => { v.hidden = v !== view; });
+    if (view !== homeV && view !== prev) { view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter'); }
+    if (view === coV) renderCheckout();
+    closeBag();
+    if (h === 'plantation-tour' || h === 'checkout') window.scrollTo({ top: 0, behavior: 'instant' });
+    else if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: prev === view ? 'smooth' : 'instant', block: 'start' }));
+    else if (prev !== view) window.scrollTo({ top: 0, behavior: 'instant' });
     setOver();
   }
   window.addEventListener('hashchange', route);

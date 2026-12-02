@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Hebballi Estate. Visitors can only SEND tour requests and newsletter sign-ups.
+// Hebballi Estate. Visitors can only SEND tour requests, orders and newsletter sign-ups.
 // Only estate staff (a document with their user ID in /admins) can read them.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -18,6 +18,34 @@ service cloud.firestore {
         && request.resource.data.people is int && request.resource.data.people >= 1 && request.resource.data.people <= 30
         && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
         && request.resource.data.phone is string && request.resource.data.phone.size() >= 10 && request.resource.data.phone.size() <= 20
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Coffee orders from the website. Payment is offline: staff call to confirm before anything ships,
+    // so prices are checked by a person on that call.
+    match /orders/{orderId} {
+      allow create: if request.resource.data.keys().hasOnly(['ref', 'items', 'itemCount', 'subtotal', 'shipping', 'payment', 'customer', 'address', 'status', 'createdAt'])
+        && request.resource.data.ref is string && request.resource.data.ref.size() >= 6 && request.resource.data.ref.size() <= 20
+        && request.resource.data.items is list && request.resource.data.items.size() >= 1 && request.resource.data.items.size() <= 20
+        && request.resource.data.itemCount is int && request.resource.data.itemCount >= 1 && request.resource.data.itemCount <= 400
+        && request.resource.data.subtotal is int && request.resource.data.subtotal > 0 && request.resource.data.subtotal <= 500000
+        && request.resource.data.shipping in ['free', 'on-call']
+        && request.resource.data.payment in ['upi-on-call', 'cod']
+        && request.resource.data.customer is map
+        && request.resource.data.customer.keys().hasOnly(['name', 'phone', 'email'])
+        && request.resource.data.customer.name is string && request.resource.data.customer.name.size() > 0 && request.resource.data.customer.name.size() <= 80
+        && request.resource.data.customer.phone is string && request.resource.data.customer.phone.size() >= 10 && request.resource.data.customer.phone.size() <= 20
+        && request.resource.data.customer.email is string && request.resource.data.customer.email.size() <= 120
+        && request.resource.data.address is map
+        && request.resource.data.address.keys().hasOnly(['line1', 'line2', 'city', 'state', 'pin', 'notes'])
+        && request.resource.data.address.line1 is string && request.resource.data.address.line1.size() > 0 && request.resource.data.address.line1.size() <= 160
+        && request.resource.data.address.line2 is string && request.resource.data.address.line2.size() <= 160
+        && request.resource.data.address.city is string && request.resource.data.address.city.size() > 0 && request.resource.data.address.city.size() <= 60
+        && request.resource.data.address.state is string && request.resource.data.address.state.size() > 0 && request.resource.data.address.state.size() <= 60
+        && request.resource.data.address.pin is string && request.resource.data.address.pin.matches('^[1-9][0-9]{5}$')
+        && request.resource.data.address.notes is string && request.resource.data.address.notes.size() <= 300
         && request.resource.data.status == 'new'
         && request.resource.data.createdAt == request.time;
       allow read, update, delete: if isAdmin();
