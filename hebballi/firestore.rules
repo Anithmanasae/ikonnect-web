@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// Hebballi Estate. Visitors can only SEND tour requests and newsletter sign-ups.
+// Only estate staff (a document with their user ID in /admins) can read them.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Plantation tour booking requests from the website
+    match /tourRequests/{requestId} {
+      allow create: if request.resource.data.keys().hasOnly(['date', 'slot', 'people', 'name', 'phone', 'status', 'createdAt'])
+        && request.resource.data.date is string && request.resource.data.date.size() == 10
+        && request.resource.data.slot in ['6:00 – 7:15 am', '7:15 – 8:15 am', '8:15 – 9:15 am', '10:00 – 11:30 am', '11:30 am – 1:00 pm', '1:00 – 2:30 pm', '2:30 – 4:00 pm', '4:00 – 5:15 pm', '5:15 – 6:30 pm']
+        && request.resource.data.people is int && request.resource.data.people >= 1 && request.resource.data.people <= 30
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
+        && request.resource.data.phone is string && request.resource.data.phone.size() >= 10 && request.resource.data.phone.size() <= 20
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Newsletter sign-ups
+    match /newsletter/{signupId} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'createdAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 120
+        && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+    }
+
+    // Staff list: added by hand in the Firebase console. Nobody can write it from the site.
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Everything else is closed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

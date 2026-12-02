@@ -1,0 +1,1167 @@
+<title>Hebballi Coffee Estate</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Marcellus&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap">
+<style>
+/* Layout: a quiet estate storefront. Photo-led split hero, then "shelves" (a narrow intro column beside a product grid),
+   broken by three flat colour bands: the micro-lot, the quiz and the footer. One light look, set deliberately. */
+:root{
+  --hdr-h:96px;
+  --paper:#FBFAF7; --white:#FFFFFF; --tile:#F1EFEA; --stone:#E8E3D9; --line:#E4E0D7;
+  --ink:#1D2621; --ink-2:#59605A; --ink-3:#878C86;
+  --forest:#1F3A2F; --forest-deep:#162A22; --cherry:#7A1E2A; --brass:#C4A26B; --cream:#F3EEE3;
+  --f-serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --f-sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --f-mark:"Marcellus","Newsreader",Georgia,serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 15.5px/1.65 var(--f-sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--paper)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:1.5px solid var(--brass);outline-offset:3px}
+h1,h2,h3,h4{text-wrap:balance;margin:0;font-weight:400}
+p{margin:0}
+.wrap{max-width:1320px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:760px){.wrap{padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
+.sec{padding-block:clamp(72px,8vw,120px);scroll-margin-top:96px}
+.label{font:500 11px/1.3 var(--f-sans);letter-spacing:.24em;text-transform:uppercase}
+.i{width:20px;height:20px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;font:500 11.5px/1 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;border:1px solid transparent;border-radius:2px;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+.btn .i{width:16px;height:16px;transition:transform .25s}
+.btn:hover .i{transform:translateX(3px)}
+.btn-brass{background:var(--brass);color:var(--forest-deep)}
+.btn-brass:hover{background:#D4B582}
+.btn-forest{background:var(--forest);color:var(--cream)}
+.btn-forest:hover{background:var(--forest-deep)}
+.btn-cream{background:var(--cream);color:var(--cherry)}
+.btn-cream:hover{background:#fff}
+.tlink{display:inline-flex;align-items:center;gap:10px;font:500 11.5px/1 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid currentColor;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer}
+.tlink .i{width:14px;height:14px;transition:transform .25s}
+.tlink:hover .i{transform:translateX(3px)}
+
+/* announcement + header */
+.announce{background:var(--forest-deep);color:var(--cream);text-align:center;padding:10px 16px;font:400 10.5px/1.4 var(--f-sans);letter-spacing:.22em;text-transform:uppercase}
+.announce i{font-style:normal;opacity:.45;margin:0 1em}
+@media (max-width:620px){.announce .opt{display:none}}
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;color:var(--ink);background:var(--white);border-bottom:1px solid var(--line);transition:background-color .35s,border-color .35s,color .35s}
+.hdr.over{color:var(--cream);background:transparent;border-bottom-color:rgba(243,238,227,.18)}
+.hdr.over .logo b{color:var(--cream)}
+.hdr.over .logo small{color:rgba(243,238,227,.72)}
+.hdr.over .logo svg{color:var(--brass);width:38px;height:38px}
+.hdr.over .logo b,.hdr.over .logo small{display:none}
+.hdr.over .ib:hover{background:rgba(243,238,227,.12)}
+.hdr-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:var(--hdr-h);gap:16px}
+.nav{display:flex;align-items:center;gap:32px}
+.nav-r{justify-content:flex-end}
+.nl{position:relative;display:inline-flex;align-items:center;gap:6px;padding:8px 0;background:none;border:0;cursor:pointer;font:400 11.5px/1 var(--f-sans);letter-spacing:.2em;text-transform:uppercase}
+.nl::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nl:hover::after{transform:scaleX(1)}
+.nl .i{width:10px;height:10px}
+.logo{display:flex;flex-direction:column;align-items:center;gap:7px}
+.logo svg{width:34px;height:34px;color:var(--forest)}
+.logo-img{height:76px;width:auto;transition:transform .3s}
+.logo:hover .logo-img{transform:scale(1.04)}
+.logo b{font:400 22px/1 var(--f-mark);letter-spacing:.28em;padding-left:.28em;color:var(--ink);transition:color .35s}
+.logo small{font:500 8.5px/1 var(--f-sans);letter-spacing:.5em;padding-left:.5em;text-transform:uppercase;color:var(--ink-2)}
+.icons{display:flex;gap:2px;margin-left:6px}
+.ib{position:relative;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:none;border:0;cursor:pointer}
+.ib:hover{background:var(--tile)}
+.ib .i{width:19px;height:19px}
+.count{position:absolute;top:2px;right:-1px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--cherry);color:#fff;font:500 10px/17px var(--f-sans);text-align:center}
+.count.pop{animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.3)}}
+.dd{position:relative}
+.dd-menu{display:none;position:absolute;top:100%;left:-22px;min-width:200px;margin:0;padding:12px 0;list-style:none;background:var(--white);border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(29,38,33,.35)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{display:block}
+.dd-menu a{display:block;padding:9px 22px;font:400 11px/1.3 var(--f-sans);letter-spacing:.2em;text-transform:uppercase}
+.dd-menu a:hover{background:var(--paper)}
+.menu-btn{display:none}
+.mnav{border-top:1px solid var(--line);padding-block:8px 28px}
+.mnav a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font:400 1.5rem/1.2 var(--f-serif)}
+@media (max-width:1060px){
+  .nav .nl,.nav .dd{display:none}
+  :root{--hdr-h:78px}
+  .menu-btn{display:grid}
+  .logo svg{width:28px;height:28px}
+  .logo-img{height:60px}
+  .logo b{font-size:19px}
+}
+@media (max-width:400px){.acct{display:none}}
+
+/* hero: the estate seen through the wordmark. The word measures 4.36em wide in Marcellus (incl. .02em tracking), so its size is set from the space it has. */
+.hero{position:relative;overflow:hidden;margin-top:calc(-1 * var(--hdr-h) - 1px);padding-top:var(--hdr-h);color:var(--cream);background:radial-gradient(90% 70% at 50% 30%,#24443A 0%,var(--forest) 50%,#142620 100%)}
+.hero-inner{display:flex;flex-direction:column;align-items:center;padding-block:clamp(44px,5vw,64px) clamp(64px,7vw,104px)}
+.hero-kicker{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--brass);letter-spacing:.42em;text-align:center}
+.hero-kicker span{width:48px;height:1px;background:var(--brass);flex:none}
+.hero-kicker i{font-style:normal}
+.hero-kicker b{font-weight:inherit}
+.hero h1{width:100%;margin-top:clamp(10px,1.4vw,20px);text-align:center;white-space:nowrap;font-family:var(--f-mark);font-weight:400;line-height:.92;font-size:min(calc((100vw - 120px) / 4.37),276px);letter-spacing:.02em;padding-left:.02em;background:url(photos/hero-hills.webp) 50% 40% / cover no-repeat;-webkit-text-stroke:1px rgba(196,162,107,.6);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:pan 18s ease-in-out infinite alternate}
+@keyframes pan{from{background-position:50% 28%}to{background-position:50% 58%}}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){.hero h1{background:none;color:var(--cream);-webkit-text-fill-color:var(--cream)}}
+.hero-rule{width:100%;height:1px;margin-top:clamp(24px,2.6vw,36px);background:linear-gradient(90deg,rgba(196,162,107,0),var(--brass) 20%,var(--brass) 80%,rgba(196,162,107,0))}
+.hero-foot{width:100%;margin-top:clamp(32px,3.6vw,52px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.hero-statement{font:italic 300 clamp(1.7rem,2.7vw,2.45rem)/1.18 var(--f-serif);letter-spacing:-.01em}
+.hero-side{display:flex;flex-direction:column;align-items:flex-start;gap:26px}
+.hero-lead{max-width:46ch;font-size:15.5px;color:rgba(243,238,227,.8)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}
+@media (max-width:860px){.hero-foot{grid-template-columns:1fr;gap:24px}}
+@media (max-width:759px){.hero h1{font-size:calc((100vw - 44px) / 4.37)}}
+@media (max-width:620px){.hero-kicker .opt{display:none}.hero-kicker{letter-spacing:.32em}}
+
+/* shelves */
+.shelf{display:grid;grid-template-columns:minmax(0,272px) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.intro{position:sticky;top:132px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.h2{font:400 clamp(2rem,3vw,2.65rem)/1.08 var(--f-serif);letter-spacing:-.012em}
+.lede{font:italic 400 16.5px/1.55 var(--f-serif);color:var(--ink-2)}
+.intro figure{margin:14px 0 6px;width:100%}
+.intro figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.intro figcaption{margin-top:10px;font:italic 400 13.5px/1.4 var(--f-serif);color:var(--ink-3)}
+@media (max-width:900px){
+  .shelf{grid-template-columns:1fr}
+  .intro{position:static}
+  .intro figure{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:end}
+  .intro figure img{aspect-ratio:4/5}
+}
+
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+@media (max-width:900px){
+  .products{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(240px,44%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+}
+@media (max-width:560px){.products{grid-auto-columns:80%}}
+.card{display:flex;flex-direction:column;min-width:0;scroll-snap-align:start}
+.media{position:relative;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;background:radial-gradient(90% 70% at 50% 38%,#F9F8F4 0%,var(--tile) 72%)}
+.media .pouch{width:62%;height:auto;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .pouch{transform:translateY(-7px)}
+.tag{position:absolute;top:16px;left:16px;font:500 9.5px/1 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
+.card-body{display:flex;flex-direction:column;gap:2px;padding-top:20px;flex:1}
+.card h3{font:500 12.5px/1.4 var(--f-sans);letter-spacing:.18em;text-transform:uppercase}
+.roast{font:italic 400 15px/1.45 var(--f-serif);color:var(--ink-2)}
+.notes{font:italic 400 14.5px/1.45 var(--f-serif);color:var(--ink-3)}
+.buy{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:18px;padding:14px 16px;background:transparent;border:1px solid var(--ink);font:500 11px/1 var(--f-sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background-color .25s,color .25s}
+.buy span:last-child{letter-spacing:.06em;font-size:12.5px;font-variant-numeric:tabular-nums}
+.buy:hover{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+
+.formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.fmt{display:flex;flex-direction:column;min-width:0}
+.fm{position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(90% 70% at 50% 40%,#F9F8F4 0%,var(--tile) 72%)}
+.fm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.fm svg{height:auto;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.fmt:hover .fm img{transform:scale(1.04)}
+.fmt:hover .fm svg{transform:translateY(-6px)}
+.fmt h3{margin-top:18px;font:500 12.5px/1.4 var(--f-sans);letter-spacing:.18em;text-transform:uppercase}
+.fmt p{font:italic 400 14.5px/1.45 var(--f-serif);color:var(--ink-2)}
+.fmt .fm{aspect-ratio:4/5}
+.f2 svg{width:88%}
+.f3 svg{width:84%}
+.f4 svg{width:72%}
+@media (max-width:560px){
+  .formats{grid-template-columns:1fr}
+  .fmt .fm{aspect-ratio:4/3}
+  .f2 svg{width:72%}
+  .f3 svg{width:62%}
+  .f4 svg{width:48%}
+}
+
+/* story */
+.story{background:var(--white)}
+.story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,7vw,112px);align-items:center}
+.story-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.story-copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px;max-width:520px}
+.story-copy .label{color:var(--cherry)}
+.story h2{font:300 clamp(2.3rem,3.8vw,3.5rem)/1.07 var(--f-serif);letter-spacing:-.015em}
+.story h2 em{font-style:italic}
+.story-copy p{color:var(--ink-2)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:10px 0 8px;border-top:1px solid var(--line)}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:18px 14px 0 0}
+.facts div + div{padding-left:18px;border-left:1px solid var(--line)}
+.facts dt{margin-top:6px;font:500 10px/1.3 var(--f-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.facts dd{margin:0;font:400 clamp(1.2rem,4.2vw,1.55rem)/1.1 var(--f-serif);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:860px){.story-grid{grid-template-columns:1fr}.story-photo{max-width:560px}}
+
+/* micro-lot band */
+.lot{background:var(--cherry);color:var(--cream)}
+.lot-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(36px,7vw,112px);align-items:center}
+.lot-copy{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.lot .label{color:rgba(243,238,227,.7)}
+.lot h2{font:300 clamp(2.4rem,4vw,3.7rem)/1.05 var(--f-serif);letter-spacing:-.015em}
+.lot h2 em{font-style:italic}
+.lot-copy p{max-width:44ch;color:rgba(243,238,227,.82)}
+.spec{margin:0;border-top:1px solid rgba(243,238,227,.28)}
+.spec div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:17px 0;border-bottom:1px solid rgba(243,238,227,.28)}
+.spec dt{font:500 10.5px/1.3 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(243,238,227,.68)}
+.spec dd{margin:0;text-align:right;font:italic 400 18px/1.3 var(--f-serif)}
+@media (max-width:860px){.lot-grid{grid-template-columns:1fr}}
+
+/* plantation tours */
+.tours{background:var(--paper)}
+.tr-head{display:flex;flex-direction:column;align-items:center;gap:18px;max-width:780px;margin:0 auto;text-align:center}
+.tr-head .label{color:var(--cherry)}
+.tr-head h2{font:300 clamp(2.4rem,4.4vw,3.9rem)/1.06 var(--f-serif);letter-spacing:-.015em}
+.tr-head h2 em{font-style:italic}
+.tr-meta{display:flex;flex-wrap:wrap;justify-content:center;margin:6px 0 8px;padding:0;list-style:none;border-block:1px solid var(--line)}
+.tr-meta li{padding:14px 22px;font:500 10.5px/1.3 var(--f-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.tr-meta li + li{border-left:1px solid var(--line)}
+@media (max-width:620px){
+  .tr-meta{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .tr-meta li{padding:13px 8px}
+  .tr-meta li + li{border-left:0}
+  .tr-meta li:nth-child(even){border-left:1px solid var(--line)}
+  .tr-meta li:nth-child(n+3){border-top:1px solid var(--line)}
+}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px);margin-top:clamp(48px,6vw,80px)}
+.day{display:flex;flex-direction:column;min-width:0}
+.day-ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--tile)}
+.day-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.day:hover .day-ph img{transform:scale(1.04)}
+.day-n{display:flex;align-items:baseline;gap:10px;margin-top:22px;font:italic 400 22px/1 var(--f-serif);color:var(--cherry)}
+.day-n b{font:400 40px/1 var(--f-serif);color:var(--ink)}
+.day h3{margin-top:12px;font:500 12.5px/1.4 var(--f-sans);letter-spacing:.18em;text-transform:uppercase}
+.day ul{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.day li{padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-2)}
+@media (max-width:900px){.days{grid-template-columns:1fr;gap:48px}.day-ph{aspect-ratio:16/10}}
+
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);margin-top:clamp(64px,7vw,104px);background:var(--forest);color:var(--cream);scroll-margin-top:110px}
+.bk-info{display:flex;flex-direction:column;gap:22px;padding:clamp(32px,4.4vw,64px)}
+.bk-info .label{color:var(--brass)}
+.bk-info h3{font:300 clamp(2rem,3vw,2.7rem)/1.1 var(--f-serif);letter-spacing:-.01em}
+.incl{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:6px 0 0;padding:0;list-style:none}
+.incl li{display:flex;align-items:flex-start;gap:12px;font-size:14.5px;line-height:1.5;color:rgba(243,238,227,.86)}
+.incl .i{width:18px;height:18px;margin-top:2px;color:var(--brass)}
+.bk-help{margin-top:auto;padding-top:22px;border-top:1px solid rgba(243,238,227,.18);font-size:14px;color:rgba(243,238,227,.75)}
+.bk-help span{color:var(--cream);user-select:all;white-space:nowrap}
+.bk-card{display:flex;flex-direction:column;gap:24px;margin:clamp(16px,2vw,24px);padding:clamp(24px,3vw,40px);background:var(--white);color:var(--ink)}
+.bk-card fieldset{min-width:0;margin:0;padding:0;border:0}
+.bk-card legend,.bk-lbl{padding:0;margin-bottom:12px;font:500 10.5px/1.3 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3)}
+.dates{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stays{position:relative;display:grid;gap:8px}
+.opt-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.chip{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);cursor:pointer;transition:border-color .2s,background-color .2s,box-shadow .2s}
+.chip:hover{border-color:var(--ink-3)}
+.chip b{font:400 18px/1.2 var(--f-serif)}
+.chip small{font-size:12.5px;color:var(--ink-3)}
+.opt-in:checked + .chip{border-color:var(--forest);background:var(--paper);box-shadow:inset 0 0 0 1px var(--forest)}
+.opt-in:focus-visible + .chip{outline:1.5px solid var(--brass);outline-offset:2px}
+.opt-in:disabled + .chip{opacity:.45;cursor:not-allowed}
+.chip.stay{flex-direction:row;justify-content:space-between;align-items:center;gap:16px}
+.chip.stay b{display:block;font:500 15px/1.3 var(--f-sans)}
+.chip.stay small{font:italic 400 14px/1.4 var(--f-serif)}
+.pp{font:400 18px/1.2 var(--f-serif);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pp small{display:block;font:400 11.5px/1.3 var(--f-sans);font-style:normal;color:var(--ink-3)}
+.guests{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.guests .bk-lbl{margin:0}
+.stepper{display:flex;align-items:center;border:1px solid var(--line)}
+.stepper button{width:44px;height:44px;background:none;border:0;cursor:pointer;font:400 20px/1 var(--f-sans)}
+.stepper button:hover:not(:disabled){background:var(--paper)}
+.stepper button:disabled{opacity:.3;cursor:default}
+.stepper output{min-width:40px;text-align:center;font:400 19px/1 var(--f-serif)}
+.bk-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.bk-total b{font:400 32px/1 var(--f-serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.bk-card .btn{justify-content:center;width:100%}
+.bk-msg{margin-top:-8px;font-size:13.5px;color:var(--ink-2)}
+@media (max-width:960px){.book{grid-template-columns:1fr}.bk-card{margin:0 12px 12px}}
+@media (max-width:560px){.dates{grid-template-columns:1fr}.incl{grid-template-columns:1fr}.chip.stay{align-items:flex-start}}
+
+.faq{display:grid;grid-template-columns:minmax(0,272px) minmax(0,1fr);gap:clamp(32px,5vw,80px);margin-top:clamp(64px,7vw,104px)}
+.faq h3{font:400 clamp(1.8rem,2.6vw,2.3rem)/1.1 var(--f-serif);letter-spacing:-.01em}
+.faq .lede{margin-top:14px}
+.faq-list{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;cursor:pointer;list-style:none;font-weight:500;font-size:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--cherry)}
+.faq summary .i{width:18px;height:18px;transition:transform .3s}
+.faq details[open] summary .i{transform:rotate(45deg)}
+.faq details p{max-width:64ch;padding-bottom:22px;color:var(--ink-2)}
+@media (max-width:900px){.faq{grid-template-columns:1fr}}
+
+/* plantation tour: homepage teaser, and its own page */
+.tr-tease{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:center}
+.tr-tease-ph{position:relative;display:block;overflow:hidden}
+.tr-tease-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 58%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tr-tease-ph:hover img{transform:scale(1.04)}
+.tr-tease-ph span{position:absolute;left:16px;bottom:16px;padding:9px 14px;background:var(--forest);color:var(--cream);font:500 10.5px/1 var(--f-sans);letter-spacing:.22em;text-transform:uppercase}
+.tr-tease-copy{display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0}
+.tr-tease-copy .label{color:var(--cherry)}
+.tr-tease-copy h2{font:300 clamp(2.4rem,4.2vw,3.7rem)/1.06 var(--f-serif);letter-spacing:-.015em}
+.tr-tease-copy h2 em{font-style:italic}
+.tr-tease-copy .tr-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin:4px 0}
+.tr-tease-copy .tr-meta li{padding:13px 16px}
+.tr-tease-copy .tr-meta li + li{border-left:0}
+.tr-tease-copy .tr-meta li:nth-child(odd){padding-left:0}
+.tr-tease-copy .tr-meta li:nth-child(even){border-left:1px solid var(--line)}
+.tr-tease-copy .tr-meta li:nth-child(n+3){border-top:1px solid var(--line)}
+.tr-tease-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.tr-from{font:italic 400 17px var(--f-serif);color:var(--ink-2)}
+@media (max-width:900px){.tr-tease{grid-template-columns:1fr}.tr-tease-ph{max-width:520px}}
+
+.tour-page.enter{animation:pageIn .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.tp-hero{background:radial-gradient(120% 90% at 30% 0%,#2A4B3D 0%,var(--forest) 55%,var(--forest-deep) 100%);color:var(--cream)}
+.tp-back{display:inline-flex;align-items:center;gap:10px;padding-top:24px;font:500 11px/1 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+.tp-back:hover{color:var(--cream)}
+.tp-back .i{width:14px;height:14px}
+.tp-hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;padding-block:clamp(28px,4vw,48px) clamp(56px,7vw,96px)}
+.tp-copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px;min-width:0}
+.tp-copy .label{color:var(--brass);letter-spacing:.3em}
+.tp-hero h1{font:300 clamp(2.8rem,5.2vw,4.6rem)/1.04 var(--f-serif);letter-spacing:-.015em}
+.tp-hero h1 em{font-style:italic}
+.tp-lede{max-width:44ch;font-size:16px;color:rgba(243,238,227,.82)}
+.tp-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:6px 0 4px;border-top:1px solid rgba(243,238,227,.22)}
+.tp-facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:16px 14px 0 0}
+.tp-facts div + div{padding-left:18px;border-left:1px solid rgba(243,238,227,.22)}
+.tp-facts dt{margin-top:6px;font:500 10px/1.3 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(243,238,227,.62)}
+.tp-facts dd{margin:0;font:400 clamp(1.2rem,2vw,1.6rem)/1.1 var(--f-serif)}
+.tp-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.tp-ctas .tlink{color:var(--cream)}
+.tp-photo{margin:0}
+.tp-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 55%}
+.tp-photo figcaption{margin-top:12px;font:italic 400 15px/1.4 var(--f-serif);color:rgba(243,238,227,.72)}
+@media (max-width:900px){.tp-hero-in{grid-template-columns:1fr}.tp-photo{max-width:540px}}
+
+.tp-intro{max-width:720px}
+.tp-intro .label{color:var(--cherry)}
+.tp-intro h2{margin-top:12px;font:300 clamp(2.3rem,3.8vw,3.4rem)/1.07 var(--f-serif);letter-spacing:-.015em}
+.tp-intro h2 em{font-style:italic}
+.tp-intro .lede{margin-top:14px}
+.tp-days{margin-top:clamp(32px,4vw,56px)}
+.tp-day{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,5vw,88px);align-items:start;padding-block:clamp(40px,5vw,64px);border-top:1px solid var(--line);scroll-margin-top:110px}
+.tp-day-head{position:sticky;top:120px;display:flex;flex-direction:column;gap:12px}
+.tp-day-n{display:flex;align-items:baseline;gap:10px;font:italic 400 22px/1 var(--f-serif);color:var(--cherry)}
+.tp-day-n b{font:400 44px/1 var(--f-serif);color:var(--ink)}
+.tp-day-head h3{font:400 clamp(1.8rem,2.6vw,2.3rem)/1.1 var(--f-serif)}
+.tp-day-head p{color:var(--ink-2)}
+.tp-day-head img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-top:8px}
+.tl{position:relative;margin:0;padding:0;list-style:none}
+.tl::before{content:"";position:absolute;left:100px;top:14px;bottom:14px;width:1px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:80px minmax(0,1fr);gap:48px;padding:16px 0}
+.tl li::after{content:"";position:absolute;left:96px;top:24px;width:9px;height:9px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 4px var(--paper)}
+.tl time{padding-top:3px;text-align:right;white-space:nowrap;font:500 11px/1.6 var(--f-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.tl h4{margin:0;font:400 21px/1.25 var(--f-serif)}
+.tl p{max-width:56ch;margin-top:4px;font-size:15px;color:var(--ink-2)}
+@media (max-width:900px){.tp-day{grid-template-columns:1fr}.tp-day-head{position:static}.tp-day-head img{max-width:540px}}
+@media (max-width:520px){.tl::before{left:84px}.tl li{grid-template-columns:66px minmax(0,1fr);gap:36px}.tl li::after{left:80px}.tl time{font-size:10px;letter-spacing:.1em}}
+.tp-end .faq{margin-top:0}
+.tp-end .book{margin-top:clamp(48px,6vw,80px)}
+
+/* plantation tour, rebuilt from the client's tour details */
+.xp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:clamp(32px,4vw,56px);background:var(--line);border:1px solid var(--line)}
+.xp{display:flex;flex-direction:column;gap:12px;padding:clamp(24px,2.6vw,36px);background:var(--paper)}
+.xp-ic{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--brass);border-radius:50%;color:var(--forest)}
+.xp-ic svg{width:22px;height:22px}
+.xp h3{font:400 22px/1.2 var(--f-serif)}
+.xp p{font-size:15px;color:var(--ink-2)}
+.xp.gift{background:var(--forest);color:var(--cream)}
+.xp.gift p{color:rgba(243,238,227,.82)}
+.xp.gift .xp-ic{color:var(--brass)}
+@media (max-width:760px){.xp-grid{grid-template-columns:1fr}}
+.why{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:start}
+.why-head{position:sticky;top:120px;display:flex;flex-direction:column;gap:18px}
+.why-head .label{color:var(--cherry)}
+.why-head h2{font:300 clamp(2.2rem,3.6vw,3.2rem)/1.07 var(--f-serif);letter-spacing:-.015em}
+.why-head h2 em{font-style:italic}
+.why-head .quote{font:italic 400 20px/1.4 var(--f-serif);color:var(--cherry)}
+.why-head img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%}
+.why-list{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.why-list li{display:flex;align-items:flex-start;gap:16px;padding:26px 20px 26px 0;border-bottom:1px solid var(--line)}
+.why-list li:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}
+.why-list .xp-ic{flex:none;width:42px;height:42px}
+.why-list h3{font:400 21px/1.25 var(--f-serif)}
+.why-list p{margin-top:4px;font-size:15px;color:var(--ink-2)}
+@media (max-width:900px){.why{grid-template-columns:1fr}.why-head{position:static}.why-head img{max-width:540px}}
+@media (max-width:560px){.why-list{grid-template-columns:1fr}.why-list li:nth-child(even){padding-left:0;border-left:0}}
+.slots{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slots .chip{padding:11px 12px}
+.slots .chip b{font-size:15.5px}
+.bk-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fld label{font:500 10.5px/1.3 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3)}
+.fld input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:0;background:var(--white);font:400 15px var(--f-sans);color:var(--ink)}
+.fld input:focus{outline:none;border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest)}
+@media (max-width:560px){.bk-row{grid-template-columns:1fr}.slots .chip{padding:10px 8px}.slots .chip b{font-size:14px}}
+
+/* quiz */
+.quiz{background:var(--stone)}
+.quiz-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,7vw,112px);align-items:center}
+.quiz-copy{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.quiz h2{font:400 clamp(2.2rem,3.6vw,3.2rem)/1.08 var(--f-serif);letter-spacing:-.012em}
+.quiz-copy .note{margin-top:6px;font:500 10.5px/1.3 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
+.qcard{display:flex;flex-direction:column;gap:24px;min-height:440px;padding:clamp(24px,3.4vw,48px);background:var(--white)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:20px;font:500 10.5px/1 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3)}
+.qbar{position:relative;flex:0 0 140px;height:2px;background:var(--line)}
+.qbar i{position:absolute;inset:0 auto 0 0;width:33.3%;background:var(--forest);transition:width .45s ease}
+.qtitle{font:400 1.8rem/1.15 var(--f-serif);letter-spacing:-.01em}
+.qtitle:focus{outline:none}
+.qopts{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.qopt{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:16px 4px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;transition:padding .3s,background-color .3s}
+.qopt b{display:block;font-weight:500;font-size:15px}
+.qopt small{font:italic 400 14px/1.4 var(--f-serif);color:var(--ink-3)}
+.qopt .i{width:15px;height:15px;opacity:.35;transition:opacity .3s,transform .3s}
+.qopt:hover{padding-left:14px;background:var(--paper)}
+.qopt:hover .i{opacity:1;transform:translateX(-6px)}
+.qfoot{margin-top:auto;min-height:20px}
+.qres{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center}
+.qres .media{aspect-ratio:3/4}
+.qres .media .pouch{width:66%}
+.qres-copy{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.qres-copy .label{color:var(--cherry)}
+.qgrind{margin-top:8px;padding:12px 14px;background:var(--paper);border-left:2px solid var(--brass);font-size:14px}
+.qacts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:12px}
+@media (max-width:860px){.quiz-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.qres{grid-template-columns:1fr}.qres .media{aspect-ratio:4/3;max-width:240px}.qres .media .pouch{width:40%}}
+
+/* footer */
+.ftr{background:var(--forest-deep);color:var(--cream);padding-block:clamp(64px,7vw,88px) 32px;scroll-margin-top:96px}
+.ftr-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(40px,6vw,104px)}
+.news h3{font:500 11.5px/1.3 var(--f-sans);letter-spacing:.24em;text-transform:uppercase}
+.news p{margin-top:12px;max-width:36ch;font:italic 400 15.5px/1.5 var(--f-serif);color:rgba(243,238,227,.7)}
+.news form{display:flex;margin-top:22px;max-width:440px}
+.news input{flex:1;min-width:0;padding:15px 16px;background:transparent;border:1px solid rgba(243,238,227,.32);border-right:0;border-radius:0;color:var(--cream);font:400 14px var(--f-sans)}
+.news input::placeholder{color:rgba(243,238,227,.45)}
+.news input:focus{outline:none;border-color:var(--brass)}
+.news button{padding:0 22px;background:transparent;border:1px solid rgba(243,238,227,.32);border-radius:0;color:var(--cream);font:500 11px/1 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background-color .25s,color .25s}
+.news button:hover{background:var(--cream);color:var(--forest-deep)}
+.news .msg{margin-top:12px;min-height:1.5em;font-size:13.5px;color:var(--brass)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.cols h4{margin:0 0 18px;font:500 10.5px/1.3 var(--f-sans);letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
+.cols ul{display:grid;gap:10px;margin:0;padding:0;list-style:none;font-size:14px}
+.cols a{color:rgba(243,238,227,.76);transition:color .2s}
+.cols a:hover{color:var(--cream)}
+.cols address{display:grid;gap:12px;font-style:normal;font-size:14px;color:rgba(243,238,227,.76)}
+.cols address span{user-select:all}
+.ftr-bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-top:72px;padding-top:26px;border-top:1px solid rgba(243,238,227,.14)}
+.ftr-brand{display:flex;align-items:center;gap:14px}
+.ftr-brand svg{width:34px;height:34px;color:var(--brass)}
+.ftr-brand b{display:block;font:400 17px/1 var(--f-mark);letter-spacing:.26em}
+.ftr-brand small{display:block;margin-top:5px;font:500 8px/1 var(--f-sans);letter-spacing:.46em;text-transform:uppercase;color:rgba(243,238,227,.6)}
+.social{display:flex;align-items:center;gap:6px}
+.social a{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:rgba(243,238,227,.8)}
+.social a:hover{background:rgba(243,238,227,.08);color:var(--cream)}
+.social .tlink{margin-left:14px;width:auto;height:auto;border-radius:0;font-size:10.5px}
+.legal{font-size:12px;color:rgba(243,238,227,.5)}
+@media (max-width:900px){.ftr-top{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr;row-gap:36px}}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;transform:translate(-50%,16px);opacity:0;pointer-events:none;max-width:calc(100% - 32px);padding:14px 22px;background:var(--forest-deep);color:var(--cream);font-size:14px;border-radius:2px;box-shadow:0 18px 40px -20px rgba(0,0,0,.5);transition:transform .3s,opacity .3s}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="18.6" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    <path d="M11.5 27.5 C12.3 19 18.5 12.6 28.8 11.4 C28.1 21.4 21.6 27 11.5 27.5 Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M11.5 27.5 C17 22.5 22.5 17 28.8 11.4" fill="none" stroke="currentColor" stroke-width="1"/>
+    <circle cx="14.6" cy="31" r="2.3" fill="currentColor"/>
+    <circle cx="19.4" cy="31.6" r="2.3" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></g></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.6-4 4.8-6 8-6s6.4 2 8 6"/></g></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l-1.2 13H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></g></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 6l6 6-6 6"/></g></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4M10 6l-6 6 6 6"/></g></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z" fill="currentColor"/></symbol>
+  <symbol id="i-sp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M7.5 9.5c3-1 6.6-.7 9.2.8M8 12.6c2.5-.7 5.4-.4 7.6.8M8.6 15.4c2-.5 4.1-.3 5.8.6"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></g></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3.5 8.5h4l1.5-2.5h6l1.5 2.5h4v11h-17z"/><circle cx="12" cy="13.5" r="3.6"/></g></symbol>
+  <symbol id="i-roast" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M8 8.5c0-1.5 1.5-1.5 1.5-3M12 8.5c0-1.5 1.5-1.5 1.5-3M16 8.5c0-1.5 1.5-1.5 1.5-3"/></g></symbol>
+  <symbol id="i-bean" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><ellipse cx="12" cy="12" rx="6" ry="8.5" transform="rotate(30 12 12)"/><path d="M9.2 5.5c3 2.5 2.6 9-.2 12.8"/></g></symbol>
+  <symbol id="i-hills" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19l6-9 4 5.5 3-4 6 7.5z"/><circle cx="17" cy="6" r="2"/></g></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><ellipse cx="12" cy="14" rx="4.5" ry="6"/><path d="M12 8v12M9 5.5l1.5 2.5M15 5.5l-1.5 2.5M7.5 12H4M7.5 16H4.5M16.5 12H20M16.5 16h3"/></g></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><path d="M7 14a4 4 0 0 1-.5-7.9A5 5 0 0 1 16 5a4.5 4.5 0 0 1 1 9z"/><path d="M5 21h14"/></g></symbol>
+  <symbol id="i-rows" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 18c4-5 8-7 18-8M3 13c4-4 8-6 13-6.5M3 21c5-3 10-4.5 18-4.5"/></g></symbol>
+  <symbol id="i-cups" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 11h8v3.5a4 4 0 0 1-4 4 4 4 0 0 1-4-4zM13.5 11h8v3.5a4 4 0 0 1-4 4 4 4 0 0 1-4-4z"/><path d="M6.5 8V6M17.5 8V6"/></g></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8l-1 6H9z"/><path d="M5 12h14l-1.5 8h-11z"/><path d="M4 12h16"/></g></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="i-sunrise" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6.5 16a5.5 5.5 0 0 1 11 0M3 19.5h18M12 4.5v3M4.6 9.1l2 1.6M19.4 9.1l-2 1.6"/></g></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5c1.2-4 4-6 7-6s5.8 2 7 6"/></g></symbol>
+</svg>
+
+<div class="announce">Complimentary shipping above ₹999<span class="opt"><i>·</i>Roasted every Tuesday<i>·</i>Harvest 2026 is in</span></div>
+
+<header class="hdr over" id="top">
+  <div class="wrap">
+    <div class="hdr-row">
+      <nav class="nav" aria-label="Shop">
+        <button class="ib menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg class="i"><use href="#i-menu"/></svg></button>
+        <a class="nl" href="#shop">Shop</a>
+        <a class="nl" href="#formats">Learn &amp; brew</a>
+        <a class="nl" href="#plantation-tour">Estate tours</a>
+        <a class="nl" href="#formats">Gifting</a>
+      </nav>
+      <a class="logo" href="#top" aria-label="Hebballi Estate, home">
+        <img class="logo-img" src="photos/hebballi-logo.png" width="360" height="407" alt="Hebballi Estate">
+      </a>
+      <nav class="nav nav-r" aria-label="Company">
+        <a class="nl" href="#contact">Contact</a>
+        <div class="dd" id="dd">
+          <button class="nl" id="ddBtn" aria-expanded="false" aria-haspopup="true">About <svg class="i"><use href="#i-down"/></svg></button>
+          <ul class="dd-menu">
+            <li><a href="#estate">Our story</a></li>
+            <li><a href="#estate">The estate</a></li>
+            <li><a href="#contact">Careers</a></li>
+            <li><a href="#contact">Newsroom</a></li>
+          </ul>
+        </div>
+        <div class="icons">
+          <button class="ib" data-soon="Search" aria-label="Search"><svg class="i"><use href="#i-search"/></svg></button>
+          <button class="ib acct" data-soon="Your account" aria-label="Account"><svg class="i"><use href="#i-user"/></svg></button>
+          <button class="ib" id="cartBtn" aria-label="Bag, empty"><svg class="i"><use href="#i-bag"/></svg><span class="count" id="cartCount" hidden>0</span></button>
+        </div>
+      </nav>
+    </div>
+    <nav class="mnav" id="mnav" hidden aria-label="Menu">
+      <a href="#shop">Shop coffee</a>
+      <a href="#formats">Learn &amp; brew</a>
+      <a href="#plantation-tour">Estate tours</a>
+      <a href="#estate">Our story</a>
+      <a href="#quiz">Coffee quiz</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <p class="label hero-kicker"><span aria-hidden="true"></span><b>Coffee Estate<i class="opt">&nbsp;· Chikmagalur · Karnataka</i></b><span aria-hidden="true"></span></p>
+      <h1 id="heroTitle">HEBBALLI<span class="sr"> Coffee Estate</span></h1>
+      <div class="hero-rule" aria-hidden="true"></div>
+      <div class="hero-foot">
+        <p class="hero-statement">Single-estate coffee from Chikmagalur, grown slowly in the shade and picked by hand.</p>
+        <div class="hero-side">
+          <p class="hero-lead">Every bag comes from our own estate near Chikmagalur. We dry the cherries in the sun, roast in small batches and ship within 72 hours.</p>
+          <div class="ctas">
+            <a class="btn btn-brass" href="#shop">Shop the harvest <svg class="i"><use href="#i-arrow"/></svg></a>
+            <a class="tlink" href="#estate">Our story</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="shop" aria-labelledby="bestTitle">
+    <div class="wrap shelf">
+      <div class="intro">
+        <h2 class="h2" id="bestTitle">Bestsellers</h2>
+        <p class="lede">The coffees our customers reorder most. From bright and fruity to deep and chocolatey, there's a roast for every morning.</p>
+        <a class="btn btn-forest" href="#formats">Shop all coffee <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="products" id="products" aria-label="Bestselling coffees"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="formats" aria-labelledby="fmtTitle" style="padding-top:0">
+    <div class="wrap shelf">
+      <div class="intro">
+        <h2 class="h2" id="fmtTitle">Coffee for every cup</h2>
+        <p class="lede">Whether you weigh every gram or just want a good cup before work, there's a way to brew Hebballi at home.</p>
+        <a class="btn btn-forest" href="#shop">Shop all coffee <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="formats">
+        <a class="fmt f2" href="#shop">
+          <div class="fm" data-art="trio"></div>
+          <h3>Signature blends</h3>
+          <p>Carefully built for milk</p>
+        </a>
+        <a class="fmt f3" href="#shop">
+          <div class="fm" data-art="drip"></div>
+          <h3>Drip bags</h3>
+          <p>No equipment needed</p>
+        </a>
+        <a class="fmt f4" href="#shop">
+          <div class="fm" data-art="cold"></div>
+          <h3>Cold brew</h3>
+          <p>Steeped for 18 hours</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec story" id="estate" aria-labelledby="storyTitle">
+    <div class="wrap story-grid">
+      <figure class="story-photo" style="margin:0">
+        <img src="photos/picker.webp" width="1200" height="1800" alt="A smiling coffee picker holds out cupped hands full of red and yellow coffee cherries" loading="lazy">
+      </figure>
+      <div class="story-copy">
+        <p class="label">From our estate</p>
+        <h2 id="storyTitle">Every cherry is picked by hand, <em>one at a time.</em></h2>
+        <p>Hebballi is a family-run coffee estate near Chikmagalur, the hills where coffee was first grown in India. Our Arabica and Robusta grow slowly under shade trees, where the afternoon mist keeps the cherries cool and lets their sugars build.</p>
+        <p>Cherries on the same branch ripen at different times, so our pickers return to each row three or four times a season. It takes longer, and you can taste it in the cup.</p>
+        <dl class="facts">
+          <div><dt>Location</dt><dd>Chikmagalur</dd></div>
+          <div><dt>Harvest</dt><dd>Dec–Feb</dd></div>
+          <div><dt>Roast day</dt><dd>Tuesday</dd></div>
+        </dl>
+        <a class="tlink" href="#estate">Read our story <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tours" aria-labelledby="toursTitle">
+    <div class="wrap tr-tease">
+      <a class="tr-tease-ph" href="#plantation-tour" tabindex="-1" aria-hidden="true">
+        <img src="photos/walking-rows.webp" width="736" height="1312" alt="" loading="lazy">
+        <span>Perfect spot for photos</span>
+      </a>
+      <div class="tr-tease-copy">
+        <p class="label">Plantation tours · Chikmagalur</p>
+        <h2 id="toursTitle">Walk through the plantation, <em>sip the difference.</em></h2>
+        <p class="lede">A guided visit with the owner. Walk the coffee rows, watch a live roast and taste Arabica and Robusta side by side, then finish with a cup of estate filter coffee on us.</p>
+        <ul class="tr-meta">
+          <li>Guided by the owner</li>
+          <li>Slots from 6:00 am</li>
+          <li>Live roasting demo</li>
+          <li>Free filter coffee</li>
+        </ul>
+        <div class="tr-tease-cta">
+          <a class="btn btn-forest" href="#plantation-tour">See the full tour <svg class="i"><use href="#i-arrow"/></svg></a>
+          <span class="tr-from">Charges depend on group size</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec quiz" id="quiz" aria-labelledby="quizTitle">
+    <div class="wrap quiz-grid">
+      <div class="quiz-copy">
+        <h2 id="quizTitle">Which coffee should you get?</h2>
+        <p class="lede">Take our quick quiz to find out what suits you best. We'll grind it for the way you brew.</p>
+        <p class="note">Three questions · 30 seconds</p>
+      </div>
+      <div class="qcard" aria-live="polite">
+        <div class="qtop"><span id="qStep">Question 1 of 3</span><span class="qbar" aria-hidden="true"><i id="qBar"></i></span></div>
+        <div id="qAsk" style="display:flex;flex-direction:column;gap:22px">
+          <h3 class="qtitle" id="qTitle" tabindex="-1">How do you brew at home?</h3>
+          <div class="qopts" id="qOpts"></div>
+        </div>
+        <div id="qResult" hidden></div>
+        <div class="qfoot"><button class="tlink" id="qBack" hidden><svg class="i"><use href="#i-back"/></svg> Back</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="plantation-tour" class="tour-page" hidden aria-labelledby="tpTitle">
+  <section class="tp-hero">
+    <div class="wrap">
+      <a class="tp-back" href="#tours"><svg class="i"><use href="#i-back"/></svg> Back to the estate</a>
+      <div class="tp-hero-in">
+        <div class="tp-copy">
+          <p class="label">Hebballi coffee plantation tour</p>
+          <h1 id="tpTitle">Experience coffee, nature <em>and tradition.</em></h1>
+          <p class="tp-lede">Walk through our plantation near Chikmagalur with the owner, watch coffee being roasted, learn how it is grown and taste it fresh from the estate. Visits run in short slots through the day, from 6 in the morning.</p>
+          <dl class="tp-facts">
+            <div><dt>Where</dt><dd>Chikmagalur</dd></div>
+            <div><dt>Your guide</dt><dd>The owner</dd></div>
+            <div><dt>Visit length</dt><dd>1 to 1½ hours</dd></div>
+          </dl>
+          <div class="tp-ctas">
+            <a class="btn btn-brass" href="#book">Book a slot <svg class="i"><use href="#i-arrow"/></svg></a>
+            <a class="tlink" href="#experience">See what's included</a>
+          </div>
+        </div>
+        <figure class="tp-photo">
+          <img src="photos/walking-rows.webp" width="736" height="1312" alt="A grower in a straw hat walks between rows of coffee on a hillside, with mountains behind">
+          <figcaption>Walk through the plantation, feel the journey, sip the difference.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="experience" aria-labelledby="xpTitle" style="scroll-margin-top:100px">
+    <div class="wrap">
+      <div class="tp-intro">
+        <p class="label">On the tour</p>
+        <h2 id="xpTitle">What you'll <em>experience</em></h2>
+        <p class="lede">Every visit covers the whole story of the coffee, from the plant to the cup. Bring your camera: the plantation is a perfect spot for photos.</p>
+      </div>
+      <ul class="xp-grid" style="list-style:none;padding:0">
+          <li class="xp"><span class="xp-ic"><svg aria-hidden="true"><use href="#i-camera"/></svg></span><h3>Plantation walk</h3><p>Walk the coffee rows and take photos and reels in the middle of the plantation.</p></li>
+          <li class="xp"><span class="xp-ic"><svg aria-hidden="true"><use href="#i-roast"/></svg></span><h3>Live roasting demo</h3><p>Watch coffee beans being roasted on our electric roaster, from green to brown.</p></li>
+          <li class="xp"><span class="xp-ic"><svg aria-hidden="true"><use href="#i-bean"/></svg></span><h3>Arabica, Robusta and Liberica</h3><p>Learn how the three coffee varieties differ, on the plant and in the cup.</p></li>
+          <li class="xp"><span class="xp-ic"><svg aria-hidden="true"><use href="#i-hills"/></svg></span><h3>Why Chikmagalur coffee</h3><p>Find out why coffee from these hills is known around the world for its rich taste.</p></li>
+          <li class="xp"><span class="xp-ic"><svg aria-hidden="true"><use href="#i-bug"/></svg></span><h3>Pest and disease care</h3><p>See the sustainable practices we use to keep the plants healthy and the coffee clean.</p></li>
+          <li class="xp"><span class="xp-ic"><svg aria-hidden="true"><use href="#i-tree"/></svg></span><h3>Shade and spacing</h3><p>Learn how shade trees and the right spacing between plants improve coffee quality.</p></li>
+          <li class="xp"><span class="xp-ic"><svg aria-hidden="true"><use href="#i-rows"/></svg></span><h3>Layout and intercropping</h3><p>Explore how the estate is laid out and what grows alongside the coffee for healthy soil.</p></li>
+          <li class="xp"><span class="xp-ic"><svg aria-hidden="true"><use href="#i-cups"/></svg></span><h3>Cup tasting</h3><p>Taste Arabica and Robusta black coffee side by side and compare the flavours.</p></li>
+          <li class="xp gift"><span class="xp-ic"><svg aria-hidden="true"><use href="#i-filter"/></svg></span><h3>Estate filter coffee</h3><p>Finish with a complimentary cup of fresh estate filter coffee, our special treat.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="whyTitle" style="background:var(--white)">
+    <div class="wrap why">
+      <div class="why-head">
+        <p class="label">Why Hebballi</p>
+        <h2 id="whyTitle">Why choose <em>Hebballi Coffee Estate?</em></h2>
+        <p class="quote">More than just coffee, it's an experience.</p>
+        <img src="photos/ripe-cherry.webp" width="735" height="919" alt="A weathered hand holding a single ripe red coffee cherry" loading="lazy">
+      </div>
+      <ul class="why-list">
+          <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span><div><h3>Top rated on Google</h3><p>Trusted and loved by the coffee lovers who have visited us.</p></div></li>
+          <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-roast"/></svg></span><div><h3>See the real process</h3><p>Watch the actual roasting and grinding, not just the machines.</p></div></li>
+          <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-cups"/></svg></span><div><h3>The purest coffee to taste</h3><p>We serve our own estate coffee for tasting, with nothing added.</p></div></li>
+          <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><h3>Convenient time slots</h3><p>Nine slots through the day, so you can visit when it suits you.</p></div></li>
+          <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-sunrise"/></svg></span><div><h3>Early morning slots</h3><p>For nature lovers: fresh air, quiet and plantation views from 6 am.</p></div></li>
+          <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-person"/></svg></span><div><h3>Explained by the owner</h3><p>No hired guide. You hear the stories and the know-how from the owner.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec tp-end" aria-label="Questions and booking">
+    <div class="wrap">
+      <div class="faq" style="margin-top:0">
+        <div>
+          <h3>Good to know</h3>
+          <p class="lede">Anything else, call the estate on +91 86184 91951.</p>
+        </div>
+        <div class="faq-list">
+          <details><summary>How long is a visit?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Each slot runs for about 1 to 1½ hours, depending on the time of day.</p></details>
+          <details><summary>How much does it cost?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Charges depend on the number of people in your group. Send a booking request or call us, and we'll tell you the price for your group.</p></details>
+          <details><summary>Which slot should I choose?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>If you love nature, pick an early morning slot for the fresh air, the quiet and the views across the plantation.</p></details>
+          <details><summary>Where is the estate?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Bavikatte, Hebballi, Mallenahalli Road, Chikmagalur 577131.</p></details>
+          <details><summary>What should I wear?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Comfortable walking shoes. The plantation paths can be uneven, and damp in the mornings.</p></details>
+        </div>
+      </div>
+
+      <div class="book" id="book">
+        <div class="bk-info">
+          <p class="label">Book a visit</p>
+          <h3>Pick a slot. We'll take care of the rest.</h3>
+          <ul class="incl">
+            <li><svg class="i"><use href="#i-check"/></svg>Plantation walk with the owner</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Live roasting demo</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Arabica and Robusta cup tasting</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Complimentary estate filter coffee</li>
+          </ul>
+          <p class="bk-help">Prefer to call? <span>+91 86184 91951</span><br>or write to <span>info@hebballiestate.com</span></p>
+        </div>
+        <form class="bk-card" id="bkForm" novalidate>
+          <div class="fld"><label for="tDate">Date of visit</label><input id="tDate" type="date" required></div>
+          <fieldset>
+            <legend>Choose a time slot</legend>
+            <div class="slots">
+              <input class="opt-in" type="radio" name="slot" id="tSlot1" value="6:00 – 7:15 am">
+              <label class="chip" for="tSlot1"><b>6:00 – 7:15 am</b><small>Early morning</small></label>
+              <input class="opt-in" type="radio" name="slot" id="tSlot2" value="7:15 – 8:15 am" checked>
+              <label class="chip" for="tSlot2"><b>7:15 – 8:15 am</b><small>Early morning</small></label>
+              <input class="opt-in" type="radio" name="slot" id="tSlot3" value="8:15 – 9:15 am">
+              <label class="chip" for="tSlot3"><b>8:15 – 9:15 am</b><small>Morning</small></label>
+              <input class="opt-in" type="radio" name="slot" id="tSlot4" value="10:00 – 11:30 am">
+              <label class="chip" for="tSlot4"><b>10:00 – 11:30 am</b><small>Morning</small></label>
+              <input class="opt-in" type="radio" name="slot" id="tSlot5" value="11:30 am – 1:00 pm">
+              <label class="chip" for="tSlot5"><b>11:30 am – 1:00 pm</b><small>Morning</small></label>
+              <input class="opt-in" type="radio" name="slot" id="tSlot6" value="1:00 – 2:30 pm">
+              <label class="chip" for="tSlot6"><b>1:00 – 2:30 pm</b><small>Afternoon</small></label>
+              <input class="opt-in" type="radio" name="slot" id="tSlot7" value="2:30 – 4:00 pm">
+              <label class="chip" for="tSlot7"><b>2:30 – 4:00 pm</b><small>Afternoon</small></label>
+              <input class="opt-in" type="radio" name="slot" id="tSlot8" value="4:00 – 5:15 pm">
+              <label class="chip" for="tSlot8"><b>4:00 – 5:15 pm</b><small>Evening</small></label>
+              <input class="opt-in" type="radio" name="slot" id="tSlot9" value="5:15 – 6:30 pm">
+              <label class="chip" for="tSlot9"><b>5:15 – 6:30 pm</b><small>Evening</small></label>
+            </div>
+          </fieldset>
+          <div class="guests">
+            <span class="bk-lbl" id="tGuestsLbl">Number of people</span>
+            <div class="stepper" role="group" aria-labelledby="tGuestsLbl">
+              <button type="button" id="tMinus" aria-label="Fewer people">−</button>
+              <output id="tGuests" aria-live="polite">2</output>
+              <button type="button" id="tPlus" aria-label="More people">+</button>
+            </div>
+          </div>
+          <div class="bk-row">
+            <div class="fld"><label for="tName">Your name</label><input id="tName" type="text" autocomplete="name" placeholder="Full name"></div>
+            <div class="fld"><label for="tPhone">Phone number</label><input id="tPhone" type="tel" autocomplete="tel" placeholder="+91"></div>
+          </div>
+          <button class="btn btn-forest" type="submit">Request a slot <svg class="i"><use href="#i-arrow"/></svg></button>
+          <p class="bk-msg" id="tMsg" role="status">Charges depend on the number of people. We call you to confirm your slot and the price.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr" id="contact">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div class="news">
+        <h3>Get all the updates</h3>
+        <p>New harvests, micro-lots and brewing notes, twice a month.</p>
+        <form id="nlForm" novalidate>
+          <label class="sr" for="nlEmail">Email address</label>
+          <input id="nlEmail" type="email" placeholder="Your email address" autocomplete="email">
+          <button type="submit">Sign up</button>
+        </form>
+        <p class="msg" id="nlMsg" role="status"></p>
+      </div>
+      <div class="cols">
+        <div><h4>Shop</h4><ul><li><a href="#shop">Coffee beans</a></li><li><a href="#formats">Drip bags</a></li><li><a href="#formats">Cold brew</a></li><li><a href="#plantation-tour">Estate tours</a></li><li><a href="#formats">Gifting</a></li></ul></div>
+        <div><h4>Company</h4><ul><li><a href="#estate">Our story</a></li><li><a href="#estate">The estate</a></li><li><a href="#contact">Careers</a></li><li><a href="#contact">Wholesale</a></li></ul></div>
+        <div><h4>Policies</h4><ul><li><a href="#contact">Terms &amp; conditions</a></li><li><a href="#contact">Privacy policy</a></li><li><a href="#contact">Shipping</a></li><li><a href="#contact">Returns &amp; cancellations</a></li></ul></div>
+        <div><h4>Contact</h4>
+          <address>
+            <span>Bavikatte, Hebballi,<br>Mallenahalli Road,<br>Chikmagalur 577131</span>
+            <span>+91 86184 91951</span>
+            <span>info@hebballiestate.com</span>
+            <span>www.hebballiestate.com</span>
+          </address>
+        </div>
+      </div>
+    </div>
+    <div class="ftr-bot">
+      <div class="ftr-brand">
+        <img src="photos/hebballi-logo.png" width="360" height="407" alt="Hebballi Estate" style="height:84px;width:auto">
+        <div><b>HEBBALLI</b><small>Pure coffee · Real experience</small></div>
+      </div>
+      <div class="social">
+        <a href="#contact" aria-label="Instagram"><svg class="i"><use href="#i-ig"/></svg></a>
+        <a href="#contact" aria-label="Facebook"><svg class="i"><use href="#i-fb"/></svg></a>
+        <a href="#contact" aria-label="Spotify"><svg class="i"><use href="#i-sp"/></svg></a>
+        <a class="tlink" href="#contact">Download our app</a>
+      </div>
+      <p class="legal">© 2026 Hebballi Coffee Estate</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const SERIF = "Newsreader, Georgia, serif", SANS = "Jost, Arial, sans-serif", MARK = "Marcellus, Georgia, serif";
+
+  const P = [
+    { id:'mist', name:'Mist Line', word:'Medium', roast:'Medium roast', notes:'Jaggery, orange peel, cocoa nib', price:640, tag:'Bestseller',
+      c:{ body:'#2F4A3D', label:'#F2EDE2', ink:'#24382E' } },
+    { id:'night', name:'Night Shift', word:'Dark', roast:'Dark roast', notes:'Dark chocolate, molasses, toasted almond', price:595, tag:'Great with milk',
+      c:{ body:'#2B2724', label:'#EAE2D3', ink:'#2B2724' } },
+    { id:'cherry', name:'Cherry Bloom', word:'Light', roast:'Light roast', notes:'Strawberry, hibiscus, panela', price:760, tag:'Limited lot',
+      c:{ body:'#7A1E2A', label:'#F4EEE4', ink:'#6A1824' } },
+    { id:'kaapi', name:'Hebballi Kaapi', word:'Medium-dark', roast:'Medium-dark roast, with chicory', notes:'Toffee, malted milk, roasted cashew', price:420, tag:'For the steel filter',
+      c:{ body:'#B98E60', label:'#F6F1E7', ink:'#3E2C1D' } },
+    { id:'peaberry', name:'Peaberry', word:'Medium', roast:'Medium roast', notes:'Plum, brown sugar, cocoa', price:780, tag:'Hand-sorted',
+      c:{ body:'#D8D1C1', label:'#1F3A2F', ink:'#EEE7D8' } }
+  ];
+  const byId = Object.fromEntries(P.map(p => [p.id, p]));
+  const fmt = n => '₹' + n.toLocaleString('en-IN');
+
+  /* ---------- packaging renders ---------- */
+  let uid = 0;
+  const POUCH = 'M41 30 H159 C161 120 163 205 165 266 Q165 279 152 279 H48 Q35 279 35 266 C37 205 39 120 41 30 Z';
+  function shadeDefs(id) {
+    return `<linearGradient id="${id}h" x1="0" x2="1">
+        <stop offset="0" stop-color="#000" stop-opacity=".26"/><stop offset=".14" stop-color="#000" stop-opacity=".04"/>
+        <stop offset=".34" stop-color="#fff" stop-opacity=".11"/><stop offset=".52" stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".86" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient>
+      <linearGradient id="${id}v" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".12" stop-color="#000" stop-opacity="0"/>
+        <stop offset=".9" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
+      <filter id="${id}b" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="5"/></filter>`;
+  }
+  function pouchBody(p, id) {
+    const { body, label, ink } = p.c;
+    const fs = p.name.length > 12 ? 11.5 : 13.5;
+    return `
+      <path d="${POUCH}" fill="${body}"/>
+      <rect x="41" y="16" width="118" height="18" rx="1.5" fill="${body}"/>
+      <g stroke="#000" stroke-opacity=".14" stroke-width=".7"><path d="M43 20H157"/><path d="M43 23.5H157"/><path d="M43 27H157"/></g>
+      <path d="M41 34H159" stroke="#000" stroke-opacity=".2" stroke-width="1"/>
+      <path d="${POUCH}" fill="url(#${id}v)"/>
+      <circle cx="100" cy="58" r="5.5" fill="#000" fill-opacity=".14"/><circle cx="100" cy="58" r="3" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".8"/>
+      <rect x="58" y="92" width="84" height="132" fill="${label}"/>
+      <rect x="62" y="96" width="76" height="124" fill="none" stroke="${ink}" stroke-opacity=".4" stroke-width=".5"/>
+      <use href="#mark" x="91" y="104" width="18" height="18" style="color:${ink}"/>
+      <text x="100" y="138" text-anchor="middle" font-family="${MARK}" font-size="10" letter-spacing="2.6" fill="${ink}">HEBBALLI</text>
+      <text x="100" y="146.5" text-anchor="middle" font-family="${SANS}" font-size="4.4" letter-spacing="1.8" fill="${ink}" fill-opacity=".8">COFFEE ESTATE</text>
+      <path d="M86 156H114" stroke="${ink}" stroke-opacity=".55" stroke-width=".5"/>
+      <text x="100" y="176" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="${fs}" fill="${ink}">${p.name}</text>
+      <text x="100" y="190" text-anchor="middle" font-family="${SANS}" font-size="5" letter-spacing="1.5" fill="${ink}" fill-opacity=".85">${p.word.toUpperCase()} ROAST</text>
+      <text x="100" y="212" text-anchor="middle" font-family="${SANS}" font-size="4.4" letter-spacing="1.4" fill="${ink}" fill-opacity=".7">250 G · WHOLE BEAN</text>
+      <path d="${POUCH}" fill="url(#${id}h)"/>
+      <rect x="41" y="16" width="118" height="18" rx="1.5" fill="url(#${id}h)"/>`;
+  }
+  function pouch(p, attrs = 'class="pouch"') {
+    const id = 'g' + (uid++);
+    return `<svg ${attrs} viewBox="0 0 200 300"><defs>${shadeDefs(id)}</defs>
+      <ellipse cx="100" cy="284" rx="66" ry="7" fill="#2A2520" opacity=".3" filter="url(#${id}b)"/>${pouchBody(p, id)}</svg>`;
+  }
+
+  const ART = {
+    trio() {
+      const a = 'g' + (uid++), b = 'g' + (uid++), c = 'g' + (uid++);
+      return `<svg viewBox="0 0 400 300" aria-hidden="true"><defs>${shadeDefs(a)}${shadeDefs(b)}${shadeDefs(c)}</defs>
+        <ellipse cx="200" cy="284" rx="170" ry="8" fill="#2A2520" opacity=".26" filter="url(#${a}b)"/>
+        <g transform="translate(18 22) scale(.86)">${pouchBody(byId.night, a)}</g>
+        <g transform="translate(210 22) scale(.86)">${pouchBody(byId.peaberry, b)}</g>
+        <g transform="translate(100 0)">${pouchBody(byId.kaapi, c)}</g></svg>`;
+    },
+    drip() {
+      const f = 'g' + (uid++);
+      return `<svg viewBox="0 0 300 330" aria-hidden="true"><defs><filter id="${f}" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="6"/></filter>
+          <linearGradient id="${f}s" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".1"/><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient></defs>
+        <ellipse cx="160" cy="304" rx="128" ry="9" fill="#2A2520" opacity=".28" filter="url(#${f})"/>
+        <path d="M70 92 L106 70 H252 L216 92 Z" fill="#F7F3EA"/>
+        <path d="M216 92 L252 70 V278 L216 300 Z" fill="#D6CDBC"/>
+        <rect x="70" y="92" width="146" height="208" fill="#EFE9DD"/>
+        <rect x="70" y="92" width="146" height="208" fill="url(#${f}s)"/>
+        <rect x="70" y="92" width="146" height="58" fill="#1F3A2F"/>
+        <path d="M216 92 L252 70 V128 L216 150 Z" fill="#162A22"/>
+        <use href="#mark" x="134" y="100" width="18" height="18" style="color:#C4A26B"/>
+        <text x="143" y="138" text-anchor="middle" font-family="${MARK}" font-size="11" letter-spacing="3" fill="#F3EEE3">HEBBALLI</text>
+        <text x="143" y="196" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="25" fill="#1F3A2F">Drip Bags</text>
+        <path d="M121 210H165" stroke="#1F3A2F" stroke-opacity=".5" stroke-width=".7"/>
+        <text x="143" y="228" text-anchor="middle" font-family="${SANS}" font-size="6.6" letter-spacing="2" fill="#1F3A2F">MIST LINE · MEDIUM ROAST</text>
+        <text x="143" y="282" text-anchor="middle" font-family="${SANS}" font-size="6.6" letter-spacing="2" fill="#1F3A2F" fill-opacity=".75">10 × 12 G</text>
+        <g transform="rotate(-7 60 250)">
+          <rect x="22" y="196" width="78" height="96" fill="#FFFFFF" stroke="#E2DCD0"/>
+          <path d="M22 214H100" stroke="#E2DCD0"/>
+          <path d="M30 222 L18 190 M92 222 L104 190" stroke="#F1ECE2" stroke-width="5" stroke-linecap="round"/>
+          <use href="#mark" x="51" y="240" width="20" height="20" style="color:#1F3A2F"/>
+          <text x="61" y="274" text-anchor="middle" font-family="${MARK}" font-size="6.5" letter-spacing="1.6" fill="#1F3A2F">HEBBALLI</text>
+        </g></svg>`;
+    },
+    cold() {
+      const f = 'g' + (uid++);
+      return `<svg viewBox="0 0 260 360" aria-hidden="true"><defs><filter id="${f}" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="6"/></filter>
+          <linearGradient id="${f}g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset=".22" stop-color="#fff" stop-opacity=".28"/><stop offset=".32" stop-color="#fff" stop-opacity=".04"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient>
+          <linearGradient id="${f}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A3520"/><stop offset=".3" stop-color="#2E1A10"/><stop offset="1" stop-color="#1A0F09"/></linearGradient></defs>
+        <ellipse cx="130" cy="338" rx="110" ry="9" fill="#2A2520" opacity=".28" filter="url(#${f})"/>
+        <path d="M74 44 H118 V78 C118 92 148 100 148 128 V318 Q148 334 132 334 H60 Q44 334 44 318 V128 C44 100 74 92 74 78 Z" fill="url(#${f}l)"/>
+        <path d="M74 44 H118 V78 C118 92 148 100 148 128 V318 Q148 334 132 334 H60 Q44 334 44 318 V128 C44 100 74 92 74 78 Z" fill="url(#${f}g)"/>
+        <rect x="70" y="20" width="52" height="28" rx="3" fill="#1F3A2F"/>
+        <g stroke="#000" stroke-opacity=".25"><path d="M76 20V48M84 20V48M92 20V48M100 20V48M108 20V48M116 20V48"/></g>
+        <rect x="44" y="170" width="104" height="112" fill="#F3EEE3"/>
+        <use href="#mark" x="87" y="180" width="18" height="18" style="color:#1F3A2F"/>
+        <text x="96" y="214" text-anchor="middle" font-family="${MARK}" font-size="9.5" letter-spacing="2.4" fill="#1F3A2F">HEBBALLI</text>
+        <path d="M78 224H114" stroke="#1F3A2F" stroke-opacity=".5" stroke-width=".6"/>
+        <text x="96" y="246" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="17" fill="#1F3A2F">Cold Brew</text>
+        <text x="96" y="262" text-anchor="middle" font-family="${SANS}" font-size="5.2" letter-spacing="1.6" fill="#1F3A2F">CONCENTRATE · 500 ML</text>
+        <path d="M58 128 V160" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+        <path d="M162 218 H222 L215 322 Q214 332 204 332 H180 Q170 332 169 322 Z" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-opacity=".9" stroke-width="1.5"/>
+        <path d="M165 248 H219 L215 322 Q214 330 204 330 H180 Q170 330 169 322 Z" fill="url(#${f}l)" opacity=".92"/>
+        <rect x="174" y="236" width="24" height="24" rx="4" transform="rotate(12 186 248)" fill="#fff" fill-opacity=".45" stroke="#fff" stroke-opacity=".8"/>
+        <rect x="193" y="252" width="20" height="20" rx="4" transform="rotate(-10 203 262)" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-opacity=".7"/>
+        <path d="M168 230 L172 318" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+    }
+  };
+  $$('[data-art]').forEach(el => { el.innerHTML = ART[el.dataset.art](); });
+
+  /* ---------- bestsellers ---------- */
+  $('#products').innerHTML = ['mist', 'night', 'cherry'].map(k => {
+    const p = byId[k];
+    return `<article class="card" data-id="${p.id}">
+      <div class="media"><span class="tag">${p.tag}</span>${pouch(p, `class="pouch" role="img" aria-label="${p.name} coffee bag"`)}</div>
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <p class="roast">${p.roast}</p>
+        <p class="notes">${p.notes}</p>
+        <button type="button" class="buy"><span>Add to bag</span><span>${fmt(p.price)}</span></button>
+      </div>
+    </article>`;
+  }).join('');
+  $('#products').addEventListener('click', e => {
+    const b = e.target.closest('.buy'); if (!b) return;
+    addToBag(byId[b.closest('.card').dataset.id].name);
+  });
+
+  /* ---------- bag + toast ---------- */
+  let count = 0, tt;
+  const cc = $('#cartCount'), toastEl = $('#toast');
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(tt);
+    tt = setTimeout(() => toastEl.classList.remove('show'), 2800);
+  }
+  function addToBag(name) {
+    count++;
+    cc.textContent = count; cc.hidden = false;
+    cc.classList.remove('pop'); void cc.offsetWidth; cc.classList.add('pop');
+    $('#cartBtn').setAttribute('aria-label', `Bag, ${count} item${count > 1 ? 's' : ''}`);
+    toast(`Added ${name} to your bag`);
+  }
+  $('#cartBtn').addEventListener('click', () => toast(count ? `${count} item${count > 1 ? 's' : ''} in your bag. Checkout comes with the full build.` : 'Your bag is empty.'));
+  $$('[data-soon]').forEach(b => b.addEventListener('click', () => toast(`${b.dataset.soon} comes with the full build.`)));
+
+  /* ---------- header menus ---------- */
+  const menuBtn = $('#menuBtn'), mnav = $('#mnav');
+  menuBtn.addEventListener('click', () => {
+    const open = mnav.hidden;
+    mnav.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menuBtn.innerHTML = `<svg class="i"><use href="#i-${open ? 'close' : 'menu'}"/></svg>`;
+  });
+  mnav.addEventListener('click', e => { if (e.target.closest('a')) menuBtn.click(); });
+  const hdr = $('.hdr'), hero = $('.hero');
+  const setOver = () => {
+    const limit = hero ? hero.offsetHeight - hdr.offsetHeight - 40 : 0;
+    hdr.classList.toggle('over', mnav.hidden && window.scrollY < limit);
+  };
+  menuBtn.addEventListener('click', setOver);
+  window.addEventListener('scroll', setOver, { passive: true });
+  window.addEventListener('resize', setOver);
+  setOver();
+  const dd = $('#dd'), ddBtn = $('#ddBtn');
+  ddBtn.addEventListener('click', () => ddBtn.setAttribute('aria-expanded', String(dd.classList.toggle('open'))));
+  document.addEventListener('click', e => { if (!dd.contains(e.target)) { dd.classList.remove('open'); ddBtn.setAttribute('aria-expanded', 'false'); } });
+
+  /* ---------- quiz ---------- */
+  const QUIZ = [
+    { key: 'brew', q: 'How do you brew at home?', opts: [
+      ['filter', 'Steel filter', 'The South Indian two-tier filter'],
+      ['pourover', 'Pour-over', 'V60, Kalita or Chemex'],
+      ['press', 'French press', 'Or an AeroPress'],
+      ['moka', 'Moka pot or espresso', 'Stovetop or machine'],
+      ['none', "I don't own any gear", 'Just a kettle and a mug']] },
+    { key: 'milk', q: 'How do you usually take it?', opts: [
+      ['black', 'Black', 'Nothing added'],
+      ['milk', 'With milk', 'And maybe a little sugar'],
+      ['ice', 'Over ice', 'Cold, whatever the weather']] },
+    { key: 'flavor', q: 'Which flavours do you enjoy?', opts: [
+      ['fruity', 'Fruity and bright', 'Berries, florals, citrus'],
+      ['choc', 'Chocolate and nuts', 'Cocoa, caramel, almond'],
+      ['bold', 'Bold and intense', 'Dark, heavy, smoky']] }
+  ];
+  const SCORE = {
+    filter: { kaapi: 3, night: 1 }, pourover: { cherry: 2, peaberry: 2, mist: 1 }, press: { mist: 2, night: 1, peaberry: 1 },
+    moka: { night: 3, mist: 1 }, none: { mist: 2, kaapi: 1 },
+    black: { cherry: 2, peaberry: 2, mist: 1 }, milk: { kaapi: 2, night: 2 }, ice: { mist: 2, night: 1, cherry: 1 },
+    fruity: { cherry: 3, peaberry: 1 }, choc: { mist: 2, peaberry: 2, night: 1 }, bold: { night: 3, kaapi: 2 }
+  };
+  const GRIND = {
+    filter: 'We’ll grind it fine, for your steel filter.', pourover: 'We’ll grind it medium-fine, for pour-over.',
+    press: 'We’ll grind it coarse, for your French press.', moka: 'We’ll grind it fine, for moka pot and espresso.',
+    none: 'We’ll send it as drip bags, so you need no gear.'
+  };
+  const ans = {}; let qi = 0;
+  const qTitle = $('#qTitle'), qOpts = $('#qOpts'), qAsk = $('#qAsk'), qRes = $('#qResult'), qBack = $('#qBack');
+  function progress(step, text) { $('#qStep').textContent = text; $('#qBar').style.width = (step / 3 * 100) + '%'; }
+  function renderQ(focus) {
+    const q = QUIZ[qi];
+    progress(qi + 1, `Question ${qi + 1} of ${QUIZ.length}`);
+    qTitle.textContent = q.q;
+    qOpts.innerHTML = q.opts.map(([v, t, s]) =>
+      `<button type="button" class="qopt" data-v="${v}"><span><b>${t}</b><small>${s}</small></span><svg class="i"><use href="#i-arrow"/></svg></button>`).join('');
+    qAsk.style.display = 'flex'; qRes.hidden = true; qBack.hidden = qi === 0;
+    if (focus) qTitle.focus({ preventScroll: true });
+  }
+  qOpts.addEventListener('click', e => {
+    const b = e.target.closest('.qopt'); if (!b) return;
+    ans[QUIZ[qi].key] = b.dataset.v;
+    if (qi < QUIZ.length - 1) { qi++; renderQ(true); } else showResult();
+  });
+  qBack.addEventListener('click', () => { if (!qRes.hidden) { renderQ(true); return; } if (qi > 0) { qi--; renderQ(true); } });
+  function showResult() {
+    const tally = Object.fromEntries(P.map(p => [p.id, 0]));
+    Object.values(ans).forEach(v => Object.entries(SCORE[v] || {}).forEach(([k, n]) => tally[k] += n));
+    const best = P.reduce((m, p) => tally[p.id] > tally[m.id] ? p : m, P[0]);
+    progress(3, 'Your match');
+    qAsk.style.display = 'none'; qRes.hidden = false; qBack.hidden = false;
+    qRes.innerHTML = `<div class="qres">
+        <div class="media">${pouch(best, 'class="pouch" aria-hidden="true"')}</div>
+        <div class="qres-copy">
+          <p class="label">Your match</p>
+          <h3 class="qtitle" id="qResTitle" tabindex="-1">${best.name}</h3>
+          <p class="roast">${best.roast}</p>
+          <p class="notes">${best.notes}</p>
+          <p class="qgrind">${GRIND[ans.brew]}</p>
+          <div class="qacts">
+            <button type="button" class="btn btn-forest" id="qAdd">Add to bag · ${fmt(best.price)}</button>
+            <button type="button" class="tlink" id="qRestart">Start over</button>
+          </div>
+        </div>
+      </div>`;
+    $('#qAdd').addEventListener('click', () => addToBag(best.name));
+    $('#qRestart').addEventListener('click', () => { qi = 0; Object.keys(ans).forEach(k => delete ans[k]); renderQ(true); });
+    $('#qResTitle').focus({ preventScroll: true });
+  }
+  renderQ(false);
+
+  /* ---------- plantation tour booking ---------- */
+  const bk = $('#bkForm');
+  if (bk) {
+    let people = 2;
+    const out = $('#tGuests'), minus = $('#tMinus'), plus = $('#tPlus'), tMsg = $('#tMsg'), dateIn = $('#tDate');
+    const NOTE = 'Charges depend on the number of people. We call you to confirm your slot and the price.';
+    const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const today = new Date();
+    dateIn.min = iso(today);
+    if (!dateIn.value) { const t = new Date(today); t.setDate(t.getDate() + 1); dateIn.value = iso(t); }
+    const upd = () => { out.textContent = people; minus.disabled = people <= 1; plus.disabled = people >= 30; };
+    bk.addEventListener('input', () => { tMsg.textContent = NOTE; });
+    minus.addEventListener('click', () => { people--; tMsg.textContent = NOTE; upd(); });
+    plus.addEventListener('click', () => { people++; tMsg.textContent = NOTE; upd(); });
+    bk.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('#tName').value.trim(), phone = $('#tPhone').value.trim();
+      if (!dateIn.value) { tMsg.textContent = 'Choose the date of your visit.'; dateIn.focus(); return; }
+      if (!name) { tMsg.textContent = 'Add your name so we know who is coming.'; $('#tName').focus(); return; }
+      if (phone.replace(/\D/g, '').length < 10) { tMsg.textContent = 'Add a phone number with at least 10 digits, so we can call to confirm.'; $('#tPhone').focus(); return; }
+      const day = new Date(dateIn.value + 'T00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+      const slot = bk.querySelector('input[name="slot"]:checked').value;
+      const req = { date: dateIn.value, slot, people, name, phone };
+      if (typeof window.hebballiSave === 'function') {
+        tMsg.textContent = 'Sending your request…';
+        window.hebballiSave('tourRequests', req)
+          .then(() => { tMsg.textContent = `Thank you, ${name}. We've received your request for ${people} ${people > 1 ? 'people' : 'person'} on ${day}, ${slot}. We'll call you on ${phone} to confirm.`; $('#tName').value = ''; $('#tPhone').value = ''; })
+          .catch(() => { tMsg.textContent = "Sorry, your request didn't go through. Please try again, or call +91 86184 91951."; });
+        return;
+      }
+      tMsg.textContent = `Request ready: ${people} ${people > 1 ? 'people' : 'person'} on ${day}, ${slot}. In the full site this goes to the estate team, who call you to confirm.`;
+    });
+    upd();
+  }
+
+  /* ---------- views: the homepage, and the plantation tour page ---------- */
+  const homeV = $('#home'), tourV = $('#plantation-tour');
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const el = h ? document.getElementById(h) : null;
+    const onTour = h === 'plantation-tour' || (el && tourV.contains(el));
+    const wasTour = !tourV.hidden;
+    homeV.hidden = onTour;
+    tourV.hidden = !onTour;
+    if (onTour && !wasTour) { tourV.classList.remove('enter'); void tourV.offsetWidth; tourV.classList.add('enter'); }
+    if (h === 'plantation-tour') window.scrollTo({ top: 0, behavior: 'instant' });
+    else if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: wasTour === onTour ? 'smooth' : 'instant', block: 'start' }));
+    setOver();
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  /* ---------- newsletter ---------- */
+  $('#nlForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('#nlEmail').value.trim(), msg = $('#nlMsg');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { msg.textContent = 'Enter an email address, like name@example.com.'; $('#nlEmail').focus(); return; }
+    if (typeof window.hebballiSave === 'function') {
+      msg.textContent = 'Signing you up…';
+      window.hebballiSave('newsletter', { email: v })
+        .then(() => { msg.textContent = "Thank you. You're on the list."; $('#nlEmail').value = ''; })
+        .catch(() => { msg.textContent = "Sorry, that didn't work. Please try again."; });
+      return;
+    }
+    msg.textContent = "Thank you. You're on the list.";
+    $('#nlEmail').value = '';
+  });
+})();
+</script>
