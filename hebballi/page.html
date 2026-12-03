@@ -72,7 +72,7 @@ p{margin:0}
 .logo b{font:400 22px/1 var(--f-mark);letter-spacing:.28em;padding-left:.28em;color:var(--ink);transition:color .35s}
 .logo small{font:500 8.5px/1 var(--f-sans);letter-spacing:.5em;padding-left:.5em;text-transform:uppercase;color:var(--ink-2)}
 .icons{display:flex;gap:2px;margin-left:6px}
-.ib{position:relative;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:none;border:0;cursor:pointer}
+.ib{position:relative;color:inherit;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:none;border:0;cursor:pointer}
 .ib:hover{background:var(--tile)}
 .ib .i{width:19px;height:19px}
 .count{position:absolute;top:2px;right:-1px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--cherry);color:#fff;font:500 10px/17px var(--f-sans);text-align:center}
@@ -733,7 +733,7 @@ p{margin:0}
         </div>
         <div class="icons">
           <button class="ib" data-soon="Search" aria-label="Search"><svg class="i"><use href="#i-search"/></svg></button>
-          <button class="ib acct" data-soon="Your account" aria-label="Account"><svg class="i"><use href="#i-user"/></svg></button>
+          <a class="ib acct" href="admin/" aria-label="Admin login" title="Admin login"><svg class="i"><use href="#i-user"/></svg></a>
           <button class="ib" id="cartBtn" aria-label="Bag, empty"><svg class="i"><use href="#i-bag"/></svg><span class="count" id="cartCount" hidden>0</span></button>
         </div>
       </nav>
@@ -745,6 +745,7 @@ p{margin:0}
       <a href="#estate">Our story</a>
       <a href="#quiz">Coffee quiz</a>
       <a href="#contact">Contact</a>
+      <a href="admin/">Admin login</a>
     </nav>
   </div>
 </header>
