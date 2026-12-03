@@ -438,6 +438,15 @@ p{margin:0}
 .social .tlink{margin-left:14px;width:auto;height:auto;border-radius:0;font-size:10.5px}
 .legal{font-size:12px;color:rgba(243,238,227,.5)}
 @media (max-width:900px){.ftr-top{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr;row-gap:36px}}
+/* small phones: roomier footer links, tagline on one line, facts rows that don't touch the dividers */
+@media (hover:none),(max-width:760px){.cols ul{gap:2px}.cols a{display:inline-block;padding:8px 0}}
+@media (max-width:480px){.ftr-brand img{height:64px!important}.ftr-brand small{letter-spacing:.26em}}
+@media (max-width:420px){
+  .facts div,.tp-facts div{padding-right:8px}
+  .facts div + div,.tp-facts div + div{padding-left:12px}
+  .facts dd,.tp-facts dd{font-size:1.08rem}
+  .facts dt,.tp-facts dt{letter-spacing:.14em}
+}
 
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;transform:translate(-50%,16px);opacity:0;pointer-events:none;max-width:calc(100% - 32px);padding:14px 22px;background:var(--forest-deep);color:var(--cream);font-size:14px;border-radius:2px;box-shadow:0 18px 40px -20px rgba(0,0,0,.5);transition:transform .3s,opacity .3s}
 .toast.show{transform:translate(-50%,0);opacity:1}
@@ -1453,6 +1462,11 @@ p{margin:0}
     menuBtn.innerHTML = `<svg class="i"><use href="#i-${open ? 'close' : 'menu'}"/></svg>`;
   });
   mnav.addEventListener('click', e => { if (e.target.closest('a')) menuBtn.click(); });
+  // also close it on Escape, on any page change, and when the bag opens
+  const closeMenu = refocus => { if (!mnav.hidden) { menuBtn.click(); if (refocus) menuBtn.focus(); } };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(true); });
+  window.addEventListener('hashchange', () => closeMenu(false));
+  $('#cartBtn').addEventListener('click', () => closeMenu(false));
   const hdr = $('.hdr'), hero = $('.hero');
   const setOver = () => {
     const limit = hero ? hero.offsetHeight - hdr.offsetHeight - 40 : 0;
