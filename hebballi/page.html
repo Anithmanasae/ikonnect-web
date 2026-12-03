@@ -140,6 +140,9 @@ p{margin:0}
 .media{position:relative;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;background:radial-gradient(90% 70% at 50% 38%,#F9F8F4 0%,var(--tile) 72%)}
 .media .pouch{width:62%;height:auto;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .card:hover .pouch{transform:translateY(-7px)}
+.media .shot{width:100%;height:auto;aspect-ratio:auto;box-shadow:0 18px 30px -22px rgba(42,37,32,.55);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.media.has-shot{padding:0 14px}.media.has-shot .tag{z-index:1;padding:6px 9px;background:rgba(251,250,247,.92)}
+.card:hover .shot{transform:translateY(-5px)}
 .tag{position:absolute;top:16px;left:16px;font:500 9.5px/1 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
 .card-body{display:flex;flex-direction:column;gap:2px;padding-top:20px;flex:1}
 .card h3{font:500 12.5px/1.4 var(--f-sans);letter-spacing:.18em;text-transform:uppercase}
@@ -506,6 +509,8 @@ p{margin:0}
 @keyframes lineIn{from{opacity:0;transform:translateX(16px)}}
 .line-ph{display:grid;place-items:center;aspect-ratio:4/5;background:radial-gradient(90% 70% at 50% 38%,#F9F8F4 0%,var(--tile) 72%)}
 .line-ph svg{width:72%;height:auto}
+.line-ph .shot{width:100%;height:auto}
+.line .ground{margin-top:8px;font-size:13px;color:var(--ink-3)}
 .line h3{font:500 12px/1.4 var(--f-sans);letter-spacing:.16em;text-transform:uppercase}
 .line .roast{font:italic 400 14px/1.4 var(--f-serif);color:var(--ink-2)}
 .line select,.fld select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);border-radius:0;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2359605A' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);cursor:pointer}
@@ -1117,6 +1122,9 @@ p{margin:0}
   const SERIF = "Newsreader, Georgia, serif", SANS = "Jost, Arial, sans-serif", MARK = "Marcellus, Georgia, serif";
 
   const P = [
+    { id:'a80', name:'Arabica 80 · Chicory 20', word:'Filter', roast:'Filter coffee powder', notes:'80% Arabica, 20% chicory. Smooth, aromatic and light on the chicory.', price:370, tag:'Most Arabica', img:'photos/blend-arabica-80.webp', ground:true },
+    { id:'trad', name:'Traditional Blend', word:'Filter', roast:'Filter coffee powder', notes:'50% Arabica, 30% Robusta, 20% chicory. Strong, full-bodied, great with milk.', price:330, tag:'Strong & bold', img:'photos/blend-traditional.webp', ground:true },
+    { id:'a75', name:'Arabica 75 · Chicory 25', word:'Filter', roast:'Filter coffee powder', notes:'75% Arabica, 25% chicory. Rich, thick decoction with a smooth finish.', price:330, tag:'Classic filter', img:'photos/blend-arabica-75.webp', ground:true },
     { id:'mist', name:'Mist Line', word:'Medium', roast:'Medium roast', notes:'Jaggery, orange peel, cocoa nib', price:640, tag:'Bestseller',
       c:{ body:'#2F4A3D', label:'#F2EDE2', ink:'#24382E' } },
     { id:'night', name:'Night Shift', word:'Dark', roast:'Dark roast', notes:'Dark chocolate, molasses, toasted almond', price:595, tag:'Great with milk',
@@ -1165,6 +1173,11 @@ p{margin:0}
       <text x="100" y="212" text-anchor="middle" font-family="${SANS}" font-size="4.4" letter-spacing="1.4" fill="${ink}" fill-opacity=".7">250 G · WHOLE BEAN</text>
       <path d="${POUCH}" fill="url(#${id}h)"/>
       <rect x="41" y="16" width="118" height="18" rx="1.5" fill="url(#${id}h)"/>`;
+  }
+  // product picture: the real pack photo when there is one, otherwise the drawn pouch
+  function art(p, attrs = 'class="pouch"') {
+    if (p.img) return `<img class="shot" src="${p.img}" alt="${/aria-hidden/.test(attrs) ? '' : p.name + ' pack'}" loading="lazy" width="900" height="900">`;
+    return pouch(p, attrs);
   }
   function pouch(p, attrs = 'class="pouch"') {
     const id = 'g' + (uid++);
@@ -1233,13 +1246,13 @@ p{margin:0}
   $$('[data-art]').forEach(el => { el.innerHTML = ART[el.dataset.art](); });
 
   /* ---------- bestsellers ---------- */
-  $('#products').innerHTML = ['mist', 'night', 'cherry'].map(k => {
+  $('#products').innerHTML = ['a80', 'trad', 'a75', 'mist', 'night', 'cherry'].map(k => {
     const p = byId[k];
     return `<article class="card" data-id="${p.id}">
-      <div class="media"><span class="tag">${p.tag}</span>${pouch(p, `class="pouch" role="img" aria-label="${p.name} coffee bag"`)}</div>
+      <div class="media${p.img ? ' has-shot' : ''}"><span class="tag">${p.tag}</span>${art(p, `class="pouch" role="img" aria-label="${p.name} coffee bag"`)}</div>
       <div class="card-body">
         <h3>${p.name}</h3>
-        <p class="roast">${p.roast}</p>
+        <p class="roast">${p.roast}${p.ground ? ' · 250 g' : ''}</p>
         <p class="notes">${p.notes}</p>
         <button type="button" class="buy"><span>Add to bag</span><span>${fmt(p.price)}</span></button>
       </div>
@@ -1274,7 +1287,7 @@ p{margin:0}
     if (pop) { cc.classList.remove('pop'); void cc.offsetWidth; cc.classList.add('pop'); }
     $('#cartBtn').setAttribute('aria-label', n ? `Bag, ${n} item${n > 1 ? 's' : ''}` : 'Bag, empty');
   }
-  function addToBag(id, grind = id === 'kaapi' ? 'Filter (South Indian)' : 'Whole bean') {
+  function addToBag(id, grind = id === 'kaapi' || (byId[id] && byId[id].ground) ? 'Filter (South Indian)' : 'Whole bean') {
     const l = bag.find(x => x.id === id && x.grind === grind);
     if (l) l.qty = Math.min(l.qty + 1, 20); else bag.push({ id, grind, qty: 1 });
     save(); syncBadge(true); renderBag();
@@ -1331,12 +1344,12 @@ p{margin:0}
       <div class="dr-ship">${shipLine(sub)}<div class="bar"><i style="width:${Math.min(100, sub / FREE_SHIP * 100)}%"></i></div></div>
       <ul class="dr-list">${bag.map((l, i) => { const p = byId[l.id]; return `
         <li class="line" data-i="${i}">
-          <div class="line-ph">${pouch(p, 'aria-hidden="true"')}</div>
+          <div class="line-ph">${art(p, 'aria-hidden="true"')}</div>
           <div>
             <h3>${p.name}</h3>
             <p class="roast">${p.roast} · 250 g</p>
-            <label class="sr" for="g${i}">Grind for ${p.name}</label>
-            <select id="g${i}" data-act="grind">${GRINDS.map(g => `<option${g === l.grind ? ' selected' : ''}>${g}</option>`).join('')}</select>
+            ${p.ground ? '<p class="ground">Ground for filter</p>' : `<label class="sr" for="g${i}">Grind for ${p.name}</label>
+            <select id="g${i}" data-act="grind">${GRINDS.map(g => `<option${g === l.grind ? ' selected' : ''}>${g}</option>`).join('')}</select>`}
             <div class="qty"><button type="button" data-act="dec" aria-label="One less ${p.name}">−</button><output aria-live="polite">${l.qty}</output><button type="button" data-act="inc" aria-label="One more ${p.name}"${l.qty >= 20 ? ' disabled' : ''}>+</button></div>
           </div>
           <div class="line-end"><span class="pr">${fmt(p.price * l.qty)}</span><button type="button" class="rm" data-act="rm">Remove</button></div>
@@ -1373,7 +1386,7 @@ p{margin:0}
     if (done) return;
     $('#coEmpty').hidden = !!n; $('#coGrid').hidden = !n;
     if (!n) return;
-    $('#coItems').innerHTML = bag.map(l => { const p = byId[l.id]; return `<li><div class="line-ph">${pouch(p, 'aria-hidden="true"')}<em>${l.qty}</em></div><div><b>${p.name}</b><small>${esc(l.grind)}</small></div><span>${fmt(p.price * l.qty)}</span></li>`; }).join('');
+    $('#coItems').innerHTML = bag.map(l => { const p = byId[l.id]; return `<li><div class="line-ph">${art(p, 'aria-hidden="true"')}<em>${l.qty}</em></div><div><b>${p.name}</b><small>${p.ground ? '250 g · filter powder' : esc(l.grind)}</small></div><span>${fmt(p.price * l.qty)}</span></li>`; }).join('');
     $('#coSub').textContent = fmt(sub);
     $('#coShip').textContent = sub >= FREE_SHIP ? 'Free' : 'Confirmed on call';
     $('#coTotal').textContent = fmt(sub) + (sub >= FREE_SHIP ? '' : ' + shipping');
