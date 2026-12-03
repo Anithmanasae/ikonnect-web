@@ -144,6 +144,10 @@ p{margin:0}
   .intro figure img{aspect-ratio:4/5}
 }
 
+.pgroups{display:grid;gap:clamp(40px,5vw,64px);min-width:0}
+.pgroup{min-width:0}
+.pg-title{font-size:clamp(20px,2vw,24px);margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line,rgba(0,0,0,.12));display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.pg-title span{font-size:13px;font-weight:400;letter-spacing:.04em;opacity:.7;font-family:inherit}
 .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
 @media (max-width:900px){
   .products{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(240px,44%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
@@ -786,11 +790,11 @@ p{margin:0}
   <section class="sec" id="shop" aria-labelledby="bestTitle">
     <div class="wrap shelf">
       <div class="intro">
-        <h2 class="h2" id="bestTitle">Bestsellers</h2>
-        <p class="lede">Filter coffee blends with chicory for the South Indian steel filter, and pure black coffee with none. Pick how much Arabica, Robusta and chicory you like in your cup.</p>
+        <h2 class="h2" id="bestTitle">Our coffee</h2>
+        <p class="lede">Filter coffee blends with chicory for the South Indian steel filter, pure black coffee with none, and flavoured and instant coffees for something different. Pick how much Arabica, Robusta and chicory you like in your cup.</p>
         <a class="btn btn-forest" href="#formats">Shop all coffee <svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="products" id="products" aria-label="Bestselling coffees"></div>
+      <div class="pgroups" id="products" aria-label="Our coffees"></div>
     </div>
   </section>
 
@@ -1142,6 +1146,13 @@ p{margin:0}
     { id:'aaa', size:'100 g', kind:'black coffee powder', groundNote:'Ground coffee, no chicory', name:'100% Arabica · AAA', word:'Black', roast:'Black coffee', notes:'Top-grade AAA Arabica beans only. Smooth, aromatic and clean. No chicory, no additives.', price:300, tag:'Top grade', img:'photos/black-coffee-arabica.webp', ground:true },
     { id:'aa', size:'100 g', kind:'black coffee powder', groundNote:'Ground coffee, no chicory', name:'100% Arabica · AA', word:'Black', roast:'Black coffee', notes:'AA-grade Arabica beans only. Rich aroma and bold flavour. No chicory, no additives.', price:250, tag:'Pure Arabica', img:'photos/black-coffee-arabica.webp', ground:true },
     { id:'a75', size:'250 g', kind:'filter powder', groundNote:'Ground for filter', name:'Arabica 75 · Chicory 25', word:'Filter', roast:'Filter coffee powder', notes:'75% Arabica, 25% chicory. Rich, thick decoction with a smooth finish.', price:330, tag:'Classic filter', img:'photos/blend-arabica-75.webp', ground:true },
+    { id:'cinnamon', size:'100 g', kind:'flavoured coffee', groundNote:'Flavoured coffee', name:'Cinnamon Coffee', word:'Cinnamon', roast:'Cinnamon flavour', notes:'Smooth, warm and irresistible. Coffee with a gentle cinnamon spice.', price:400, tag:'Warm spice', img:'photos/flavour-cinnamon.webp', ground:true },
+    { id:'cardamom', size:'100 g', kind:'flavoured coffee', groundNote:'Flavoured coffee', name:'Cardamom Coffee', word:'Cardamom', roast:'Cardamom flavour', notes:'Aromatic, rich and refreshing. Coffee with the warmth of elaichi.', price:400, tag:'Elaichi', img:'photos/flavour-cardamom.webp', ground:true },
+    { id:'instant', size:'100 g', kind:'instant coffee', groundNote:'No chicory, 100% coffee', name:'Instant Coffee · Strong', word:'Instant', roast:'Instant coffee', notes:'Rich, bold and full-bodied. 100% pure coffee with no chicory, ready in seconds.', price:400, tag:'Extra strong', img:'photos/instant-strong.webp', ground:true },
+    { id:'hazelnut', size:'100 g', kind:'flavoured coffee', groundNote:'Flavoured coffee', name:'Hazelnut Coffee', word:'Hazelnut', roast:'Hazelnut flavour', notes:'Single origin coffee with the smooth, nutty taste of hazelnut.', price:400, tag:'Single origin', img:'photos/flavour-hazelnut.webp', ground:true },
+    { id:'strawberry', size:'100 g', kind:'flavoured coffee', groundNote:'Flavoured coffee', name:'Strawberry Coffee', word:'Strawberry', roast:'Strawberry flavour', notes:'Fruity, smooth and irresistible. Coffee with a sweet strawberry note.', price:400, tag:'Fruity', img:'photos/flavour-strawberry.webp', ground:true },
+    { id:'caramel', size:'100 g', kind:'flavoured coffee', groundNote:'Flavoured coffee', name:'Caramel Coffee', word:'Caramel', roast:'Caramel flavour', notes:'Rich, smooth and perfectly balanced, with a sweet caramel finish.', price:400, tag:'Sweet', img:'photos/flavour-caramel.webp', ground:true },
+    { id:'chocolate', size:'100 g', kind:'flavoured coffee', groundNote:'Flavoured coffee', name:'Chocolate Coffee', word:'Chocolate', roast:'Chocolate flavour', notes:'Rich, smooth and perfectly balanced, with deep chocolate notes.', price:400, tag:'Rich chocolate', img:'photos/flavour-chocolate.webp', ground:true },
   ];
   const byId = Object.fromEntries(P.map(p => [p.id, p]));
   // colours for the drawn pouches in the "Coffee for every cup" illustration only (not for sale)
@@ -1259,7 +1270,12 @@ p{margin:0}
   $$('[data-art]').forEach(el => { el.innerHTML = ART[el.dataset.art](); });
 
   /* ---------- bestsellers ---------- */
-  $('#products').innerHTML = ['a80', 'trad', 'a75', 'bc50', 'aaa', 'aa'].map(k => {
+  const GROUPS = [
+    ['Filter coffee', '250 g · with chicory, for the steel filter', ['a80', 'trad', 'a75']],
+    ['Black coffee', '100 g · no chicory', ['bc50', 'aaa', 'aa']],
+    ['Flavoured & instant', '100 g · ₹400 each', ['cinnamon', 'cardamom', 'hazelnut', 'caramel', 'chocolate', 'strawberry', 'instant']]
+  ];
+  const card = k => {
     const p = byId[k];
     return `<article class="card" data-id="${p.id}">
       <div class="media${p.img ? ' has-shot' : ''}"><span class="tag">${p.tag}</span>${art(p, `class="pouch" role="img" aria-label="${p.name} coffee bag"`)}</div>
@@ -1270,7 +1286,11 @@ p{margin:0}
         <button type="button" class="buy"><span>Add to bag</span><span>${fmt(p.price)}</span></button>
       </div>
     </article>`;
-  }).join('');
+  };
+  $('#products').innerHTML = GROUPS.map(([t, sub, ids]) => `<div class="pgroup">
+      <h3 class="pg-title">${t} <span>${sub}</span></h3>
+      <div class="products">${ids.map(card).join('')}</div>
+    </div>`).join('');
   $('#products').addEventListener('click', e => {
     const b = e.target.closest('.buy'); if (!b) return;
     addToBag(b.closest('.card').dataset.id);
