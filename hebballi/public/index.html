@@ -300,7 +300,7 @@ p{margin:0}
 .tr-tease-ph{position:relative;display:block;overflow:hidden}
 .tr-tease-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 58%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .tr-tease-ph:hover img{transform:scale(1.04)}
-.tr-tease-ph span{position:absolute;left:16px;bottom:16px;padding:9px 14px;background:var(--forest);color:var(--cream);font:500 10.5px/1 var(--f-sans);letter-spacing:.22em;text-transform:uppercase}
+.tr-tease-ph > span:not(.ph){position:absolute;left:16px;bottom:16px;padding:9px 14px;background:var(--forest);color:var(--cream);font:500 10.5px/1 var(--f-sans);letter-spacing:.22em;text-transform:uppercase}
 .tr-tease-copy{display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0}
 .tr-tease-copy .label{color:var(--cherry)}
 .tr-tease-copy h2{font:300 clamp(2.4rem,4.2vw,3.7rem)/1.06 var(--f-serif);letter-spacing:-.015em}
@@ -468,6 +468,38 @@ p{margin:0}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* date picker */
+.dp{position:relative}
+.dp-lbl{font:500 10.5px/1.3 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3)}
+.dp-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--line);background:var(--white);font:400 19px/1.2 var(--f-serif);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.dp-btn:hover{border-color:var(--ink-3)}
+.dp-btn[aria-expanded="true"],.dp-btn:focus-visible{outline:none;border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest)}
+.dp-btn .i{color:var(--brass)}
+.dp-pop{position:absolute;left:0;top:calc(100% + 8px);z-index:20;width:min(340px,calc(100vw - 32px));padding:18px;background:var(--white);border:1px solid var(--line);box-shadow:0 28px 50px -24px rgba(22,42,34,.45);transform-origin:top left;animation:dpIn .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes dpIn{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+@media (max-width:560px){.dp-pop{right:0;width:auto;padding:14px}.dp-day{font-size:15px}}
+.dp-quick{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.dp-quick button{padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font:400 12.5px/1 var(--f-sans);cursor:pointer;transition:border-color .2s,background-color .2s}
+.dp-quick button:hover{border-color:var(--forest);background:var(--white)}
+.dp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.dp-head b{font:400 20px/1 var(--f-serif)}
+.dp-nav{display:grid;place-items:center;width:36px;height:36px;border:1px solid transparent;border-radius:50%;background:none;cursor:pointer}
+.dp-nav:hover:not(:disabled){border-color:var(--line)}
+.dp-nav:disabled{opacity:.25;cursor:default}
+.dp-nav .i{width:16px;height:16px}
+.dp-dow,.dp-row{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.dp-dow span{padding:6px 0;text-align:center;font:500 10px/1 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.dp-grid{display:grid;gap:2px}
+.dp-day{position:relative;aspect-ratio:1;display:grid;place-items:center;border:0;border-radius:50%;background:none;font:400 16px/1 var(--f-serif);color:var(--ink);cursor:pointer;transition:background-color .15s,color .15s}
+.dp-day:hover:not(:disabled):not([aria-selected="true"]){background:var(--tile)}
+.dp-day.out{visibility:hidden}
+.dp-day:disabled{color:var(--ink-3);opacity:.4;cursor:default;text-decoration:line-through;text-decoration-thickness:1px}
+.dp-day.today::after{content:"";position:absolute;bottom:6px;width:4px;height:4px;border-radius:50%;background:var(--brass)}
+.dp-day.wknd:not(:disabled):not([aria-selected="true"]){color:var(--cherry)}
+.dp-day[aria-selected="true"]{background:var(--forest);color:var(--cream)}
+.dp-day[aria-selected="true"]::after{background:var(--cream)}
+.dp-day:focus-visible{outline:1.5px solid var(--brass);outline-offset:1px}
 
 /* ---------- bag drawer ---------- */
 .scrim{position:fixed;inset:0;z-index:70;background:rgba(22,42,34,.42);opacity:0;transition:opacity .5s cubic-bezier(.2,.7,.2,1);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
@@ -943,7 +975,16 @@ p{margin:0}
           <p class="bk-help">Prefer to call? <span>+91 86184 91951</span><br>or write to <span>info@hebballiestate.com</span></p>
         </div>
         <form class="bk-card" id="bkForm" novalidate>
-          <div class="fld"><label for="tDate">Date of visit</label><input id="tDate" type="date" required></div>
+          <div class="fld dp" id="dp"><span class="dp-lbl" id="tDateLbl">Date of visit</span>
+            <button type="button" class="dp-btn" id="tDateBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="dpPop" aria-labelledby="tDateLbl tDateTxt"><span id="tDateTxt">Choose a date</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg></button>
+            <input type="hidden" id="tDate">
+            <div class="dp-pop" id="dpPop" role="dialog" aria-label="Choose the date of your visit" hidden>
+              <div class="dp-quick"><button type="button" data-q="1">Tomorrow</button><button type="button" data-q="sat">This Saturday</button><button type="button" data-q="sun">This Sunday</button></div>
+              <div class="dp-head"><button type="button" class="dp-nav" data-m="-1" aria-label="Previous month"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b id="dpMonth" aria-live="polite"></b><button type="button" class="dp-nav" data-m="1" aria-label="Next month"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+              <div class="dp-dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+              <div class="dp-grid" id="dpGrid" role="grid" aria-labelledby="dpMonth"></div>
+            </div>
+          </div>
           <fieldset>
             <legend>Choose a time slot</legend>
             <div class="slots">
@@ -1538,8 +1579,77 @@ p{margin:0}
     const NOTE = 'Charges depend on the number of people. We call you to confirm your slot and the price.';
     const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     const today = new Date();
-    dateIn.min = iso(today);
-    if (!dateIn.value) { const t = new Date(today); t.setDate(t.getDate() + 1); dateIn.value = iso(t); }
+    /* date picker: a calendar in the estate's style, from today up to a year ahead */
+    const dpBtn = $('#tDateBtn'), dpPop = $('#dpPop'), dpGrid = $('#dpGrid'), dpTxt = $('#tDateTxt');
+    const d0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const dMax = new Date(d0); dMax.setFullYear(dMax.getFullYear() + 1);
+    const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    const sameDay = (a, b) => a && b && a.toDateString() === b.toDateString();
+    const nice = d => d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    let picked = null, view = new Date(d0.getFullYear(), d0.getMonth(), 1), focusDay = null;
+    function pick(d, close) {
+      picked = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      dateIn.value = iso(picked);
+      dpTxt.textContent = nice(picked);
+      tMsg.textContent = NOTE;
+      view = new Date(picked.getFullYear(), picked.getMonth(), 1);
+      if (close) closeDp(true); else drawDp();
+    }
+    function drawDp(focus) {
+      $('#dpMonth').textContent = view.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+      $('[data-m="-1"]', dpPop).disabled = view <= new Date(d0.getFullYear(), d0.getMonth(), 1);
+      $('[data-m="1"]', dpPop).disabled = view >= new Date(dMax.getFullYear(), dMax.getMonth(), 1);
+      const first = (view.getDay() + 6) % 7, days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+      if (!focusDay || focusDay.getMonth() !== view.getMonth() || focusDay.getFullYear() !== view.getFullYear()) {
+        focusDay = picked && picked.getMonth() === view.getMonth() && picked.getFullYear() === view.getFullYear() ? picked : (view < d0 ? d0 : new Date(Math.max(view, d0)));
+      }
+      let cells = '';
+      for (let i = 0; i < 42; i++) {
+        const n = i - first + 1;
+        if (i % 7 === 0) cells += '<div class="dp-row" role="row">';
+        if (n < 1 || n > days) cells += '<span class="dp-day out" role="gridcell"></span>';
+        else {
+          const d = new Date(view.getFullYear(), view.getMonth(), n), off = d < d0 || d > dMax, wk = d.getDay() === 0 || d.getDay() === 6;
+          cells += `<button type="button" role="gridcell" class="dp-day${sameDay(d, d0) ? ' today' : ''}${wk ? ' wknd' : ''}" data-d="${iso(d)}" aria-label="${nice(d)}${sameDay(d, d0) ? ', today' : ''}" aria-selected="${sameDay(d, picked)}" tabindex="${sameDay(d, focusDay) ? 0 : -1}"${off ? ' disabled' : ''}>${n}</button>`;
+        }
+        if (i % 7 === 6) cells += '</div>';
+        if (i % 7 === 6 && n >= days) break;
+      }
+      dpGrid.innerHTML = cells;
+      if (focus) { const f = $(`[data-d="${iso(focusDay)}"]`, dpGrid); if (f) f.focus(); }
+    }
+    function openDp() {
+      focusDay = picked; if (picked) view = new Date(picked.getFullYear(), picked.getMonth(), 1);
+      dpPop.hidden = false; dpBtn.setAttribute('aria-expanded', 'true'); drawDp(true);
+    }
+    function closeDp(refocus) { if (dpPop.hidden) return; dpPop.hidden = true; dpBtn.setAttribute('aria-expanded', 'false'); if (refocus) dpBtn.focus(); }
+    dpBtn.addEventListener('click', () => dpPop.hidden ? openDp() : closeDp(false));
+    dpPop.addEventListener('click', e => {
+      const m = e.target.closest('[data-m]'), d = e.target.closest('[data-d]'), q = e.target.closest('[data-q]');
+      if (m && !m.disabled) { view = new Date(view.getFullYear(), view.getMonth() + +m.dataset.m, 1); focusDay = null; drawDp(); }
+      if (d && !d.disabled) pick(new Date(d.dataset.d + 'T00:00'), true);
+      if (q) {
+        let t = addDays(d0, 1);
+        if (q.dataset.q !== '1') { const want = q.dataset.q === 'sat' ? 6 : 0; t = addDays(d0, 1); while (t.getDay() !== want) t = addDays(t, 1); }
+        pick(t, true);
+      }
+    });
+    dpGrid.addEventListener('keydown', e => {
+      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      if (!step && !['PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) return;
+      e.preventDefault();
+      let f = new Date(focusDay);
+      if (step) f = addDays(f, step);
+      else if (e.key === 'PageUp') f.setMonth(f.getMonth() - 1);
+      else if (e.key === 'PageDown') f.setMonth(f.getMonth() + 1);
+      else if (e.key === 'Home') f = addDays(f, -((f.getDay() + 6) % 7));
+      else f = addDays(f, 6 - (f.getDay() + 6) % 7);
+      if (f < d0) f = new Date(d0); if (f > dMax) f = new Date(dMax);
+      focusDay = f; view = new Date(f.getFullYear(), f.getMonth(), 1); drawDp(true);
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dpPop.hidden) closeDp(true); });
+    document.addEventListener('pointerdown', e => { if (!dpPop.hidden && !$('#dp').contains(e.target)) closeDp(false); });
+    pick(addDays(d0, 1), false);
     const upd = () => { out.textContent = people; minus.disabled = people <= 1; plus.disabled = people >= 30; };
     bk.addEventListener('input', () => { tMsg.textContent = NOTE; });
     minus.addEventListener('click', () => { people--; tMsg.textContent = NOTE; upd(); });
@@ -1547,7 +1657,7 @@ p{margin:0}
     bk.addEventListener('submit', e => {
       e.preventDefault();
       const name = $('#tName').value.trim(), phone = $('#tPhone').value.trim();
-      if (!dateIn.value) { tMsg.textContent = 'Choose the date of your visit.'; dateIn.focus(); return; }
+      if (!dateIn.value) { tMsg.textContent = 'Choose the date of your visit.'; openDp(); return; }
       if (!name) { tMsg.textContent = 'Add your name so we know who is coming.'; $('#tName').focus(); return; }
       if (phone.replace(/\D/g, '').length < 10) { tMsg.textContent = 'Add a phone number with at least 10 digits, so we can call to confirm.'; $('#tPhone').focus(); return; }
       const day = new Date(dateIn.value + 'T00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
