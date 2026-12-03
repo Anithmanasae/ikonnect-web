@@ -323,27 +323,81 @@ p{margin:0}
 
 .tour-page.enter{animation:pageIn .5s cubic-bezier(.2,.7,.2,1)}
 @keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.tp-hero{background:radial-gradient(120% 90% at 30% 0%,#2A4B3D 0%,var(--forest) 55%,var(--forest-deep) 100%);color:var(--cream)}
+.tp-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:calc(100svh - 72px);min-height:max(560px,calc(100svh - 72px));color:var(--cream);background:var(--forest-deep);overflow:hidden}
+.tp-bg{position:absolute;inset:0;z-index:-2;margin:0}
+.tp-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 78%;animation:tpZoom 14s cubic-bezier(.2,.7,.2,1) both}
+@keyframes tpZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.tp-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,30,24,.86) 0%,rgba(14,30,24,.62) 42%,rgba(14,30,24,.12) 75%),linear-gradient(0deg,rgba(14,30,24,.75) 0%,rgba(14,30,24,0) 40%)}
 .tp-back{display:inline-flex;align-items:center;gap:10px;padding-top:24px;font:500 11px/1 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
 .tp-back:hover{color:var(--cream)}
 .tp-back .i{width:14px;height:14px}
-.tp-hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;padding-block:clamp(28px,4vw,48px) clamp(56px,7vw,96px)}
-.tp-copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px;min-width:0}
+.tp-hero > .wrap{flex:1;display:flex;flex-direction:column;width:100%}
+.tp-hero-in{flex:1;display:flex;align-items:flex-end;padding-block:clamp(40px,6vw,72px) clamp(40px,6vw,72px)}
+.tp-copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px;min-width:0;max-width:640px}
 .tp-copy .label{color:var(--brass);letter-spacing:.3em}
-.tp-hero h1{font:300 clamp(2.8rem,5.2vw,4.6rem)/1.04 var(--f-serif);letter-spacing:-.015em}
+.tp-hero h1{font:300 clamp(2.8rem,6vw,5.2rem)/1.02 var(--f-serif);letter-spacing:-.015em;text-wrap:balance}
 .tp-hero h1 em{font-style:italic}
-.tp-lede{max-width:44ch;font-size:16px;color:rgba(243,238,227,.82)}
-.tp-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:6px 0 4px;border-top:1px solid rgba(243,238,227,.22)}
+.tp-lede{max-width:46ch;font-size:16.5px;color:rgba(243,238,227,.88)}
+.tp-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:6px 0 4px;border-top:1px solid rgba(243,238,227,.28)}
 .tp-facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:16px 14px 0 0}
-.tp-facts div + div{padding-left:18px;border-left:1px solid rgba(243,238,227,.22)}
-.tp-facts dt{margin-top:6px;font:500 10px/1.3 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(243,238,227,.62)}
+.tp-facts div + div{padding-left:18px;border-left:1px solid rgba(243,238,227,.28)}
+.tp-facts dt{margin-top:6px;font:500 10px/1.3 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(243,238,227,.7)}
 .tp-facts dd{margin:0;font:400 clamp(1.2rem,2vw,1.6rem)/1.1 var(--f-serif)}
 .tp-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
 .tp-ctas .tlink{color:var(--cream)}
-.tp-photo{margin:0}
-.tp-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 55%}
-.tp-photo figcaption{margin-top:12px;font:italic 400 15px/1.4 var(--f-serif);color:rgba(243,238,227,.72)}
-@media (max-width:900px){.tp-hero-in{grid-template-columns:1fr}.tp-photo{max-width:540px}}
+.tp-scroll{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(28px,5vw,64px);display:flex;flex-direction:column;align-items:center;gap:12px;font:500 10px/1 var(--f-sans);letter-spacing:.3em;text-transform:uppercase;color:rgba(243,238,227,.8);writing-mode:vertical-rl}
+.tp-scroll::after{content:"";width:1px;height:56px;background:linear-gradient(rgba(243,238,227,.8),rgba(243,238,227,0));animation:tpCue 2.2s ease-in-out infinite}
+@keyframes tpCue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+@media (max-width:760px){.tp-hero::after{background:linear-gradient(0deg,rgba(14,30,24,.92) 0%,rgba(14,30,24,.72) 50%,rgba(14,30,24,.55) 100%)}.tp-bg img{object-position:50% 70%}.tp-scroll{display:none}}
+
+/* the visit, step by step, with the estate's own photos */
+.tp-steps{margin:clamp(40px,5vw,72px) 0 0;padding:0;list-style:none;counter-reset:st}
+.tp-step{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,6vw,96px);align-items:center;padding-block:clamp(28px,4vw,48px)}
+.tp-step + .tp-step{border-top:1px solid var(--line)}
+.tp-step:nth-child(even) figure{order:2}
+.tp-step figure{position:relative;margin:0;overflow:hidden}
+.tp-step img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.tp-step.tall img{aspect-ratio:5/4}
+.tp-step figcaption{position:absolute;left:14px;bottom:14px;padding:7px 12px;background:rgba(243,238,227,.92);font:500 10px/1 var(--f-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--forest)}
+.tp-step-txt{display:flex;flex-direction:column;gap:14px;max-width:460px}
+.tp-step-n{display:flex;align-items:center;gap:14px;font:500 11px/1 var(--f-sans);letter-spacing:.24em;text-transform:uppercase;color:var(--cherry)}
+.tp-step-n::before{counter-increment:st;content:"0" counter(st);font:300 46px/1 var(--f-serif);letter-spacing:0;color:var(--brass)}
+.tp-step h3{font:400 clamp(1.7rem,2.6vw,2.3rem)/1.1 var(--f-serif)}
+.tp-step p{color:var(--ink-2)}
+.tp-step .note{padding-left:14px;border-left:2px solid var(--brass);font:italic 400 17px/1.45 var(--f-serif);color:var(--ink)}
+@media (max-width:760px){.tp-step{grid-template-columns:1fr;gap:22px}.tp-step:nth-child(even) figure{order:0}.tp-step img,.tp-step.tall img{aspect-ratio:4/3}}
+
+/* a full-width photo pause between the story and the details */
+.tp-band{position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(360px,62vh,620px);padding:64px 0;color:var(--cream);text-align:center;overflow:hidden}
+.tp-band img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.tp-band::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(14,30,24,.45)}
+.tp-band blockquote{max-width:20ch;margin:0 auto;font:300 clamp(2rem,4.4vw,3.6rem)/1.1 var(--f-serif);letter-spacing:-.01em;text-wrap:balance}
+.tp-band blockquote em{font-style:italic;color:var(--brass)}
+.tp-band p{margin-top:18px;font:500 10.5px/1 var(--f-sans);letter-spacing:.28em;text-transform:uppercase;color:rgba(243,238,227,.8)}
+
+/* find us: the roadside board */
+.tp-find{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,6vw,96px);align-items:center}
+.tp-find figure{margin:0;overflow:hidden}
+.tp-find img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:70% 50%}
+.tp-find-txt{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.tp-find-txt .label{color:var(--cherry)}
+.tp-find-txt h2{font:300 clamp(2.2rem,3.6vw,3.2rem)/1.07 var(--f-serif);letter-spacing:-.015em}
+.tp-find-txt h2 em{font-style:italic}
+.tp-find-txt address{font:normal 400 19px/1.45 var(--f-serif)}
+.tp-find-txt p{color:var(--ink-2)}
+.tp-find-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn-line{border:1px solid var(--forest);color:var(--forest);background:transparent}
+.btn-line:hover{background:var(--forest);color:var(--cream)}
+@media (max-width:860px){.tp-find{grid-template-columns:1fr}}
+
+/* sticky booking bar on phones */
+.tp-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;background:var(--forest);color:var(--cream);box-shadow:0 12px 32px rgba(14,30,24,.3);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.tp-bar.on{transform:none}
+.tp-bar span{font:400 16px/1.2 var(--f-serif)}
+.tp-bar small{display:block;font:500 9.5px/1.3 var(--f-sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(243,238,227,.7)}
+.tp-bar .btn{padding:12px 16px;white-space:nowrap}
+@media (max-width:760px){.tp-bar{display:flex}}
+@media (prefers-reduced-motion:reduce){.tp-bg img,.tp-scroll::after{animation:none}.tp-bar{transition:none}}
 
 .tp-intro{max-width:720px}
 .tp-intro .label{color:var(--cherry)}
@@ -387,14 +441,13 @@ p{margin:0}
 .why-head h2{font:300 clamp(2.2rem,3.6vw,3.2rem)/1.07 var(--f-serif);letter-spacing:-.015em}
 .why-head h2 em{font-style:italic}
 .why-head .quote{font:italic 400 20px/1.4 var(--f-serif);color:var(--cherry)}
-.why-head img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%}
 .why-list{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .why-list li{display:flex;align-items:flex-start;gap:16px;padding:26px 20px 26px 0;border-bottom:1px solid var(--line)}
 .why-list li:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}
 .why-list .xp-ic{flex:none;width:42px;height:42px}
 .why-list h3{font:400 21px/1.25 var(--f-serif)}
 .why-list p{margin-top:4px;font-size:15px;color:var(--ink-2)}
-@media (max-width:900px){.why{grid-template-columns:1fr}.why-head{position:static}.why-head img{max-width:540px}}
+@media (max-width:900px){.why{grid-template-columns:1fr}.why-head{position:static}}
 @media (max-width:560px){.why-list{grid-template-columns:1fr}.why-list li:nth-child(even){padding-left:0;border-left:0}}
 .slots{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .slots .chip{padding:11px 12px}
@@ -706,6 +759,8 @@ p{margin:0}
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
   <symbol id="i-sunrise" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6.5 16a5.5 5.5 0 0 1 11 0M3 19.5h18M12 4.5v3M4.6 9.1l2 1.6M19.4 9.1l-2 1.6"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.4"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M6.6 3.5h3l1.5 4.2-2 1.3a11 11 0 0 0 5.9 5.9l1.3-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
   <symbol id="i-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5c1.2-4 4-6 7-6s5.8 2 7 6"/></g></symbol>
 </svg>
 
@@ -880,14 +935,15 @@ p{margin:0}
 </main>
 
 <main id="plantation-tour" class="tour-page" hidden aria-labelledby="tpTitle">
-  <section class="tp-hero">
+  <section class="tp-hero" id="tpHero">
+    <figure class="tp-bg"><img src="photos/tour-walk.webp" width="765" height="1020" alt="A visitor walks along a path between coffee plants under tall shade trees at Hebballi Estate" fetchpriority="high"></figure>
     <div class="wrap">
       <a class="tp-back" href="#tours"><svg class="i"><use href="#i-back"/></svg> Back to the estate</a>
       <div class="tp-hero-in">
         <div class="tp-copy">
           <p class="label">Hebballi coffee plantation tour</p>
           <h1 id="tpTitle">Experience coffee, nature <em>and tradition.</em></h1>
-          <p class="tp-lede">Walk through our plantation near Chikmagalur with the owner, watch coffee being roasted, learn how it is grown and taste it fresh from the estate. Visits run in short slots through the day, from 6 in the morning.</p>
+          <p class="tp-lede">Walk the shaded coffee rows of our estate near Chikmagalur with the owner, watch coffee being roasted and taste it fresh, right where it grows.</p>
           <dl class="tp-facts">
             <div><dt>Where</dt><dd>Chikmagalur</dd></div>
             <div><dt>Your guide</dt><dd>The owner</dd></div>
@@ -895,18 +951,60 @@ p{margin:0}
           </dl>
           <div class="tp-ctas">
             <a class="btn btn-brass" href="#book">Book a slot <svg class="i"><use href="#i-arrow"/></svg></a>
-            <a class="tlink" href="#experience">See what's included</a>
+            <a class="tlink" href="#visit">See how a visit goes</a>
           </div>
         </div>
-        <figure class="tp-photo">
-          <img src="photos/walking-rows.webp" width="736" height="1312" alt="A grower in a straw hat walks between rows of coffee on a hillside, with mountains behind">
-          <figcaption>Walk through the plantation, feel the journey, sip the difference.</figcaption>
-        </figure>
       </div>
+    </div>
+    <span class="tp-scroll" aria-hidden="true">Scroll</span>
+  </section>
+
+  <section class="sec" id="visit" aria-labelledby="visitTitle" style="scroll-margin-top:80px">
+    <div class="wrap">
+      <div class="tp-intro">
+        <p class="label">Your visit</p>
+        <h2 id="visitTitle">From the gate <em>to the cup</em></h2>
+        <p class="lede">Here is how a morning or afternoon at Hebballi goes. Every photo on this page was taken on the estate.</p>
+      </div>
+      <ol class="tp-steps">
+        <li class="tp-step">
+          <figure><img src="photos/tour-house.webp" width="1360" height="1020" alt="The Hebballi estate house with a red roof, surrounded by tall trees" loading="lazy"><figcaption>The estate house</figcaption></figure>
+          <div class="tp-step-txt">
+            <p class="tp-step-n">Arrive</p>
+            <h3>Arrive at the estate home</h3>
+            <p>Drive in off Mallenahalli Road and park by the house. The owner meets you here, and the walk starts a few steps away, among the coffee.</p>
+          </div>
+        </li>
+        <li class="tp-step tall">
+          <figure><img src="photos/tour-path.webp" width="574" height="1020" alt="A narrow earth path leading between coffee bushes under tall shade trees" loading="lazy" style="object-position:50% 70%"><figcaption>The plantation path</figcaption></figure>
+          <div class="tp-step-txt">
+            <p class="tp-step-n">Walk</p>
+            <h3>Walk into the shade</h3>
+            <p>A quiet earth path leads under tall trees into the coffee rows. As you walk, the owner explains Arabica, Robusta and Liberica, the shade, the spacing and how the plants are cared for.</p>
+            <p class="note">Bring your camera. The rows make some of the best photos and reels in Chikmagalur.</p>
+          </div>
+        </li>
+        <li class="tp-step tall">
+          <figure><img src="photos/tour-blossom.webp" width="574" height="1020" alt="White coffee blossoms on a branch, with the plantation behind" loading="lazy" style="object-position:50% 88%"><figcaption>Coffee in bloom</figcaption></figure>
+          <div class="tp-step-txt">
+            <p class="tp-step-n">Look closer</p>
+            <h3>See coffee in every season</h3>
+            <p>After the first summer showers, usually in March or April, the plants cover themselves in white blossom that smells like jasmine. Later in the year you see the green and ripe red cherries that become your cup.</p>
+          </div>
+        </li>
+        <li class="tp-step tall">
+          <figure><img src="photos/tour-canopy.webp" width="700" height="1020" alt="Looking up through tall shade trees at a clear blue sky" loading="lazy" style="object-position:50% 45%"><figcaption>Under the canopy</figcaption></figure>
+          <div class="tp-step-txt">
+            <p class="tp-step-n">Taste</p>
+            <h3>Roast, taste and slow down</h3>
+            <p>Back near the house, watch beans roast from green to brown, taste Arabica and Robusta black coffee side by side, and finish with a cup of fresh estate filter coffee, on us.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="sec" id="experience" aria-labelledby="xpTitle" style="scroll-margin-top:100px">
+  <section class="sec" id="experience" aria-labelledby="xpTitle" style="scroll-margin-top:80px;background:var(--white)">
     <div class="wrap">
       <div class="tp-intro">
         <p class="label">On the tour</p>
@@ -933,7 +1031,7 @@ p{margin:0}
         <p class="label">Why Hebballi</p>
         <h2 id="whyTitle">Why choose <em>Hebballi Coffee Estate?</em></h2>
         <p class="quote">More than just coffee, it's an experience.</p>
-        <img src="photos/ripe-cherry.webp" width="735" height="919" alt="A weathered hand holding a single ripe red coffee cherry" loading="lazy">
+        <a class="btn btn-forest" href="#book" style="align-self:flex-start">Book a slot <svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
       <ul class="why-list">
           <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span><div><h3>Top rated on Google</h3><p>Trusted and loved by the coffee lovers who have visited us.</p></div></li>
@@ -946,7 +1044,23 @@ p{margin:0}
     </div>
   </section>
 
-  <section class="sec tp-end" aria-label="Questions and booking">
+  <section class="sec" aria-labelledby="findTitle">
+    <div class="wrap tp-find">
+      <figure><img src="photos/tour-board.webp" width="1360" height="1020" alt="The Hebballi Estate board by the road, reading: for estate tour call +91 86184 91951" loading="lazy"></figure>
+      <div class="tp-find-txt">
+        <p class="label">Find us</p>
+        <h2 id="findTitle">Look for our board <em>by the road</em></h2>
+        <address>Bavikatte, Hebballi,<br>Mallenahalli Road,<br>Chikmagalur 577131</address>
+        <p>The Hebballi Estate board stands at the gate on Mallenahalli Road. Call us when you are close and we'll guide you in.</p>
+        <div class="tp-find-acts">
+          <a class="btn btn-forest" href="https://www.google.com/maps/search/?api=1&amp;query=Hebballi%20Estate%2C%20Mallenahalli%20Road%2C%20Chikmagalur%20577131" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> Get directions</a>
+          <a class="btn btn-line" href="tel:+918618491951"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> +91 86184 91951</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tp-end" aria-label="Questions and booking" style="background:var(--white)">
     <div class="wrap">
       <div class="faq" style="margin-top:0">
         <div>
@@ -1026,6 +1140,10 @@ p{margin:0}
       </div>
     </div>
   </section>
+  <div class="tp-bar" id="tpBar" aria-hidden="true">
+    <span><small>Plantation tour</small>With the owner</span>
+    <a class="btn btn-brass" href="#book" tabindex="-1">Book a slot</a>
+  </div>
 </main>
 <main id="checkout" class="view-page" hidden aria-labelledby="coTitle">
   <section class="co">
@@ -1688,6 +1806,18 @@ p{margin:0}
   }
   window.addEventListener('hashchange', route);
   route();
+  // on a direct visit the browser jumps to the #plantation-tour / #checkout anchor after loading: start these pages at the top
+  window.addEventListener('load', () => { const h = location.hash.slice(1); if (h === 'plantation-tour' || h === 'checkout') window.scrollTo({ top: 0, behavior: 'instant' }); });
+
+  /* tour page: a booking bar on phones, shown once the hero has gone and hidden again at the booking form */
+  const tpBar = $('#tpBar'), tpHero = $('#tpHero'), bookEl = $('#book');
+  if (tpBar) {
+    let raf = 0;
+    const sync = () => { raf = 0; if (tourV.hidden) return tpBar.classList.remove('on');
+      const vh = innerHeight; tpBar.classList.toggle('on', tpHero.getBoundingClientRect().bottom < 0 && bookEl.getBoundingClientRect().top > vh * 0.9); };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(sync); };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('hashchange', ask);
+  }
 
 })();
 </script>
@@ -1717,9 +1847,9 @@ p{margin:0}
   if (!mo) return;
 
   /* scroll reveals: text rises in, groups stagger, photos open like a window */
-  const one = '.sec .label:not(.hero-kicker), .h2, .sec .lede, .intro .tlink, .intro .btn, .story-copy > *, .tr-tease-copy > *, .tr-tease-cta, .quiz-copy > *, .qcard, .tp-copy > *, .tp-intro > *, .why-head > *, .bk-info > *, .bk-card, .faq, .ftr .wrap > *';
+  const one = '.sec .label:not(.hero-kicker), .h2, .sec .lede, .intro .tlink, .intro .btn, .story-copy > *, .tr-tease-copy > *, .tr-tease-cta, .quiz-copy > *, .qcard, .tp-intro > *, .tp-step-txt > *, .tp-find-txt > *, .why-head > *, .bk-info > *, .bk-card, .faq, .ftr .wrap > *';
   const groups = ['.products > .card', '.formats > .fmt', '.xp-grid > .xp', '.why-list > *', '.facts > *', '.tp-facts > *', '.faq-list > *'];
-  const photos = '.story-photo, .tr-tease-ph, .tp-photo, .intro figure';
+  const photos = '.story-photo, .tr-tease-ph, .tp-step figure, .tp-find figure, .intro figure';
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   const mark = (el, cls, delay) => { if (el.closest('.hero') || el.classList.contains('rv') || el.classList.contains('rv-ph')) return; el.classList.add(cls); if (delay) el.style.setProperty('--d', delay + 's'); io.observe(el); };
   $$(photos).forEach(el => mark(el, 'rv-ph'));
@@ -1727,7 +1857,7 @@ p{margin:0}
   $$(one).forEach(el => { if (!el.matches(photos)) mark(el, 'rv'); });
 
   /* parallax: the photo drifts inside its frame; the hero copy eases away as you scroll */
-  const par = $$('.story-photo img, .tr-tease-ph img, .tp-photo img').map(img => {
+  const par = $$('.story-photo img, .tr-tease-ph img').map(img => {
     const w = document.createElement('span'); w.className = 'ph'; img.parentNode.insertBefore(w, img); w.appendChild(img); return img;
   });
   const heroIn = document.querySelector('.hero-inner'), hdr = document.querySelector('.hdr'), bar = document.getElementById('progress');
