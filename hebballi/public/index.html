@@ -426,12 +426,13 @@ p{margin:0}
 .qres{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center}
 .qres .media{aspect-ratio:3/4}
 .qres .media .pouch{width:66%}
+.qres .media .shot{width:100%;height:auto}
 .qres-copy{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .qres-copy .label{color:var(--cherry)}
 .qgrind{margin-top:8px;padding:12px 14px;background:var(--paper);border-left:2px solid var(--brass);font-size:14px}
 .qacts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:12px}
 @media (max-width:860px){.quiz-grid{grid-template-columns:1fr}}
-@media (max-width:480px){.qres{grid-template-columns:1fr}.qres .media{aspect-ratio:4/3;max-width:240px}.qres .media .pouch{width:40%}}
+@media (max-width:480px){.qres{grid-template-columns:1fr}.qres .media{aspect-ratio:4/3;max-width:240px}.qres .media .pouch{width:40%}.qres .media:has(.shot){aspect-ratio:auto;max-width:170px}}
 
 /* footer */
 .ftr{background:var(--forest-deep);color:var(--cream);padding-block:clamp(64px,7vw,88px) 32px;scroll-margin-top:96px}
@@ -786,7 +787,7 @@ p{margin:0}
     <div class="wrap shelf">
       <div class="intro">
         <h2 class="h2" id="bestTitle">Bestsellers</h2>
-        <p class="lede">The coffees our customers reorder most. From bright and fruity to deep and chocolatey, there's a roast for every morning.</p>
+        <p class="lede">Our filter coffee blends, ground fresh for the South Indian steel filter. Pick how much Arabica, Robusta and chicory you like in your cup.</p>
         <a class="btn btn-forest" href="#formats">Shop all coffee <svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="products" id="products" aria-label="Bestselling coffees"></div>
@@ -868,7 +869,7 @@ p{margin:0}
     <div class="wrap quiz-grid">
       <div class="quiz-copy">
         <h2 id="quizTitle">Which coffee should you get?</h2>
-        <p class="lede">Take our quick quiz to find out what suits you best. We'll grind it for the way you brew.</p>
+        <p class="lede">Take our quick quiz to find the blend that suits the way you drink your coffee.</p>
         <p class="note">Three questions · 30 seconds</p>
       </div>
       <div class="qcard" aria-live="polite">
@@ -1138,18 +1139,14 @@ p{margin:0}
     { id:'a80', name:'Arabica 80 · Chicory 20', word:'Filter', roast:'Filter coffee powder', notes:'80% Arabica, 20% chicory. Smooth, aromatic and light on the chicory.', price:370, tag:'Most Arabica', img:'photos/blend-arabica-80.webp', ground:true },
     { id:'trad', name:'Traditional Blend', word:'Filter', roast:'Filter coffee powder', notes:'50% Arabica, 30% Robusta, 20% chicory. Strong, full-bodied, great with milk.', price:330, tag:'Strong & bold', img:'photos/blend-traditional.webp', ground:true },
     { id:'a75', name:'Arabica 75 · Chicory 25', word:'Filter', roast:'Filter coffee powder', notes:'75% Arabica, 25% chicory. Rich, thick decoction with a smooth finish.', price:330, tag:'Classic filter', img:'photos/blend-arabica-75.webp', ground:true },
-    { id:'mist', name:'Mist Line', word:'Medium', roast:'Medium roast', notes:'Jaggery, orange peel, cocoa nib', price:640, tag:'Bestseller',
-      c:{ body:'#2F4A3D', label:'#F2EDE2', ink:'#24382E' } },
-    { id:'night', name:'Night Shift', word:'Dark', roast:'Dark roast', notes:'Dark chocolate, molasses, toasted almond', price:595, tag:'Great with milk',
-      c:{ body:'#2B2724', label:'#EAE2D3', ink:'#2B2724' } },
-    { id:'cherry', name:'Cherry Bloom', word:'Light', roast:'Light roast', notes:'Strawberry, hibiscus, panela', price:760, tag:'Limited lot',
-      c:{ body:'#7A1E2A', label:'#F4EEE4', ink:'#6A1824' } },
-    { id:'kaapi', name:'Hebballi Kaapi', word:'Medium-dark', roast:'Medium-dark roast, with chicory', notes:'Toffee, malted milk, roasted cashew', price:420, tag:'For the steel filter',
-      c:{ body:'#B98E60', label:'#F6F1E7', ink:'#3E2C1D' } },
-    { id:'peaberry', name:'Peaberry', word:'Medium', roast:'Medium roast', notes:'Plum, brown sugar, cocoa', price:780, tag:'Hand-sorted',
-      c:{ body:'#D8D1C1', label:'#1F3A2F', ink:'#EEE7D8' } }
   ];
   const byId = Object.fromEntries(P.map(p => [p.id, p]));
+  // colours for the drawn pouches in the "Coffee for every cup" illustration only (not for sale)
+  const DRAWN = {
+    night:    { name:'Traditional', word:'Strong',  c:{ body:'#2B2724', label:'#EAE2D3', ink:'#2B2724' } },
+    peaberry: { name:'Arabica 80',  word:'Smooth',  c:{ body:'#D8D1C1', label:'#1F3A2F', ink:'#EEE7D8' } },
+    kaapi:    { name:'Arabica 75',  word:'Classic', c:{ body:'#B98E60', label:'#F6F1E7', ink:'#3E2C1D' } }
+  };
   const fmt = n => '₹' + n.toLocaleString('en-IN');
 
   /* ---------- packaging renders ---------- */
@@ -1182,8 +1179,8 @@ p{margin:0}
       <text x="100" y="146.5" text-anchor="middle" font-family="${SANS}" font-size="4.4" letter-spacing="1.8" fill="${ink}" fill-opacity=".8">COFFEE ESTATE</text>
       <path d="M86 156H114" stroke="${ink}" stroke-opacity=".55" stroke-width=".5"/>
       <text x="100" y="176" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="${fs}" fill="${ink}">${p.name}</text>
-      <text x="100" y="190" text-anchor="middle" font-family="${SANS}" font-size="5" letter-spacing="1.5" fill="${ink}" fill-opacity=".85">${p.word.toUpperCase()} ROAST</text>
-      <text x="100" y="212" text-anchor="middle" font-family="${SANS}" font-size="4.4" letter-spacing="1.4" fill="${ink}" fill-opacity=".7">250 G · WHOLE BEAN</text>
+      <text x="100" y="190" text-anchor="middle" font-family="${SANS}" font-size="5" letter-spacing="1.5" fill="${ink}" fill-opacity=".85">${p.word.toUpperCase()} BLEND</text>
+      <text x="100" y="212" text-anchor="middle" font-family="${SANS}" font-size="4.4" letter-spacing="1.4" fill="${ink}" fill-opacity=".7">250 G · FILTER POWDER</text>
       <path d="${POUCH}" fill="url(#${id}h)"/>
       <rect x="41" y="16" width="118" height="18" rx="1.5" fill="url(#${id}h)"/>`;
   }
@@ -1203,9 +1200,9 @@ p{margin:0}
       const a = 'g' + (uid++), b = 'g' + (uid++), c = 'g' + (uid++);
       return `<svg viewBox="0 0 400 300" aria-hidden="true"><defs>${shadeDefs(a)}${shadeDefs(b)}${shadeDefs(c)}</defs>
         <ellipse cx="200" cy="284" rx="170" ry="8" fill="#2A2520" opacity=".26" filter="url(#${a}b)"/>
-        <g transform="translate(18 22) scale(.86)">${pouchBody(byId.night, a)}</g>
-        <g transform="translate(210 22) scale(.86)">${pouchBody(byId.peaberry, b)}</g>
-        <g transform="translate(100 0)">${pouchBody(byId.kaapi, c)}</g></svg>`;
+        <g transform="translate(18 22) scale(.86)">${pouchBody(DRAWN.night, a)}</g>
+        <g transform="translate(210 22) scale(.86)">${pouchBody(DRAWN.peaberry, b)}</g>
+        <g transform="translate(100 0)">${pouchBody(DRAWN.kaapi, c)}</g></svg>`;
     },
     drip() {
       const f = 'g' + (uid++);
@@ -1259,7 +1256,7 @@ p{margin:0}
   $$('[data-art]').forEach(el => { el.innerHTML = ART[el.dataset.art](); });
 
   /* ---------- bestsellers ---------- */
-  $('#products').innerHTML = ['a80', 'trad', 'a75', 'mist', 'night', 'cherry'].map(k => {
+  $('#products').innerHTML = ['a80', 'trad', 'a75'].map(k => {
     const p = byId[k];
     return `<article class="card" data-id="${p.id}">
       <div class="media${p.img ? ' has-shot' : ''}"><span class="tag">${p.tag}</span>${art(p, `class="pouch" role="img" aria-label="${p.name} coffee bag"`)}</div>
@@ -1300,7 +1297,7 @@ p{margin:0}
     if (pop) { cc.classList.remove('pop'); void cc.offsetWidth; cc.classList.add('pop'); }
     $('#cartBtn').setAttribute('aria-label', n ? `Bag, ${n} item${n > 1 ? 's' : ''}` : 'Bag, empty');
   }
-  function addToBag(id, grind = id === 'kaapi' || (byId[id] && byId[id].ground) ? 'Filter (South Indian)' : 'Whole bean') {
+  function addToBag(id, grind = byId[id] && byId[id].ground ? 'Filter (South Indian)' : 'Whole bean') {
     const l = bag.find(x => x.id === id && x.grind === grind);
     if (l) l.qty = Math.min(l.qty + 1, 20); else bag.push({ id, grind, qty: 1 });
     save(); syncBadge(true); renderBag();
@@ -1508,31 +1505,23 @@ p{margin:0}
 
   /* ---------- quiz ---------- */
   const QUIZ = [
-    { key: 'brew', q: 'How do you brew at home?', opts: [
-      ['filter', 'Steel filter', 'The South Indian two-tier filter'],
-      ['pourover', 'Pour-over', 'V60, Kalita or Chemex'],
-      ['press', 'French press', 'Or an AeroPress'],
-      ['moka', 'Moka pot or espresso', 'Stovetop or machine'],
-      ['none', "I don't own any gear", 'Just a kettle and a mug']] },
-    { key: 'milk', q: 'How do you usually take it?', opts: [
-      ['black', 'Black', 'Nothing added'],
-      ['milk', 'With milk', 'And maybe a little sugar'],
-      ['ice', 'Over ice', 'Cold, whatever the weather']] },
-    { key: 'flavor', q: 'Which flavours do you enjoy?', opts: [
-      ['fruity', 'Fruity and bright', 'Berries, florals, citrus'],
-      ['choc', 'Chocolate and nuts', 'Cocoa, caramel, almond'],
-      ['bold', 'Bold and intense', 'Dark, heavy, smoky']] }
+    { key: 'milk', q: 'How do you take your coffee?', opts: [
+      ['black', 'Black', 'Just the decoction and hot water'],
+      ['milk', 'With milk', 'A classic tumbler of filter coffee'],
+      ['sweet', 'Milky and sweet', 'Plenty of milk and sugar']] },
+    { key: 'body', q: 'How strong do you like it?', opts: [
+      ['mild', 'Mild and smooth', 'Easy to drink, any time of day'],
+      ['medium', 'Medium', 'Full flavour without the bite'],
+      ['strong', 'Strong', 'A proper wake-up kick']] },
+    { key: 'chicory', q: 'How do you feel about chicory?', opts: [
+      ['less', 'Just a hint', 'I want to taste the coffee first'],
+      ['classic', 'The classic amount', 'Like a good Bengaluru darshini'],
+      ['thick', 'Bring it on', 'Thick, dark decoction']] }
   ];
   const SCORE = {
-    filter: { kaapi: 3, night: 1 }, pourover: { cherry: 2, peaberry: 2, mist: 1 }, press: { mist: 2, night: 1, peaberry: 1 },
-    moka: { night: 3, mist: 1 }, none: { mist: 2, kaapi: 1 },
-    black: { cherry: 2, peaberry: 2, mist: 1 }, milk: { kaapi: 2, night: 2 }, ice: { mist: 2, night: 1, cherry: 1 },
-    fruity: { cherry: 3, peaberry: 1 }, choc: { mist: 2, peaberry: 2, night: 1 }, bold: { night: 3, kaapi: 2 }
-  };
-  const GRIND = {
-    filter: 'We’ll grind it fine, for your steel filter.', pourover: 'We’ll grind it medium-fine, for pour-over.',
-    press: 'We’ll grind it coarse, for your French press.', moka: 'We’ll grind it fine, for moka pot and espresso.',
-    none: 'We’ll send it as drip bags, so you need no gear.'
+    black: { a80: 3, a75: 1 }, milk: { a75: 2, trad: 2 }, sweet: { trad: 3, a75: 1 },
+    mild: { a80: 3 }, medium: { a75: 3, a80: 1 }, strong: { trad: 3 },
+    less: { a80: 3 }, classic: { a75: 3 }, thick: { trad: 2, a75: 2 }
   };
   const ans = {}; let qi = 0;
   const qTitle = $('#qTitle'), qOpts = $('#qOpts'), qAsk = $('#qAsk'), qRes = $('#qResult'), qBack = $('#qBack');
@@ -1559,13 +1548,13 @@ p{margin:0}
     progress(3, 'Your match');
     qAsk.style.display = 'none'; qRes.hidden = false; qBack.hidden = false;
     qRes.innerHTML = `<div class="qres">
-        <div class="media">${pouch(best, 'class="pouch" aria-hidden="true"')}</div>
+        <div class="media">${art(best, 'class="pouch" aria-hidden="true"')}</div>
         <div class="qres-copy">
           <p class="label">Your match</p>
           <h3 class="qtitle" id="qResTitle" tabindex="-1">${best.name}</h3>
           <p class="roast">${best.roast}</p>
           <p class="notes">${best.notes}</p>
-          <p class="qgrind">${GRIND[ans.brew]}</p>
+          <p class="qgrind">250 g, ground for the South Indian steel filter.</p>
           <div class="qacts">
             <button type="button" class="btn btn-forest" id="qAdd">Add to bag · ${fmt(best.price)}</button>
             <button type="button" class="tlink" id="qRestart">Start over</button>
