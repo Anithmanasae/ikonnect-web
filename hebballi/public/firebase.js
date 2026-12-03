@@ -11,9 +11,15 @@
     appId: '1:10652617669:web:8a02d70a89f0a4422419ac'
   });
   const db = app.firestore();
+  /* local testing only: on localhost with ?emulator, use the Firebase emulator instead of live data */
+  if (location.hostname === 'localhost' && new URLSearchParams(location.search).has('emulator')) db.useEmulator('127.0.0.1', 8085);
   window.hebballiSave = function (collection, data) {
     const doc = Object.assign({}, data, { createdAt: firebase.firestore.FieldValue.serverTimestamp() });
     if (collection === 'tourRequests' || collection === 'orders') doc.status = 'new';
     return db.collection(collection).add(doc);
+  };
+  // The coffees the owner manages in the admin panel (an empty list means: keep the built-in one)
+  window.hebballiProducts = function () {
+    return db.collection('products').get().then(s => s.docs.map(d => Object.assign({}, d.data(), { id: d.id })));
   };
 })();

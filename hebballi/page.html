@@ -135,6 +135,8 @@ p{margin:0}
 .pgroup{min-width:0}
 .pg-title{font-size:clamp(20px,2vw,24px);margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line,rgba(0,0,0,.12));display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .pg-title span{font-size:13px;font-weight:400;letter-spacing:.04em;opacity:.7;font-family:inherit}
+.buy:disabled{opacity:.45;cursor:not-allowed}
+.card.sold .media{filter:grayscale(.5)}
 .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
 @media (max-width:900px){
   .products{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(240px,44%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
@@ -1113,25 +1115,33 @@ p{margin:0}
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const SERIF = "Newsreader, Georgia, serif", SANS = "Jost, Arial, sans-serif", MARK = "Marcellus, Georgia, serif";
 
-  const P = [
-    { id:'a80', size:'250 g', kind:'filter powder', groundNote:'Ground for filter', name:'Arabica 80 · Chicory 20', word:'Filter', roast:'Filter coffee powder', notes:'80% Arabica, 20% chicory. Smooth, aromatic and light on the chicory.', price:370, tag:'Most Arabica', img:'photos/blend-arabica-80.webp', ground:true },
-    { id:'trad', size:'250 g', kind:'filter powder', groundNote:'Ground for filter', name:'Traditional Blend', word:'Filter', roast:'Filter coffee powder', notes:'50% Arabica, 30% Robusta, 20% chicory. Strong, full-bodied, great with milk.', price:330, tag:'Strong & bold', img:'photos/blend-traditional.webp', ground:true },
-    { id:'bc50', size:'100 g', kind:'black coffee powder', groundNote:'Ground coffee, no chicory', name:'Arabica & Robusta Black Coffee', word:'Black', roast:'Black coffee', notes:'50% Arabica, 50% Robusta. Balanced taste, rich aroma and a bold finish. No chicory, no additives.', price:230, tag:'No chicory', img:'photos/black-coffee-50-50.webp', ground:true },
-    { id:'aaa', size:'100 g', kind:'black coffee powder', groundNote:'Ground coffee, no chicory', name:'100% Arabica · AAA', word:'Black', roast:'Black coffee', notes:'Top-grade AAA Arabica beans only. Smooth, aromatic and clean. No chicory, no additives.', price:300, tag:'Top grade', img:'photos/black-coffee-arabica.webp', ground:true },
-    { id:'aa', size:'100 g', kind:'black coffee powder', groundNote:'Ground coffee, no chicory', name:'100% Arabica · AA', word:'Black', roast:'Black coffee', notes:'AA-grade Arabica beans only. Rich aroma and bold flavour. No chicory, no additives.', price:250, tag:'Pure Arabica', img:'photos/black-coffee-arabica.webp', ground:true },
-    { id:'a75', size:'250 g', kind:'filter powder', groundNote:'Ground for filter', name:'Arabica 75 · Chicory 25', word:'Filter', roast:'Filter coffee powder', notes:'75% Arabica, 25% chicory. Rich, thick decoction with a smooth finish.', price:330, tag:'Classic filter', img:'photos/blend-arabica-75.webp', ground:true },
-    { id:'cinnamon', size:'100 g', kind:'flavoured coffee', groundNote:'Flavoured coffee', name:'Cinnamon Coffee', word:'Cinnamon', roast:'Cinnamon flavour', notes:'Smooth, warm and irresistible. Coffee with a gentle cinnamon spice.', price:400, tag:'Warm spice', img:'photos/flavour-cinnamon.webp', ground:true },
-    { id:'cardamom', size:'100 g', kind:'flavoured coffee', groundNote:'Flavoured coffee', name:'Cardamom Coffee', word:'Cardamom', roast:'Cardamom flavour', notes:'Aromatic, rich and refreshing. Coffee with the warmth of elaichi.', price:400, tag:'Elaichi', img:'photos/flavour-cardamom.webp', ground:true },
-    { id:'instant', size:'100 g', kind:'instant coffee', groundNote:'No chicory, 100% coffee', name:'Instant Coffee · Strong', word:'Instant', roast:'Instant coffee', notes:'Rich, bold and full-bodied. 100% pure coffee with no chicory, ready in seconds.', price:400, tag:'Extra strong', img:'photos/instant-strong.webp', ground:true },
-    { id:'hazelnut', size:'100 g', kind:'flavoured coffee', groundNote:'Flavoured coffee', name:'Hazelnut Coffee', word:'Hazelnut', roast:'Hazelnut flavour', notes:'Single origin coffee with the smooth, nutty taste of hazelnut.', price:400, tag:'Single origin', img:'photos/flavour-hazelnut.webp', ground:true },
-    { id:'strawberry', size:'100 g', kind:'flavoured coffee', groundNote:'Flavoured coffee', name:'Strawberry Coffee', word:'Strawberry', roast:'Strawberry flavour', notes:'Fruity, smooth and irresistible. Coffee with a sweet strawberry note.', price:400, tag:'Fruity', img:'photos/flavour-strawberry.webp', ground:true },
-    { id:'caramel', size:'100 g', kind:'flavoured coffee', groundNote:'Flavoured coffee', name:'Caramel Coffee', word:'Caramel', roast:'Caramel flavour', notes:'Rich, smooth and perfectly balanced, with a sweet caramel finish.', price:400, tag:'Sweet', img:'photos/flavour-caramel.webp', ground:true },
-    { id:'chocolate', size:'100 g', kind:'flavoured coffee', groundNote:'Flavoured coffee', name:'Chocolate Coffee', word:'Chocolate', roast:'Chocolate flavour', notes:'Rich, smooth and perfectly balanced, with deep chocolate notes.', price:400, tag:'Rich chocolate', img:'photos/flavour-chocolate.webp', ground:true },
-    { id:'kaju', size:'100 g', kind:'flavoured coffee', groundNote:'Flavoured coffee', name:'Kaju Coffee', word:'Kaju', roast:'Kaju flavour', notes:'Rich, smooth and perfectly balanced, with the creamy taste of cashew.', price:400, tag:'Cashew', img:'photos/flavour-kaju.webp', ground:true },
-    { id:'rob', size:'100 g', kind:'black coffee powder', groundNote:'Ground coffee, no chicory', name:'100% Robusta', word:'Black', roast:'Black coffee', notes:'Carefully roasted Robusta beans only. Bold, strong and full-bodied, with a rich aroma. No chicory.', price:200, tag:'Bold & strong', img:'photos/black-coffee-robusta.webp', ground:true },
-    { id:'alc', size:'100 g', kind:'filter powder', groundNote:'Ground for filter', name:'Arabica · Liberica · Chicory', word:'Filter', roast:'Filter coffee powder', notes:'50% Arabica, 30% Liberica, 20% chicory. A single origin blend, freshly roasted.', price:280, tag:'Liberica blend', img:'photos/blend-arabica-liberica.webp', ground:true },
-  ];
-  const byId = Object.fromEntries(P.map(p => [p.id, p]));
+  /* ---------- products: the built-in list (products.js), replaced by the owner's live list from the admin panel ---------- */
+  const CAT = {
+    filter:    { kind: 'filter powder',       note: 'Ground for filter',        roast: 'Filter coffee powder' },
+    black:     { kind: 'black coffee powder', note: 'Ground coffee, no chicory', roast: 'Black coffee' },
+    flavoured: { kind: 'flavoured coffee',    note: 'Flavoured coffee',          roast: 'Flavoured coffee' },
+    instant:   { kind: 'instant coffee',      note: 'No chicory, 100% coffee',   roast: 'Instant coffee' }
+  };
+  const clean = (t, max) => String(t == null ? '' : t).replace(/[<>"`]/g, '').slice(0, max);
+  const safeImg = s => typeof s === 'string' && /^(\/?photos\/[\w.-]+|data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+)$/.test(s) ? s.replace(/^\//, '') : '';
+  function norm(d) {
+    const cat = CAT[d.category] ? d.category : 'filter', c = CAT[cat], name = clean(d.name, 80) || 'Coffee';
+    return { id: clean(d.id, 60), name, category: cat, size: clean(d.size, 20), price: Math.max(0, Math.round(Number(d.price) || 0)),
+      tag: clean(d.tag, 30), roast: clean(d.roast, 60) || c.roast, notes: clean(d.notes, 400), img: safeImg(d.img),
+      kind: c.kind, groundNote: c.note, ground: true, word: name.split(' ')[0], order: Number(d.order) || 0,
+      visible: d.visible !== false, inStock: d.inStock !== false, c: { body: '#D8D1C1', label: '#1F3A2F', ink: '#EEE7D8' } };
+  }
+  const P = [], byId = {};
+  function setProducts(list) {
+    const l = list.map(norm).filter(p => p.id && p.visible && p.price > 0).sort((a, b) => a.order - b.order);
+    if (!l.length) return false;
+    P.splice(0, P.length, ...l);
+    Object.keys(byId).forEach(k => delete byId[k]); l.forEach(p => { byId[p.id] = p; });
+    return true;
+  }
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem('hb-products')); } catch (e) {}
+  if (!(Array.isArray(cached) && setProducts(cached))) setProducts(window.HEBBALLI_PRODUCTS || []);
   // colours for the drawn pouches in the "Coffee for every cup" illustration only (not for sale)
   const DRAWN = {
     night:    { name:'Traditional', word:'Strong',  c:{ body:'#2B2724', label:'#EAE2D3', ink:'#2B2724' } },
@@ -1199,27 +1209,33 @@ p{margin:0}
   $$('[data-art]').forEach(el => { el.innerHTML = ART[el.dataset.art](); });
 
   /* ---------- bestsellers ---------- */
-  const GROUPS = [
-    ['Filter coffee', 'with chicory, for the steel filter', ['a80', 'trad', 'a75', 'alc']],
-    ['Black coffee', '100 g · no chicory', ['bc50', 'aaa', 'aa', 'rob']],
-    ['Flavoured & instant', '100 g · ₹400 each', ['cinnamon', 'cardamom', 'hazelnut', 'caramel', 'chocolate', 'kaju', 'strawberry', 'instant']]
-  ];
-  const card = k => {
-    const p = byId[k];
-    return `<article class="card" data-id="${p.id}">
-      <div class="media${p.img ? ' has-shot' : ''}"><span class="tag">${p.tag}</span>${art(p, `class="pouch" role="img" aria-label="${p.name} coffee bag"`)}</div>
+  const GROUPS = [['Filter coffee', ['filter']], ['Black coffee', ['black']], ['Flavoured & instant', ['flavoured', 'instant']]];
+  const card = p => `<article class="card${p.inStock ? '' : ' sold'}" data-id="${p.id}">
+      <div class="media${p.img ? ' has-shot' : ''}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}${art(p, `class="pouch" role="img" aria-label="${p.name} coffee bag"`)}</div>
       <div class="card-body">
         <h3>${p.name}</h3>
         <p class="roast">${p.roast}${p.size ? ' · ' + p.size : ''}</p>
         <p class="notes">${p.notes}</p>
-        <button type="button" class="buy"><span>Add to bag</span><span>${fmt(p.price)}</span></button>
+        <button type="button" class="buy"${p.inStock ? '' : ' disabled'}><span>${p.inStock ? 'Add to bag' : 'Sold out'}</span><span>${fmt(p.price)}</span></button>
       </div>
     </article>`;
-  };
-  $('#products').innerHTML = GROUPS.map(([t, sub, ids]) => `<div class="pgroup">
-      <h3 class="pg-title">${t} <span>${sub}</span></h3>
-      <div class="products">${ids.map(card).join('')}</div>
-    </div>`).join('');
+  function groupSub(cats, list) {
+    const sizes = [...new Set(list.map(p => p.size).filter(Boolean))], prices = [...new Set(list.map(p => p.price))];
+    if (cats[0] === 'filter') return 'with chicory, for the steel filter';
+    const sz = sizes.length === 1 ? sizes[0] : '';
+    if (cats[0] === 'black') return [sz, 'no chicory'].filter(Boolean).join(' · ');
+    return [sz, prices.length === 1 ? fmt(prices[0]) + ' each' : ''].filter(Boolean).join(' · ');
+  }
+  function renderShop() {
+    $('#products').innerHTML = GROUPS.map(([t, cats]) => {
+      const list = P.filter(p => cats.includes(p.category));
+      return list.length ? `<div class="pgroup">
+      <h3 class="pg-title">${t} <span>${groupSub(cats, list)}</span></h3>
+      <div class="products">${list.map(card).join('')}</div>
+    </div>` : '';
+    }).join('');
+  }
+  renderShop();
   $('#products').addEventListener('click', e => {
     const b = e.target.closest('.buy'); if (!b) return;
     addToBag(b.closest('.card').dataset.id);
@@ -1250,6 +1266,7 @@ p{margin:0}
     $('#cartBtn').setAttribute('aria-label', n ? `Bag, ${n} item${n > 1 ? 's' : ''}` : 'Bag, empty');
   }
   function addToBag(id, grind = byId[id] && byId[id].ground ? 'Filter (South Indian)' : 'Whole bean') {
+    if (!byId[id] || !byId[id].inStock) return;
     const l = bag.find(x => x.id === id && x.grind === grind);
     if (l) l.qty = Math.min(l.qty + 1, 20); else bag.push({ id, grind, qty: 1 });
     save(); syncBadge(true); renderBag();
@@ -1495,8 +1512,9 @@ p{margin:0}
   qBack.addEventListener('click', () => { if (!qRes.hidden) { renderQ(true); return; } if (qi > 0) { qi--; renderQ(true); } });
   function showResult() {
     const tally = Object.fromEntries(P.map(p => [p.id, 0]));
-    Object.values(ans).forEach(v => Object.entries(SCORE[v] || {}).forEach(([k, n]) => tally[k] += n));
-    const best = P.reduce((m, p) => tally[p.id] > tally[m.id] ? p : m, P[0]);
+    Object.values(ans).forEach(v => Object.entries(SCORE[v] || {}).forEach(([k, n]) => { if (k in tally) tally[k] += n; }));
+    const pool = P.filter(p => p.inStock && (p.category === 'filter' || p.category === 'black'));
+    const best = (pool.length ? pool : P).reduce((m, p) => tally[p.id] > tally[m.id] ? p : m, (pool.length ? pool : P)[0]);
     progress(3, 'Your match');
     qAsk.style.display = 'none'; qRes.hidden = false; qBack.hidden = false;
     qRes.innerHTML = `<div class="qres">
@@ -1622,6 +1640,20 @@ p{margin:0}
     });
     upd();
   }
+
+  /* ---------- live products from the admin panel ---------- */
+  function applyLive(docs) {
+    if (!docs.length || !setProducts(docs)) return;
+    try { localStorage.setItem('hb-products', JSON.stringify(docs)); } catch (e) {}
+    renderShop();
+    const before = bag.length;
+    bag = bag.filter(l => byId[l.id] && byId[l.id].inStock);
+    if (bag.length !== before) save();
+    syncBadge(); renderBag();
+    if (!coV.hidden) renderCheckout();
+  }
+  function loadLive() { if (window.hebballiProducts) window.hebballiProducts().then(applyLive).catch(() => {}); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadLive); else loadLive();
 
   /* ---------- views: the homepage, the plantation tour page and checkout ---------- */
   const homeV = $('#home'), tourV = $('#plantation-tour'), coV = $('#checkout'), VIEWS = [homeV, tourV, coV];

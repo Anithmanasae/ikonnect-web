@@ -88,48 +88,120 @@ h1,h2,h3,p{margin:0}
   .g-side{place-items:start center;padding:34px 20px 48px;margin-top:-18px;border-radius:20px 20px 0 0;position:relative}
 }
 
-/* top bar */
-.top{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
-.top-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(16px,env(safe-area-inset-left))}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:40px;height:auto}
-.brand b{display:block;font:400 19px/1.1 var(--f-serif)}
-.brand small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
-.who{display:flex;align-items:center;gap:16px;font-size:13px;color:var(--ink-2)}
-.live{display:inline-flex;align-items:center;gap:7px}
-.live i{width:8px;height:8px;border-radius:50%;background:#3E8A5E;box-shadow:0 0 0 0 rgba(62,138,94,.5);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(62,138,94,0)}100%{box-shadow:0 0 0 0 rgba(62,138,94,0)}}
-@media (max-width:640px){.who .email,.live span{display:none}}
+/* ---------- app shell: menu on the left, content on the right ---------- */
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh;min-height:100dvh}
+.side{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:6px;padding:22px 16px 18px;background:linear-gradient(180deg,#1B3229 0%,var(--forest-deep) 100%);color:var(--cream);overflow-y:auto;z-index:30}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 22px;margin-bottom:8px;border-bottom:1px solid rgba(243,238,227,.1);text-decoration:none}
+.brand img{width:42px;height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.3))}
+.brand b{display:block;font:400 20px/1.1 var(--f-serif)}
+.brand small{display:block;margin-top:3px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(243,238,227,.55)}
+.nav-k{padding:14px 12px 6px;font:500 10px/1 var(--f-sans);letter-spacing:.24em;text-transform:uppercase;color:rgba(243,238,227,.4)}
+.nav-i{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:10px;background:none;color:rgba(243,238,227,.72);font:400 14.5px/1 var(--f-sans);text-align:left;text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s}
+.nav-i svg{width:19px;height:19px;flex:none}
+.nav-i:hover{background:rgba(243,238,227,.06);color:var(--cream)}
+.nav-i[aria-current="page"]{background:rgba(243,238,227,.1);color:#fff}
+.nav-i[aria-current="page"]::before{content:"";position:absolute;left:-16px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--brass)}
+.nav-i .badge{margin-left:auto}
+.nav-i .cnt{margin-left:auto;font-size:12px;color:rgba(243,238,227,.45)}
+.side-foot{margin-top:auto;display:grid;gap:4px;padding-top:16px;border-top:1px solid rgba(243,238,227,.1)}
+.me{display:flex;align-items:center;gap:10px;padding:10px 12px 4px;font-size:12.5px;color:rgba(243,238,227,.6);min-width:0}
+.me span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live i{display:inline-block;width:8px;height:8px;flex:none;border-radius:50%;background:#5DBB83;box-shadow:0 0 0 0 rgba(93,187,131,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(93,187,131,0)}100%{box-shadow:0 0 0 0 rgba(93,187,131,0)}}
+.mtop{display:none}
+.side-scrim{display:none}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .mtop{position:sticky;top:0;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--forest-deep);color:var(--cream)}
+  .mtop .brand{padding:0;margin:0;border:0}
+  .mtop .brand img{width:34px}
+  .mtop .brand b{font-size:17px}
+  .menu-b{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:10px;background:rgba(243,238,227,.08);color:var(--cream);cursor:pointer}
+  .menu-b svg{width:22px;height:22px}
+  .side{position:fixed;left:0;top:0;bottom:0;width:min(290px,84vw);transform:translateX(-102%);transition:transform .4s cubic-bezier(.76,0,.24,1);box-shadow:20px 0 50px -20px rgba(0,0,0,.5)}
+  .side.open{transform:none}
+  .side-scrim{position:fixed;inset:0;z-index:29;display:block;background:rgba(22,42,34,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+  .side-scrim.on{opacity:1;pointer-events:auto}
+}
 
-main{max-width:1280px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 80px}
-.hello{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px}
-.hello h1{font:300 clamp(28px,4vw,40px)/1.1 var(--f-serif)}
-.hello p{color:var(--ink-2);font-size:14px}
+/* ---------- content ---------- */
+.content{min-width:0}
+main{max-width:1240px;margin:0 auto;padding:34px clamp(16px,3.4vw,48px) 90px}
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:26px}
+.ph .label{color:var(--brass);letter-spacing:.26em}
+.ph h1{margin-top:8px;font:300 clamp(30px,3.6vw,44px)/1.05 var(--f-serif);letter-spacing:-.01em}
+.ph p.sub{margin-top:8px;color:var(--ink-2);font:italic 400 16.5px/1.45 var(--f-serif)}
+.ph-act{display:flex;flex-wrap:wrap;gap:10px}
+.btn.r,.card2 .btn{border-radius:10px}
+.btn svg{width:16px;height:16px}
+.btn.ghost{border-radius:10px}
 
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px}
-.stat{padding:18px 20px;background:var(--white);border:1px solid var(--line)}
-.stat b{display:block;margin-top:8px;font:400 30px/1 var(--f-serif);font-variant-numeric:tabular-nums}
-.stat small{display:block;margin-top:6px;font-size:12.5px;color:var(--ink-3)}
+.card2{padding:22px 22px 20px;background:var(--white);border:1px solid var(--line);border-radius:16px}
+.card2 h2{font:400 21px/1.2 var(--f-serif)}
+.card2 .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.card2 .hd small{color:var(--ink-3);font-size:12.5px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.grid3{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media (max-width:1100px){.grid2,.grid3{grid-template-columns:1fr}}
+
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.stat{position:relative;padding:18px 18px 16px;background:var(--white);border:1px solid var(--line);border-radius:16px;text-align:left;font:inherit;color:inherit;cursor:default}
+button.stat{cursor:pointer;transition:border-color .15s,transform .15s}
+button.stat:hover{border-color:#CFC8BA;transform:translateY(-1px)}
+.stat b{display:block;margin-top:10px;font:400 32px/1 var(--f-serif);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat small{display:block;margin-top:8px;font-size:12.5px;color:var(--ink-3)}
 .stat.hot{background:var(--forest);border-color:var(--forest);color:var(--cream)}
 .stat.hot .label,.stat.hot small{color:rgba(243,238,227,.7)}
-@media (max-width:860px){.stats{grid-template-columns:1fr 1fr}}
+@media (max-width:1200px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}.stat b{font-size:27px}}
 
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
-.tab{position:relative;display:flex;align-items:center;gap:8px;padding:14px 16px;border:0;background:none;font:500 12px/1 var(--f-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);cursor:pointer;white-space:nowrap}
-.tab[aria-selected="true"]{color:var(--ink)}
-.tab[aria-selected="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--forest)}
-.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--cherry);color:#fff;font-size:11px;letter-spacing:0}
+.seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.seg button{padding:7px 12px;border:0;border-radius:7px;background:none;font-size:12.5px;color:var(--ink-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+/* bar chart (single series: order value per day) */
+.chart{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.yax{display:flex;flex-direction:column;justify-content:space-between;height:200px;font-size:11px;color:var(--ink-3);text-align:right;font-variant-numeric:tabular-nums}
+.plot{position:relative;height:200px;border-bottom:1px solid #D9D3C7}
+.plot .gl{position:absolute;left:0;right:0;height:0;border-top:1px dashed #ECE8E0}
+.bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:2px}
+.bar{position:relative;flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;cursor:default}
+.bar i{display:block;width:100%;min-height:0;border-radius:4px 4px 0 0;background:var(--forest);transition:background-color .15s}
+.bar.zero i{height:2px!important;border-radius:0;background:#E8E3D9}
+.bar:hover i{background:#2E5A47}
+.xax{grid-column:2;display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--ink-3)}
+.tip{position:absolute;z-index:5;pointer-events:none;padding:9px 12px;border-radius:10px;background:var(--forest-deep);color:var(--cream);font-size:12.5px;line-height:1.4;white-space:nowrap;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);transform:translate(-50%,calc(-100% - 10px))}
+.tip b{display:block;font:400 17px/1.2 var(--f-serif)}
+
+/* horizontal bars (top coffees, sales by type) */
+.hb{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.hb li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
+.hb .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.hb .v{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums;text-align:right}
+.hb .tr{grid-column:1/-1;height:8px;border-radius:4px;background:var(--tile);overflow:hidden}
+.hb .tr i{display:block;height:100%;border-radius:4px;background:var(--forest)}
+.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pipe button{display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-align:left;cursor:pointer}
+.pipe button:hover{border-color:#CFC8BA}
+.pipe b{font:400 24px/1 var(--f-serif)}
+.mini{margin:0;padding:0;list-style:none}
+.mini li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mini li:last-child{border-bottom:0}
+.mini small{color:var(--ink-3)}
+.muted{color:var(--ink-3);font-size:13.5px}
 
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:13px;cursor:pointer}
+.chip{padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:13px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
 .chip em{font-style:normal;opacity:.6;margin-left:4px}
-.search{flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--line);background:var(--white)}
+.search{flex:1;min-width:200px;height:42px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--white)}
+.search:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(31,58,47,.1)}
 .tools .spacer{flex:1}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--cherry);color:#fff;font-size:11px;letter-spacing:0}
 
-.list{background:var(--white);border:1px solid var(--line)}
-.rowi{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;padding:16px 18px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;transition:background-color .15s}
+.list{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rowi{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;padding:16px 20px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;transition:background-color .15s}
 .rowi:last-child{border-bottom:0}
 .rowi:hover{background:var(--paper)}
 .rowi.is-new{box-shadow:inset 3px 0 0 var(--cherry)}
@@ -150,10 +222,58 @@ main{max-width:1280px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-le
 }
 .empty{padding:48px 20px;text-align:center;color:var(--ink-2);font:italic 400 18px/1.4 var(--f-serif)}
 
+/* products */
+.banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:16px;padding:18px 20px;border:1px solid #E8D9B8;border-radius:16px;background:#FBF5E8}
+.banner b{display:block;font:400 19px/1.2 var(--f-serif)}
+.banner p{margin-top:4px;color:var(--ink-2);font-size:13.5px}
+.prow{display:grid;grid-template-columns:auto 64px minmax(0,1.6fr) minmax(0,.8fr) auto auto;gap:16px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.prow.off{background:#FCFBF8}
+.prow.off .pthumb,.prow.off .pname{opacity:.5}
+.mv{display:grid;gap:2px}
+.mv button{display:grid;place-items:center;width:26px;height:22px;border:0;border-radius:6px;background:none;color:var(--ink-3);cursor:pointer}
+.mv button:hover:not(:disabled){background:var(--tile);color:var(--ink)}
+.mv button:disabled{opacity:.25;cursor:default}
+.mv svg{width:14px;height:14px}
+.pthumb{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--tile)}
+.pname b{display:block;font-weight:500}
+.pname small{display:block;margin-top:3px;color:var(--ink-3);font-size:12.5px}
+.pprice{font:400 19px/1 var(--f-serif);font-variant-numeric:tabular-nums}
+.pprice small{display:block;margin-top:4px;font:400 12px/1.2 var(--f-sans);color:var(--ink-3)}
+.tg{display:flex;flex-wrap:wrap;gap:6px}
+.tgl{display:inline-flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:12.5px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.tgl i{position:relative;width:30px;height:18px;border-radius:9px;background:#D9D3C7;transition:background-color .2s}
+.tgl i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tgl[aria-pressed="true"] i{background:var(--forest)}
+.tgl[aria-pressed="true"] i::after{transform:translateX(12px)}
+.pact{display:flex;gap:6px}
+@media (max-width:900px){
+  .prow{grid-template-columns:auto 56px minmax(0,1fr) auto;gap:10px 12px}
+  .pthumb{width:56px;height:56px}
+  .prow .tg{grid-column:2/-1;grid-row:2}
+  .prow .pact{grid-column:2/-1;grid-row:3}
+  .prow .mv{grid-row:1/4}
+}
+
+/* product form */
+.pf{display:grid;gap:16px}
+.pf .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pf label.label{display:block;margin-bottom:7px;color:var(--ink-2)}
+.pf input[type=text],.pf input[type=number],.pf select,.pf textarea{width:100%;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--white);font-size:15px}
+.pf textarea{height:auto;min-height:92px;padding:12px 14px;resize:vertical;line-height:1.5}
+.pf input:focus,.pf select:focus,.pf textarea:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(31,58,47,.1)}
+.pf .hint{margin-top:6px;font-size:12px;color:var(--ink-3)}
+.pf .req{color:var(--cherry)}
+.photo{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}
+.photo .pv{width:120px;height:120px;border-radius:14px;background:var(--tile) center/cover no-repeat;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-3);font-size:12px;text-align:center}
+.photo .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.pf-foot{position:sticky;bottom:-40px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px -22px -40px;padding:16px 22px;background:var(--paper);border-top:1px solid var(--line)}
+
 /* detail drawer */
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(22,42,34,.4);opacity:0;transition:opacity .35s var(--ease)}
 .scrim.on{opacity:1}
-.drawer{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(520px,100%);display:flex;flex-direction:column;background:var(--paper);transform:translateX(102%);transition:transform .5s cubic-bezier(.76,0,.24,1);box-shadow:-30px 0 60px -40px rgba(0,0,0,.5)}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(540px,100%);display:flex;flex-direction:column;background:var(--paper);transform:translateX(102%);transition:transform .5s cubic-bezier(.76,0,.24,1);box-shadow:-30px 0 60px -40px rgba(0,0,0,.5)}
 .drawer.on{transform:none}
 .dh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line);background:var(--white)}
 .dh h2{font:400 26px/1.1 var(--f-serif)}
@@ -162,7 +282,7 @@ main{max-width:1280px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-le
 .db{flex:1;overflow-y:auto;padding:20px 22px 40px;display:grid;gap:22px;align-content:start}
 .sec h3{margin-bottom:10px}
 .contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.box{padding:16px 18px;background:var(--white);border:1px solid var(--line)}
+.box{padding:16px 18px;background:var(--white);border:1px solid var(--line);border-radius:12px}
 .box p+p{margin-top:4px}
 .items{margin:0;padding:0;list-style:none}
 .items li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -235,44 +355,88 @@ main{max-width:1280px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-le
 </section>
 
 <!-- dashboard -->
-<div id="app" hidden>
-  <header class="top">
-    <div class="top-in">
-      <a class="brand" href="/" target="_blank" rel="noopener"><img src="/photos/hebballi-logo.png" width="360" height="407" alt=""><span><b>Hebballi Estate</b><small>Owner panel</small></span></a>
-      <div class="who"><span class="live"><i></i><span>Live</span></span><span class="email" id="meEmail"></span><button class="btn ghost small" type="button" data-out>Sign out</button></div>
-    </div>
+<div id="app" class="shell" hidden>
+  <header class="mtop">
+    <a class="brand" href="#overview"><img src="/photos/hebballi-logo.png" width="360" height="407" alt=""><span><b>Hebballi Estate</b></span></a>
+    <button class="menu-b" type="button" id="menuB" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </header>
+  <div class="side-scrim" id="sideScrim"></div>
+  <aside class="side" id="side" aria-label="Owner panel menu">
+    <a class="brand" href="#overview"><img src="/photos/hebballi-logo.png" width="360" height="407" alt=""><span><b>Hebballi Estate</b><small>Owner panel</small></span></a>
+    <nav aria-label="Sections">
+      <p class="nav-k">Business</p>
+      <a class="nav-i" href="#overview" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="8" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="14.5" width="7" height="6" rx="1.5"/></svg>Overview</a>
+      <a class="nav-i" href="#orders" data-v="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Orders <span class="badge" id="bOrders" hidden></span></a>
+      <a class="nav-i" href="#visits" data-v="visits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Estate visits <span class="badge" id="bTours" hidden></span></a>
+      <p class="nav-k">Shop</p>
+      <a class="nav-i" href="#products" data-v="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5h9c.4 3 1 10 1.4 15.2.1.9-.6 1.8-1.6 1.8H7.7c-1 0-1.7-.9-1.6-1.8C6.5 13.5 7.1 6.5 7.5 3.5Z"/><path d="M9.5 10h5M9.5 13h5"/></svg>Products <span class="cnt" id="cProducts"></span></a>
+      <a class="nav-i" href="#newsletter" data-v="newsletter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Newsletter <span class="cnt" id="cNews"></span></a>
+    </nav>
+    <div class="side-foot">
+      <a class="nav-i" href="/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>View website</a>
+      <button class="nav-i" type="button" data-out><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg>Sign out</button>
+      <p class="me live"><i></i><span id="meEmail"></span></p>
+    </div>
+  </aside>
+
+  <div class="content">
   <main>
-    <div class="hello"><div><p class="label" id="today"></p><h1 id="greet">Good day</h1></div><p id="summary"></p></div>
+    <!-- overview -->
+    <section class="view" id="v-overview">
+      <div class="ph">
+        <div><p class="label" id="today"></p><h1 id="greet">Good day</h1><p class="sub" id="summary"></p></div>
+        <div class="seg" id="range" role="group" aria-label="Time range"><button type="button" data-d="7" aria-pressed="false">7 days</button><button type="button" data-d="30" aria-pressed="true">30 days</button><button type="button" data-d="90" aria-pressed="false">90 days</button></div>
+      </div>
+      <div class="stats">
+        <button type="button" class="stat hot" data-go-v="orders" data-f="new"><p class="label">New orders</p><b id="stNew">0</b><small>Waiting for your call</small></button>
+        <div class="stat"><p class="label">Confirmed sales</p><b id="stSales">₹0</b><small id="stSalesSub">Paid, shipped or delivered</small></div>
+        <div class="stat"><p class="label">Orders</p><b id="stOrders">0</b><small id="stAvg">Average ₹0</small></div>
+        <button type="button" class="stat" data-go-v="visits"><p class="label">Visits, next 7 days</p><b id="stTours">0</b><small id="stToursNew">0 new requests</small></button>
+        <button type="button" class="stat" data-go-v="products"><p class="label">Coffees on sale</p><b id="stProducts">0</b><small id="stProductsSub"></small></button>
+      </div>
+      <div class="card2" style="margin-top:16px">
+        <div class="hd"><h2>Order value per day</h2><small id="chartSub"></small></div>
+        <div class="chart" id="chart"></div>
+      </div>
+      <div class="grid3">
+        <div class="card2"><div class="hd"><h2>Top coffees</h2><small id="topSub">By bags ordered</small></div><ul class="hb" id="topList"></ul></div>
+        <div class="card2"><div class="hd"><h2>Sales by type</h2><small>Order value</small></div><ul class="hb" id="typeList"></ul></div>
+      </div>
+      <div class="grid2">
+        <div class="card2"><div class="hd"><h2>Order pipeline</h2><small>All time</small></div><div class="pipe" id="pipe"></div></div>
+        <div class="card2"><div class="hd"><h2>Coming up at the estate</h2><a class="link" href="#visits">All visits</a></div><ul class="mini" id="soonList"></ul></div>
+      </div>
+    </section>
 
-    <div class="stats">
-      <div class="stat hot"><p class="label">New orders</p><b id="stNew">0</b><small>Waiting for your call</small></div>
-      <div class="stat"><p class="label">Sales this month</p><b id="stSales">₹0</b><small>Paid, shipped or delivered</small></div>
-      <div class="stat"><p class="label">Visits in the next 7 days</p><b id="stTours">0</b><small id="stToursNew">0 new requests</small></div>
-      <div class="stat"><p class="label">Newsletter</p><b id="stNews">0</b><small>People signed up</small></div>
-    </div>
-
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="tab-orders" aria-controls="p-orders" aria-selected="true">Orders <span class="badge" id="bOrders" hidden></span></button>
-      <button class="tab" role="tab" id="tab-tours" aria-controls="p-tours" aria-selected="false">Estate visits <span class="badge" id="bTours" hidden></span></button>
-      <button class="tab" role="tab" id="tab-news" aria-controls="p-news" aria-selected="false">Newsletter</button>
-    </div>
-
-    <section id="p-orders" role="tabpanel" aria-labelledby="tab-orders">
-      <div class="tools"><div class="chips" id="oChips"></div><input class="search" id="oSearch" type="search" placeholder="Search name, phone, order number, city"><button class="btn ghost small" type="button" id="oCsv">Download CSV</button></div>
+    <!-- orders -->
+    <section class="view" id="v-orders" hidden>
+      <div class="ph"><div><p class="label">Business</p><h1>Orders</h1><p class="sub">Call each new order to confirm, then move it along as it ships.</p></div><div class="ph-act"><button class="btn ghost small" type="button" id="oCsv">Download CSV</button></div></div>
+      <div class="tools"><div class="chips" id="oChips"></div><input class="search" id="oSearch" type="search" placeholder="Search name, phone, order number, city"></div>
       <div class="list" id="oList"><p class="loading">Loading orders…</p></div>
     </section>
 
-    <section id="p-tours" role="tabpanel" aria-labelledby="tab-tours" hidden>
-      <div class="tools"><div class="chips" id="tChips"></div><input class="search" id="tSearch" type="search" placeholder="Search name or phone"><button class="btn ghost small" type="button" id="tCsv">Download CSV</button></div>
+    <!-- visits -->
+    <section class="view" id="v-visits" hidden>
+      <div class="ph"><div><p class="label">Business</p><h1>Estate visits</h1><p class="sub">Plantation tour requests from the website.</p></div><div class="ph-act"><button class="btn ghost small" type="button" id="tCsv">Download CSV</button></div></div>
+      <div class="tools"><div class="chips" id="tChips"></div><input class="search" id="tSearch" type="search" placeholder="Search name or phone"></div>
       <div class="list" id="tList"><p class="loading">Loading visits…</p></div>
     </section>
 
-    <section id="p-news" role="tabpanel" aria-labelledby="tab-news" hidden>
-      <div class="tools"><p id="nCount" style="color:var(--ink-2)"></p><span class="spacer"></span><button class="btn ghost small" type="button" id="nCopy">Copy all emails</button><button class="btn ghost small" type="button" id="nCsv">Download CSV</button></div>
+    <!-- products -->
+    <section class="view" id="v-products" hidden>
+      <div class="ph"><div><p class="label">Shop</p><h1>Products</h1><p class="sub">The coffees on the website. Changes show on the shop straight away.</p></div><div class="ph-act"><button class="btn r" type="button" id="pAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add coffee</button></div></div>
+      <div class="banner" id="pSeed" hidden><div><b>Your shop is showing the built-in coffee list</b><p>Load it here once to edit prices, photos and stock. The website will then use this list.</p></div><button class="btn r small" type="button" id="pSeedBtn">Load the current coffees</button></div>
+      <div class="tools"><div class="chips" id="pChips"></div><input class="search" id="pSearch" type="search" placeholder="Search coffees"></div>
+      <div class="list" id="pList"><p class="loading">Loading products…</p></div>
+    </section>
+
+    <!-- newsletter -->
+    <section class="view" id="v-newsletter" hidden>
+      <div class="ph"><div><p class="label">Shop</p><h1>Newsletter</h1><p class="sub" id="nCount"></p></div><div class="ph-act"><button class="btn ghost small" type="button" id="nCopy">Copy all emails</button><button class="btn ghost small" type="button" id="nCsv">Download CSV</button></div></div>
       <div class="list" id="nList"><p class="loading">Loading sign-ups…</p></div>
     </section>
   </main>
+  </div>
 </div>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -282,6 +446,7 @@ main{max-width:1280px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-le
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="/products.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -376,7 +541,7 @@ main{max-width:1280px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-le
   const T_STEPS = ['new', 'confirmed', 'completed', 'cancelled'];
   const LABEL = { new: 'New', confirmed: 'Confirmed', paid: 'Paid', shipped: 'Shipped', delivered: 'Delivered', completed: 'Visited', cancelled: 'Cancelled' };
   const PAY = { 'upi-on-call': 'UPI / bank transfer', cod: 'Cash on delivery' };
-  let orders = [], tours = [], news = [], unsub = [], firstLoad = { orders: true, tours: true };
+  let orders = [], tours = [], news = [], products = [], productsLoaded = false, unsub = [], firstLoad = { orders: true, tours: true };
   let oFilter = 'all', tFilter = 'upcoming', openRef = null;
 
   function stop() { unsub.forEach(f => f()); unsub = []; closeDrawer(); }
@@ -405,28 +570,107 @@ main{max-width:1280px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-le
     unsub.push(db.collection('newsletter').orderBy('createdAt', 'desc').limit(5000).onSnapshot(s => {
       news = s.docs.map(d => Object.assign({ _id: d.id }, d.data())); renderNews(); renderStats();
     }, fail('sign-ups', '#nList')));
+    unsub.push(db.collection('products').onSnapshot(s => {
+      products = s.docs.map(d => Object.assign({ _id: d.id }, d.data())).sort((a, b) => (a.order || 0) - (b.order || 0));
+      productsLoaded = true; renderProducts(); renderStats();
+    }, fail('products', '#pList')));
+    route();
   }
 
-  /* ---------- stats ---------- */
+  /* ---------- overview ---------- */
   const todayIso = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+  const dayKey = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const CATS = { filter: 'Filter coffee', black: 'Black coffee', flavoured: 'Flavoured', instant: 'Instant' };
+  const live = o => o.status !== 'cancelled';
+  let rangeDays = 30;
+  /* the products the shop is showing: the managed list, or the built-in one until it is loaded */
+  const shopList = () => products.length ? products : (window.HEBBALLI_PRODUCTS || []).map(p => Object.assign({ _id: p.id, visible: true, inStock: true }, p));
+
   function renderStats() {
     const now = new Date(), m0 = new Date(now.getFullYear(), now.getMonth(), 1);
-    const newO = orders.filter(o => o.status === 'new').length;
+    const newO = orders.filter(o => (o.status || 'new') === 'new').length;
     const sales = orders.filter(o => ['paid', 'shipped', 'delivered'].includes(o.status) && (when(o.createdAt) || now) >= m0).reduce((n, o) => n + (o.subtotal || 0), 0);
     const t0 = todayIso(), t7 = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
     const soon = tours.filter(t => t.date >= t0 && t.date <= t7 && !['cancelled', 'completed'].includes(t.status)).length;
-    const newT = tours.filter(t => t.status === 'new').length;
+    const newT = tours.filter(t => (t.status || 'new') === 'new').length;
+    const since = new Date(Date.now() - rangeDays * 864e5), inRange = orders.filter(o => live(o) && (when(o.createdAt) || now) >= since);
+    const value = inRange.reduce((n, o) => n + (o.subtotal || 0), 0);
+    const list = shopList(), onSale = list.filter(p => p.visible !== false), sold = onSale.filter(p => p.inStock === false).length;
     $('#stNew').textContent = newO; $('#stSales').textContent = fmt(sales);
+    $('#stSalesSub').textContent = now.toLocaleDateString('en-IN', { month: 'long' }) + ' · paid, shipped or delivered';
+    $('#stOrders').textContent = inRange.length;
+    $('#stAvg').textContent = `Last ${rangeDays} days · average ${fmt(inRange.length ? Math.round(value / inRange.length) : 0)}`;
     $('#stTours').textContent = soon; $('#stToursNew').textContent = `${newT} new request${newT === 1 ? '' : 's'}`;
-    $('#stNews').textContent = news.length;
+    $('#stProducts').textContent = onSale.length;
+    $('#stProductsSub').textContent = sold ? `${sold} sold out` : 'All in stock';
     const b1 = $('#bOrders'), b2 = $('#bTours');
     b1.textContent = newO; b1.hidden = !newO; b2.textContent = newT; b2.hidden = !newT;
+    $('#cProducts').textContent = list.length; $('#cNews').textContent = news.length || '';
     document.title = (newO + newT ? `(${newO + newT}) ` : '') + 'Owner panel · Hebballi Estate';
     const parts = [];
     if (newO) parts.push(`${newO} order${newO > 1 ? 's' : ''} to confirm`);
     if (newT) parts.push(`${newT} visit${newT > 1 ? 's' : ''} to confirm`);
     $('#summary').textContent = parts.length ? 'You have ' + parts.join(' and ') + '.' : 'Nothing waiting. All caught up.';
+    renderChart(inRange); renderTop(inRange); renderPipe(); renderSoon();
   }
+
+  const short = n => n >= 1e5 ? '₹' + (n / 1e5).toFixed(n >= 1e6 ? 0 : 1).replace(/\.0$/, '') + 'L' : n >= 1000 ? '₹' + (n / 1000).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, '') + 'k' : '₹' + n;
+  function renderChart(inRange) {
+    const days = [], by = {};
+    for (let i = rangeDays - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5); days.push(dayKey(d)); }
+    inRange.forEach(o => { const k = dayKey(when(o.createdAt) || new Date()); (by[k] = by[k] || { v: 0, n: 0 }); by[k].v += o.subtotal || 0; by[k].n++; });
+    const max = Math.max(0, ...days.map(k => (by[k] || {}).v || 0));
+    const top = max ? niceMax(max) : 1000;
+    const label = k => new Date(k + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    $('#chartSub').textContent = `Last ${rangeDays} days · cancelled orders left out`;
+    $('#chart').innerHTML = `<div class="yax"><span>${short(top)}</span><span>${short(top / 2)}</span><span>₹0</span></div>
+      <div class="plot"><span class="gl" style="top:0"></span><span class="gl" style="top:50%"></span>
+        <div class="bars">${days.map(k => { const d = by[k] || { v: 0, n: 0 }; return `<div class="bar${d.v ? '' : ' zero'}" data-k="${k}" data-v="${d.v}" data-n="${d.n}"><i style="height:${(d.v / top * 100).toFixed(2)}%"></i></div>`; }).join('')}</div>
+        <div class="tip" id="tip" hidden></div></div>
+      <div class="xax"><span>${label(days[0])}</span><span>${label(days[Math.floor(days.length / 2)])}</span><span>Today</span></div>`;
+  }
+  function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v))); return [1, 2, 2.5, 5, 10].map(m => m * p).find(m => m >= v); }
+  $('#chart').addEventListener('pointermove', e => {
+    const b = e.target.closest('.bar'), tip = $('#tip'); if (!tip) return;
+    if (!b) { tip.hidden = true; return; }
+    const plot = $('.plot', $('#chart')).getBoundingClientRect(), r = b.getBoundingClientRect(), n = +b.dataset.n;
+    const ih = $('i', b).getBoundingClientRect().height;
+    tip.innerHTML = `<b>${fmt(+b.dataset.v)}</b>${n} order${n === 1 ? '' : 's'} · ${new Date(b.dataset.k + 'T00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}`;
+    tip.hidden = false;
+    const x = Math.min(Math.max(r.left - plot.left + r.width / 2, 70), plot.width - 70);
+    tip.style.left = x + 'px'; tip.style.top = (plot.height - Math.max(ih, 2)) + 'px';
+  });
+  $('#chart').addEventListener('pointerleave', () => { const t = $('#tip'); if (t) t.hidden = true; });
+
+  function renderTop(inRange) {
+    const list = shopList(), cat = Object.fromEntries(list.map(p => [p._id || p.id, p.category]));
+    const byP = {}, byC = {};
+    inRange.forEach(o => (o.items || []).forEach(i => {
+      const k = i.id || i.name; (byP[k] = byP[k] || { name: i.name, q: 0, v: 0 }); byP[k].q += i.qty || 0; byP[k].v += (i.qty || 0) * (i.price || 0);
+      const c = CATS[cat[i.id]] || 'Other'; byC[c] = (byC[c] || 0) + (i.qty || 0) * (i.price || 0);
+    }));
+    const top = Object.values(byP).sort((a, b) => b.q - a.q || b.v - a.v).slice(0, 6), mq = Math.max(1, ...top.map(t => t.q));
+    $('#topSub').textContent = `Bags ordered, last ${rangeDays} days`;
+    $('#topList').innerHTML = top.length ? top.map(t => `<li><span class="n">${esc(t.name)}</span><span class="v">${t.q} bag${t.q === 1 ? '' : 's'} · ${fmt(t.v)}</span><span class="tr"><i style="width:${(t.q / mq * 100).toFixed(1)}%"></i></span></li>`).join('') : '<li class="muted">No orders in this period yet.</li>';
+    const types = Object.entries(byC).sort((a, b) => b[1] - a[1]), mv = Math.max(1, ...types.map(t => t[1])), tot = types.reduce((n, t) => n + t[1], 0);
+    $('#typeList').innerHTML = types.length ? types.map(([c, v]) => `<li><span class="n">${esc(c)}</span><span class="v">${fmt(v)} · ${Math.round(v / tot * 100)}%</span><span class="tr"><i style="width:${(v / mv * 100).toFixed(1)}%"></i></span></li>`).join('') : '<li class="muted">No orders in this period yet.</li>';
+  }
+  function renderPipe() {
+    $('#pipe').innerHTML = O_STEPS.map(s => `<button type="button" data-go-v="orders" data-f="${s}"><span class="pill s-${s}">${LABEL[s]}</span><b>${orders.filter(o => (o.status || 'new') === s).length}</b></button>`).join('');
+  }
+  function renderSoon() {
+    const t0 = todayIso(), up = tours.filter(t => t.date >= t0 && !['cancelled', 'completed'].includes(t.status)).sort((a, b) => (a.date + a.slot).localeCompare(b.date + b.slot)).slice(0, 5);
+    $('#soonList').innerHTML = up.length ? up.map(t => `<li><span><b style="font-weight:500">${esc(t.name)}</b><br><small>${esc(fmtDay(t.date))} · ${esc(t.slot)}</small></span><span class="pill s-${esc(t.status || 'new')}" style="align-self:center">${esc(t.people)} ${t.people > 1 ? 'people' : 'person'}</span></li>`).join('') : '<li class="muted">No upcoming visits booked.</li>';
+  }
+  $('#range').addEventListener('click', e => {
+    const b = e.target.closest('[data-d]'); if (!b) return;
+    rangeDays = +b.dataset.d; $$('#range button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderStats();
+  });
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-go-v]'); if (!g) return;
+    if (g.dataset.f && g.dataset.goV === 'orders') { oFilter = g.dataset.f; renderOrders(); }
+    location.hash = g.dataset.goV;
+  });
 
   /* ---------- orders ---------- */
   function chips(el, steps, current, list, extra) {
@@ -490,11 +734,19 @@ main{max-width:1280px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-le
     try { await navigator.clipboard.writeText(t); toast(`Copied ${news.length} emails`); } catch (e) { prompt('Copy these emails:', t); }
   });
 
-  /* ---------- tabs ---------- */
-  $$('.tab').forEach(t => t.addEventListener('click', () => {
-    $$('.tab').forEach(x => x.setAttribute('aria-selected', String(x === t)));
-    $$('[role="tabpanel"]').forEach(p => { p.hidden = p.id !== t.getAttribute('aria-controls'); });
-  }));
+  /* ---------- sections (menu on the left) ---------- */
+  const VIEWS = ['overview', 'orders', 'visits', 'products', 'newsletter'];
+  const side = $('#side'), sideScrim = $('#sideScrim');
+  function setMenu(open) { side.classList.toggle('open', open); sideScrim.classList.toggle('on', open); $('#menuB').setAttribute('aria-expanded', String(open)); }
+  $('#menuB').addEventListener('click', () => setMenu(!side.classList.contains('open')));
+  sideScrim.addEventListener('click', () => setMenu(false));
+  function route() {
+    const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
+    VIEWS.forEach(x => { $('#v-' + x).hidden = x !== v; });
+    $$('.nav-i[data-v]').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    setMenu(false); window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
 
   /* ---------- detail drawer ---------- */
   const drawer = $('#drawer'), scrim = $('#scrim');
@@ -517,7 +769,7 @@ main{max-width:1280px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-le
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && openRef) closeDrawer(); });
 
   function refreshDrawer() {
-    if (!openRef) return;
+    if (!openRef || openRef.kind === 'p') return;
     const body = $('#dBody');
     if (body.contains(document.activeElement) && document.activeElement.classList.contains('note')) return; // don't wipe a note being typed
     if (openRef.kind === 'o') {
@@ -555,7 +807,7 @@ main{max-width:1280px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-le
     }
   }
   $('#dBody').addEventListener('click', async e => {
-    if (!openRef) return;
+    if (!openRef || openRef.kind === 'p') return;
     const coll = openRef.kind === 'o' ? 'orders' : 'tourRequests', ref = db.collection(coll).doc(openRef.id);
     const s = e.target.closest('[data-s]');
     if (s) {
@@ -573,6 +825,175 @@ main{max-width:1280px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-le
       try { await ref.delete(); closeDrawer(); toast('Deleted'); } catch (err) { toast("Couldn't delete it. Try again."); }
     }
   });
+
+  /* ---------- products ---------- */
+  let pFilter = 'all';
+  const imgSrc = s => !s ? '' : /^data:image\//.test(s) ? s : '/' + String(s).replace(/^\//, '');
+  const PRICE = n => fmt(n);
+  function renderProducts() {
+    $('#pSeed').hidden = !productsLoaded || products.length > 0;
+    const list = shopList(), editable = products.length > 0;
+    const counts = { all: list.length }; Object.keys(CATS).forEach(c => { counts[c] = list.filter(p => p.category === c).length; });
+    $('#pChips').innerHTML = [['all', 'All']].concat(Object.entries(CATS)).map(([k, l]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k === pFilter}">${l}<em>${counts[k] || 0}</em></button>`).join('');
+    const q = $('#pSearch').value.trim().toLowerCase();
+    const rows = list.filter(p => (pFilter === 'all' || p.category === pFilter) && has(q, p.name, p.tag, p.size));
+    const sorted = list;
+    $('#pList').innerHTML = rows.length ? rows.map(p => {
+      const id = p._id, i = sorted.indexOf(p), on = p.visible !== false, stock = p.inStock !== false;
+      const img = imgSrc(p.img);
+      return `<div class="prow${on ? '' : ' off'}" data-p="${esc(id)}">
+        <div class="mv"${editable ? '' : ' style="visibility:hidden"'}><button type="button" data-mv="-1" aria-label="Move up"${i === 0 ? ' disabled' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-mv="1" aria-label="Move down"${i === sorted.length - 1 ? ' disabled' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
+        ${img ? `<img class="pthumb" src="${esc(img)}" alt="" loading="lazy">` : '<span class="pthumb"></span>'}
+        <div class="pname"><b>${esc(p.name)}</b><small>${esc(CATS[p.category] || '')}${p.size ? ' · ' + esc(p.size) : ''}${p.tag ? ' · ' + esc(p.tag) : ''}</small></div>
+        <div class="pprice">${PRICE(p.price || 0)}<small>${on ? (stock ? 'On the shop' : 'Shown as sold out') : 'Hidden from the shop'}</small></div>
+        <div class="tg"><button type="button" class="tgl" data-tg="visible" aria-pressed="${on}"><i></i>On shop</button><button type="button" class="tgl" data-tg="inStock" aria-pressed="${stock}"><i></i>In stock</button></div>
+        <div class="pact"><button type="button" class="btn ghost small" data-edit>Edit</button></div>
+      </div>`;
+    }).join('') : `<p class="empty">${list.length ? 'No coffees match.' : 'No coffees yet. Use “Add coffee” to add the first one.'}</p>`;
+  }
+  $('#pChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { pFilter = b.dataset.k; renderProducts(); } });
+  $('#pSearch').addEventListener('input', renderProducts);
+
+  /* the first time, copy the website's built-in coffees into the database so they can be edited */
+  async function seedProducts() {
+    const src = window.HEBBALLI_PRODUCTS || [], batch = db.batch(), ts = firebase.firestore.FieldValue.serverTimestamp();
+    src.forEach((p, i) => batch.set(db.collection('products').doc(p.id), {
+      name: p.name, category: p.category, size: p.size || '', price: p.price, tag: p.tag || '', roast: p.roast || '',
+      notes: p.notes || '', img: p.img || '', order: (i + 1) * 10, visible: true, inStock: true, updatedAt: ts }));
+    await batch.commit();
+  }
+  $('#pSeedBtn').addEventListener('click', async e => {
+    const b = e.currentTarget; b.disabled = true; b.textContent = 'Loading…';
+    try { await seedProducts(); toast('Coffees loaded. You can edit them now.'); }
+    catch (err) { toast("Couldn't load them. Try again."); b.disabled = false; b.textContent = 'Load the current coffees'; }
+  });
+  const needSeed = async () => { if (products.length) return true; if (!confirm('First, the current coffees will be copied here so you can manage them. Continue?')) return false; await seedProducts(); await new Promise(r => { const t0 = Date.now(), t = setInterval(() => { if (products.length || Date.now() - t0 > 6000) { clearInterval(t); r(); } }, 100); }); return true; };
+
+  $('#pList').addEventListener('click', async e => {
+    const row = e.target.closest('[data-p]'); if (!row) return;
+    const id = row.dataset.p;
+    const tg = e.target.closest('[data-tg]'), mv = e.target.closest('[data-mv]');
+    if (e.target.closest('[data-edit]')) { if (!products.length && !(await needSeed().catch(() => false))) return; openProduct(id); return; }
+    if (!tg && !mv) return;
+    try {
+      if (!(await needSeed())) return;
+      const ref = db.collection('products').doc(id), p = products.find(x => x._id === id);
+      if (tg) {
+        const key = tg.dataset.tg, val = !(p ? p[key] !== false : true);
+        await ref.update({ [key]: val, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+        toast(key === 'visible' ? (val ? 'Now on the shop' : 'Hidden from the shop') : (val ? 'Marked in stock' : 'Marked sold out'));
+      } else {
+        const i = products.findIndex(x => x._id === id), j = i + Number(mv.dataset.mv), q = products[j]; if (!q) return;
+        const batch = db.batch(), ts = firebase.firestore.FieldValue.serverTimestamp();
+        // renumber everything so the order is always clean
+        const ids = products.map(x => x._id); [ids[i], ids[j]] = [ids[j], ids[i]];
+        ids.forEach((pid, k) => batch.update(db.collection('products').doc(pid), { order: (k + 1) * 10, updatedAt: ts }));
+        await batch.commit();
+      }
+    } catch (err) { toast("Couldn't save that. Try again."); }
+  });
+
+  /* add / edit form in the side drawer */
+  const ROAST = { filter: 'Filter coffee powder', black: 'Black coffee', flavoured: 'Flavoured coffee', instant: 'Instant coffee' };
+  let pImg = '';
+  function openProduct(id) {
+    const p = id ? products.find(x => x._id === id) : null;
+    if (id && !p) return;
+    pImg = p ? (p.img || '') : '';
+    openRef = { kind: 'p', id: id || null };
+    $('#dTitle').textContent = p ? p.name : 'Add a coffee';
+    $('#dSub').textContent = p ? 'Changes show on the website when you save.' : 'It goes on the website when you save.';
+    const v = k => esc(p ? (p[k] == null ? '' : p[k]) : '');
+    const cat = p ? p.category : 'filter';
+    $('#dBody').innerHTML = `<form class="pf" id="pForm" novalidate>
+      <div><span class="label" style="display:block;margin-bottom:8px;color:var(--ink-2)">Photo</span>
+        <div class="photo"><div class="pv" id="pPv">No photo</div>
+          <div><p class="muted">A square or portrait photo works best. It is resized for the website.</p>
+            <div class="acts"><label class="btn ghost small" style="cursor:pointer">Choose photo<input type="file" id="pFile" accept="image/*" hidden></label><button type="button" class="link danger" id="pImgX">Remove</button></div></div></div></div>
+      <div><label class="label" for="pName">Name <span class="req">*</span></label><input type="text" id="pName" maxlength="80" value="${v('name')}" placeholder="e.g. Arabica 80 · Chicory 20" required></div>
+      <div class="two">
+        <div><label class="label" for="pCat">Type</label><select id="pCat">${Object.entries(CATS).map(([k, l]) => `<option value="${k}"${k === cat ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+        <div><label class="label" for="pSize">Pack size</label><input type="text" id="pSize" maxlength="20" value="${v('size') || (p ? '' : '100 g')}" placeholder="e.g. 250 g"></div>
+      </div>
+      <div class="two">
+        <div><label class="label" for="pPrice">Price (₹) <span class="req">*</span></label><input type="number" id="pPrice" min="1" max="100000" step="1" inputmode="numeric" value="${v('price')}" required></div>
+        <div><label class="label" for="pTag">Badge on the photo</label><input type="text" id="pTag" maxlength="30" value="${v('tag')}" placeholder="e.g. Bestseller"></div>
+      </div>
+      <div><label class="label" for="pRoast">Line under the name</label><input type="text" id="pRoast" maxlength="60" value="${v('roast')}" placeholder="${ROAST[cat]}"><p class="hint">Shown as “${ROAST[cat]} · pack size” if left empty.</p></div>
+      <div><label class="label" for="pNotes">Description</label><textarea id="pNotes" maxlength="400" placeholder="What it tastes like, the blend, how to brew it">${v('notes')}</textarea></div>
+      <div class="checks"><button type="button" class="tgl" id="pVis" aria-pressed="${p ? p.visible !== false : true}"><i></i>Show on the shop</button><button type="button" class="tgl" id="pStock" aria-pressed="${p ? p.inStock !== false : true}"><i></i>In stock</button></div>
+      <p class="msg" role="status" aria-live="polite"></p>
+      <div class="pf-foot">${p ? '<button type="button" class="link danger" id="pDel">Delete coffee</button>' : '<span></span>'}<button type="submit" class="btn r">${p ? 'Save changes' : 'Add to the shop'}</button></div>
+    </form>`;
+    showPv();
+    drawer.hidden = scrim.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => { drawer.classList.add('on'); scrim.classList.add('on'); }));
+    setTimeout(() => $('#pName').focus(), 60);
+  }
+  function showPv() { const pv = $('#pPv'); if (!pv) return; const src = imgSrc(pImg); pv.style.backgroundImage = src ? `url("${src}")` : ''; pv.textContent = src ? '' : 'No photo'; $('#pImgX').hidden = !src; }
+  function shrink(file) {
+    return new Promise((ok, no) => {
+      const url = URL.createObjectURL(file), im = new Image();
+      im.onload = () => {
+        URL.revokeObjectURL(url);
+        let side = 900, q = .82, out = '';
+        for (let k = 0; k < 6; k++) {
+          const s = Math.min(1, side / Math.max(im.width, im.height)), c = document.createElement('canvas');
+          c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          out = c.toDataURL('image/webp', q);
+          if (!/^data:image\/webp/.test(out)) out = c.toDataURL('image/jpeg', q);
+          if (out.length < 450000) return ok(out);
+          side *= .82; q -= .06;
+        }
+        out.length < 690000 ? ok(out) : no(new Error('too big'));
+      };
+      im.onerror = () => { URL.revokeObjectURL(url); no(new Error('not an image')); };
+      im.src = url;
+    });
+  }
+  $('#dBody').addEventListener('change', async e => {
+    if (e.target.id === 'pCat') { const c = e.target.value; $('#pRoast').placeholder = ROAST[c]; $('.hint', $('#pForm')).textContent = `Shown as “${ROAST[c]} · pack size” if left empty.`; }
+    if (e.target.id !== 'pFile' || !e.target.files[0]) return;
+    $('#pPv').textContent = 'Preparing…';
+    try { pImg = await shrink(e.target.files[0]); showPv(); } catch (err) { showPv(); toast("That photo couldn't be used. Try a JPG or PNG."); }
+    e.target.value = '';
+  });
+  $('#dBody').addEventListener('click', async e => {
+    if (!openRef || openRef.kind !== 'p') return;
+    const t = e.target.closest('.tgl'); if (t) { t.setAttribute('aria-pressed', String(t.getAttribute('aria-pressed') !== 'true')); return; }
+    if (e.target.closest('#pImgX')) { pImg = ''; showPv(); return; }
+    if (e.target.closest('#pDel')) {
+      const p = products.find(x => x._id === openRef.id);
+      if (!p || !confirm(`Delete “${p.name}” from the shop for good?\n\nTo take it off the website for a while instead, switch off “Show on the shop”.`)) return;
+      try { await db.collection('products').doc(p._id).delete(); closeDrawer(); toast('Deleted'); } catch (err) { toast("Couldn't delete it. Try again."); }
+    }
+  });
+  $('#dBody').addEventListener('submit', async e => {
+    if (e.target.id !== 'pForm') return;
+    e.preventDefault();
+    const f = e.target, name = $('#pName').value.trim(), price = Math.round(Number($('#pPrice').value));
+    if (!name) { say(f, 'Give the coffee a name.', true); $('#pName').focus(); return; }
+    if (!(price > 0 && price <= 100000)) { say(f, 'Enter a price in rupees, like 330.', true); $('#pPrice').focus(); return; }
+    const data = {
+      name, category: $('#pCat').value, size: $('#pSize').value.trim(), price, tag: $('#pTag').value.trim(),
+      roast: $('#pRoast').value.trim(), notes: $('#pNotes').value.trim(), img: pImg,
+      visible: $('#pVis').getAttribute('aria-pressed') === 'true', inStock: $('#pStock').getAttribute('aria-pressed') === 'true',
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    const btn = $('[type=submit]', f), editing = !!openRef.id; btn.disabled = true; say(f, 'Saving…');
+    try {
+      if (openRef.id) { await db.collection('products').doc(openRef.id).update(data); }
+      else {
+        if (!(await needSeed())) { btn.disabled = false; say(f, ''); return; }
+        const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'coffee';
+        data.order = (Math.max(0, ...products.map(x => x.order || 0)) || products.length * 10) + 10;
+        await db.collection('products').doc(slug + '-' + Math.random().toString(36).slice(2, 6)).set(data);
+      }
+      closeDrawer(); toast(editing ? 'Saved' : 'Added to the shop');
+    } catch (err) { btn.disabled = false; say(f, err && err.code === 'permission-denied' ? 'Not allowed to save. Sign out and in again.' : "Couldn't save. Check the connection and try again.", true); }
+  });
+  $('#pAdd').addEventListener('click', () => openProduct(null));
 
   /* ---------- CSV downloads ---------- */
   function csv(name, head, rows) {

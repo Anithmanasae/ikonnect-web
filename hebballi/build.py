@@ -16,6 +16,7 @@ head = '''<!doctype html>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script defer src="/firebase.js"></script>
+<script src="/products.js"></script>
 </head>
 <body>
 '''

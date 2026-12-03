@@ -62,6 +62,19 @@ service cloud.firestore {
       allow read, delete: if isOwner();
     }
 
+    // Coffees for sale. Anyone can read them (the shop shows them); only the owner can add, edit or delete.
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['name', 'category', 'size', 'price', 'tag', 'roast', 'notes', 'img', 'order', 'visible', 'inStock', 'updatedAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
+        && request.resource.data.category in ['filter', 'black', 'flavoured', 'instant']
+        && request.resource.data.price is int && request.resource.data.price > 0 && request.resource.data.price <= 100000
+        && request.resource.data.img is string && request.resource.data.img.size() <= 700000
+        && request.resource.data.notes is string && request.resource.data.notes.size() <= 400;
+      allow delete: if isOwner();
+    }
+
     // Everything else is closed
     match /{document=**} {
       allow read, write: if false;
