@@ -157,7 +157,7 @@ main{max-width:1280px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-le
       <div class="fld"><label class="label" for="siEmail">Email</label><input id="siEmail" type="email" autocomplete="username" required></div>
       <div class="fld"><label class="label" for="siPass">Password</label><input id="siPass" type="password" autocomplete="current-password" required></div>
       <button class="btn" type="submit">Sign in</button>
-      <div class="row"><button type="button" class="link" data-go="fSetup">First time? Set a password</button><button type="button" class="link" id="forgot">Forgot password?</button></div>
+      <p class="note" style="margin-top:14px;font-size:13px;opacity:.7">Forgot the password? Ask your web developer to reset it.</p>
       <p class="msg" role="status" aria-live="polite"></p>
     </form>
 
@@ -290,11 +290,6 @@ main{max-width:1280px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-le
     say(f, 'Signing in…');
     try { await auth.signInWithEmailAndPassword(email, pass); say(f, ''); } catch (err) { say(f, errText(err), true); }
   });
-  $('#forgot').addEventListener('click', async () => {
-    const f = $('#fSignin');
-    try { await auth.sendPasswordResetEmail(OWNER); say(f, `We sent a password reset link to ${OWNER}.`); }
-    catch (err) { say(f, err && err.code === 'auth/user-not-found' ? 'No owner account yet. Use "First time? Set a password".' : errText(err), true); }
-  });
   $('#fSetup').addEventListener('submit', async e => {
     e.preventDefault();
     const f = e.target, p1 = $('#suPass').value, p2 = $('#suPass2').value;
@@ -321,8 +316,7 @@ main{max-width:1280px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-le
   auth.onAuthStateChanged(u => {
     stop();
     if (!u) { show('fSignin'); return; }
-    if ((u.email || '').toLowerCase() !== OWNER) { $('#dEmail').textContent = u.email || 'another account'; show('fDenied'); return; }
-    if (!u.emailVerified) { $('#vEmail').textContent = OWNER; show('fVerify'); return; }
+    if (u.uid !== '7pza0Tff4VhThUi8136lgo5Uc1g1') { $('#dEmail').textContent = u.email || 'another account'; show('fDenied'); return; }
     start(u);
   });
 

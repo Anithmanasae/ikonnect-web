@@ -2,14 +2,13 @@ rules_version = '2';
 
 // Hebballi Estate. Visitors can only SEND tour requests, orders and newsletter sign-ups.
 // Only the estate owner can read, update or delete them: the account signed in as
-// hebballiestate@gmail.com, after confirming that address from its inbox.
+// hebballiestate@gmail.com (the account's fixed ID is checked below).
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function isOwner() {
-      return request.auth != null
-        && request.auth.token.email == 'hebballiestate@gmail.com'
-        && request.auth.token.email_verified == true;
+      // The owner's own account (hebballiestate@gmail.com), matched by its fixed ID.
+      return request.auth != null && request.auth.uid == '7pza0Tff4VhThUi8136lgo5Uc1g1';
     }
 
     // Plantation tour booking requests from the website
