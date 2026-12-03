@@ -1,13 +1,15 @@
 rules_version = '2';
 
 // Hebballi Estate. Visitors can only SEND tour requests, orders and newsletter sign-ups.
-// Only estate staff (a document with their user ID in /admins) can read them.
+// Only the estate owner can read, update or delete them: the account signed in as
+// hebballiestate@gmail.com, after confirming that address from its inbox.
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function isAdmin() {
+    function isOwner() {
       return request.auth != null
-        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+        && request.auth.token.email == 'hebballiestate@gmail.com'
+        && request.auth.token.email_verified == true;
     }
 
     // Plantation tour booking requests from the website
@@ -20,10 +22,10 @@ service cloud.firestore {
         && request.resource.data.phone is string && request.resource.data.phone.size() >= 10 && request.resource.data.phone.size() <= 20
         && request.resource.data.status == 'new'
         && request.resource.data.createdAt == request.time;
-      allow read, update, delete: if isAdmin();
+      allow read, update, delete: if isOwner();
     }
 
-    // Coffee orders from the website. Payment is offline: staff call to confirm before anything ships,
+    // Coffee orders from the website. Payment is offline: the owner calls to confirm before anything ships,
     // so prices are checked by a person on that call.
     match /orders/{orderId} {
       allow create: if request.resource.data.keys().hasOnly(['ref', 'items', 'itemCount', 'subtotal', 'shipping', 'payment', 'customer', 'address', 'status', 'createdAt'])
@@ -48,7 +50,7 @@ service cloud.firestore {
         && request.resource.data.address.notes is string && request.resource.data.address.notes.size() <= 300
         && request.resource.data.status == 'new'
         && request.resource.data.createdAt == request.time;
-      allow read, update, delete: if isAdmin();
+      allow read, update, delete: if isOwner();
     }
 
     // Newsletter sign-ups
@@ -58,12 +60,7 @@ service cloud.firestore {
         && request.resource.data.email.size() <= 120
         && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
         && request.resource.data.createdAt == request.time;
-      allow read, delete: if isAdmin();
-    }
-
-    // Staff list: added by hand in the Firebase console. Nobody can write it from the site.
-    match /admins/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
+      allow read, delete: if isOwner();
     }
 
     // Everything else is closed

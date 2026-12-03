@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Owner panel · Hebballi Estate</title>
+<link rel="icon" href="/photos/hebballi-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&display=swap">
+<style>
+:root{
+  --paper:#FBFAF7;--white:#FFFFFF;--tile:#F1EFEA;--line:#E4E0D7;
+  --ink:#1D2621;--ink-2:#59605A;--ink-3:#878C86;
+  --forest:#1F3A2F;--forest-deep:#162A22;--cherry:#7A1E2A;--brass:#C4A26B;--cream:#F3EEE3;
+  --f-serif:"Newsreader",Georgia,serif;--f-sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{min-height:100vh;background:var(--paper);color:var(--ink);font:400 15px/1.55 var(--f-sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:1.5px solid var(--brass);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.label{font:500 10.5px/1.3 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:12px 22px;border:1px solid transparent;border-radius:2px;background:var(--forest);color:var(--cream);font:500 11.5px/1 var(--f-sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .2s}
+.btn:hover{background:var(--forest-deep)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.ghost{background:var(--white);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink-3);background:var(--white)}
+.btn.small{min-height:36px;padding:8px 14px;font-size:10.5px}
+.link{padding:0;border:0;background:none;color:var(--ink-2);font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link:hover{color:var(--ink)}
+
+/* sign in */
+.gate{min-height:100vh;display:grid;place-items:center;padding:32px 16px;background:radial-gradient(80% 60% at 50% 30%,#24443A 0%,var(--forest-deep) 75%)}
+.card{width:min(420px,100%);padding:36px 32px;background:var(--paper);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.card .logo{display:block;width:72px;height:auto;margin:0 auto 18px}
+.card h1{text-align:center;font:400 30px/1.1 var(--f-serif)}
+.card .sub{margin:8px 0 26px;text-align:center;color:var(--ink-2);font-size:14px}
+.fld{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.fld input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:0;background:var(--white);font-size:15px}
+.fld input:focus{outline:none;border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest)}
+.fld input[readonly]{background:var(--tile);color:var(--ink-2)}
+.card .btn{width:100%;margin-top:6px}
+.card .row{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.msg{min-height:20px;margin-top:14px;font-size:13.5px;color:var(--ink-2)}
+.msg.err{color:var(--cherry)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
+.top-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(16px,env(safe-area-inset-left))}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:40px;height:auto}
+.brand b{display:block;font:400 19px/1.1 var(--f-serif)}
+.brand small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.who{display:flex;align-items:center;gap:16px;font-size:13px;color:var(--ink-2)}
+.live{display:inline-flex;align-items:center;gap:7px}
+.live i{width:8px;height:8px;border-radius:50%;background:#3E8A5E;box-shadow:0 0 0 0 rgba(62,138,94,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(62,138,94,0)}100%{box-shadow:0 0 0 0 rgba(62,138,94,0)}}
+@media (max-width:640px){.who .email,.live span{display:none}}
+
+main{max-width:1280px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 80px}
+.hello{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.hello h1{font:300 clamp(28px,4vw,40px)/1.1 var(--f-serif)}
+.hello p{color:var(--ink-2);font-size:14px}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.stat{padding:18px 20px;background:var(--white);border:1px solid var(--line)}
+.stat b{display:block;margin-top:8px;font:400 30px/1 var(--f-serif);font-variant-numeric:tabular-nums}
+.stat small{display:block;margin-top:6px;font-size:12.5px;color:var(--ink-3)}
+.stat.hot{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.stat.hot .label,.stat.hot small{color:rgba(243,238,227,.7)}
+@media (max-width:860px){.stats{grid-template-columns:1fr 1fr}}
+
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tab{position:relative;display:flex;align-items:center;gap:8px;padding:14px 16px;border:0;background:none;font:500 12px/1 var(--f-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--forest)}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--cherry);color:#fff;font-size:11px;letter-spacing:0}
+
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.chip em{font-style:normal;opacity:.6;margin-left:4px}
+.search{flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--line);background:var(--white)}
+.tools .spacer{flex:1}
+
+.list{background:var(--white);border:1px solid var(--line)}
+.rowi{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;padding:16px 18px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;transition:background-color .15s}
+.rowi:last-child{border-bottom:0}
+.rowi:hover{background:var(--paper)}
+.rowi.is-new{box-shadow:inset 3px 0 0 var(--cherry)}
+.rowi b{display:block;font-weight:500}
+.rowi small{display:block;color:var(--ink-3);font-size:12.5px}
+.rowi .amt{font:400 18px/1 var(--f-serif);font-variant-numeric:tabular-nums;text-align:right}
+.pill{display:inline-block;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.s-new{background:#F6E3E5;color:var(--cherry)}
+.s-confirmed{background:#F4ECDD;color:#7A5A24}
+.s-paid{background:#E3EEE7;color:#2D6A47}
+.s-shipped{background:#E2E9F2;color:#2F4F78}
+.s-delivered,.s-completed{background:var(--forest);color:var(--cream)}
+.s-cancelled{background:var(--tile);color:var(--ink-3)}
+@media (max-width:760px){
+  .rowi{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+  .rowi .c2{grid-column:1/-1;order:3}
+  .rowi .c3{display:none}
+}
+.empty{padding:48px 20px;text-align:center;color:var(--ink-2);font:italic 400 18px/1.4 var(--f-serif)}
+
+/* detail drawer */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(22,42,34,.4);opacity:0;transition:opacity .35s var(--ease)}
+.scrim.on{opacity:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(520px,100%);display:flex;flex-direction:column;background:var(--paper);transform:translateX(102%);transition:transform .5s cubic-bezier(.76,0,.24,1);box-shadow:-30px 0 60px -40px rgba(0,0,0,.5)}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line);background:var(--white)}
+.dh h2{font:400 26px/1.1 var(--f-serif)}
+.dh small{display:block;margin-top:4px;color:var(--ink-3);font-size:13px}
+.x{width:40px;height:40px;flex:none;border:0;background:none;font-size:26px;line-height:1;cursor:pointer}
+.db{flex:1;overflow-y:auto;padding:20px 22px 40px;display:grid;gap:22px;align-content:start}
+.sec h3{margin-bottom:10px}
+.contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.box{padding:16px 18px;background:var(--white);border:1px solid var(--line)}
+.box p+p{margin-top:4px}
+.items{margin:0;padding:0;list-style:none}
+.items li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.items li:last-child{border-bottom:0}
+.items small{display:block;color:var(--ink-3)}
+.tot{display:flex;justify-content:space-between;padding-top:12px;font:400 20px/1 var(--f-serif)}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.steps button{padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:13px;cursor:pointer}
+.steps button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.note{width:100%;min-height:80px;padding:12px 14px;border:1px solid var(--line);background:var(--white);resize:vertical}
+.note-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;font-size:12.5px;color:var(--ink-3)}
+.danger{color:var(--cherry)}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,16px);opacity:0;pointer-events:none;max-width:calc(100% - 32px);padding:13px 20px;background:var(--forest-deep);color:var(--cream);font-size:14px;transition:transform .3s,opacity .3s}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.loading{padding:60px 20px;text-align:center;color:var(--ink-3)}
+</style>
+</head>
+<body>
+
+<!-- sign in, first-time setup, password reset, email confirmation -->
+<section class="gate" id="gate" hidden>
+  <div class="card">
+    <img class="logo" src="/photos/hebballi-logo.png" width="360" height="407" alt="Hebballi Estate">
+
+    <form id="fSignin" novalidate>
+      <h1>Owner panel</h1>
+      <p class="sub">Orders, plantation visits and sign-ups.</p>
+      <div class="fld"><label class="label" for="siEmail">Email</label><input id="siEmail" type="email" autocomplete="username" required></div>
+      <div class="fld"><label class="label" for="siPass">Password</label><input id="siPass" type="password" autocomplete="current-password" required></div>
+      <button class="btn" type="submit">Sign in</button>
+      <div class="row"><button type="button" class="link" data-go="fSetup">First time? Set a password</button><button type="button" class="link" id="forgot">Forgot password?</button></div>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>
+
+    <form id="fSetup" novalidate hidden>
+      <h1>Set your password</h1>
+      <p class="sub">One time only. This panel opens for the estate owner's email and no one else.</p>
+      <div class="fld"><label class="label" for="suEmail">Owner email</label><input id="suEmail" type="email" autocomplete="username" readonly></div>
+      <div class="fld"><label class="label" for="suPass">New password <span style="text-transform:none;letter-spacing:0">(at least 8 characters)</span></label><input id="suPass" type="password" autocomplete="new-password" minlength="8" required></div>
+      <div class="fld"><label class="label" for="suPass2">Type it again</label><input id="suPass2" type="password" autocomplete="new-password" required></div>
+      <button class="btn" type="submit">Create owner account</button>
+      <div class="row"><button type="button" class="link" data-go="fSignin">Back to sign in</button></div>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>
+
+    <div id="fVerify" hidden>
+      <h1>Confirm your email</h1>
+      <p class="sub">We sent a link to <b id="vEmail"></b>. Open it, then come back and press the button below. Check the spam folder if it's not in the inbox.</p>
+      <button class="btn" type="button" id="vDone">I've confirmed it</button>
+      <div class="row"><button type="button" class="link" id="vResend">Send the link again</button><button type="button" class="link" data-out>Sign out</button></div>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </div>
+
+    <div id="fDenied" hidden>
+      <h1>Not the owner account</h1>
+      <p class="sub">This panel only opens for the estate owner's email. You're signed in as <b id="dEmail"></b>.</p>
+      <button class="btn" type="button" data-out>Sign out</button>
+    </div>
+  </div>
+</section>
+
+<!-- dashboard -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="/" target="_blank" rel="noopener"><img src="/photos/hebballi-logo.png" width="360" height="407" alt=""><span><b>Hebballi Estate</b><small>Owner panel</small></span></a>
+      <div class="who"><span class="live"><i></i><span>Live</span></span><span class="email" id="meEmail"></span><button class="btn ghost small" type="button" data-out>Sign out</button></div>
+    </div>
+  </header>
+  <main>
+    <div class="hello"><div><p class="label" id="today"></p><h1 id="greet">Good day</h1></div><p id="summary"></p></div>
+
+    <div class="stats">
+      <div class="stat hot"><p class="label">New orders</p><b id="stNew">0</b><small>Waiting for your call</small></div>
+      <div class="stat"><p class="label">Sales this month</p><b id="stSales">₹0</b><small>Paid, shipped or delivered</small></div>
+      <div class="stat"><p class="label">Visits in the next 7 days</p><b id="stTours">0</b><small id="stToursNew">0 new requests</small></div>
+      <div class="stat"><p class="label">Newsletter</p><b id="stNews">0</b><small>People signed up</small></div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-orders" aria-controls="p-orders" aria-selected="true">Orders <span class="badge" id="bOrders" hidden></span></button>
+      <button class="tab" role="tab" id="tab-tours" aria-controls="p-tours" aria-selected="false">Estate visits <span class="badge" id="bTours" hidden></span></button>
+      <button class="tab" role="tab" id="tab-news" aria-controls="p-news" aria-selected="false">Newsletter</button>
+    </div>
+
+    <section id="p-orders" role="tabpanel" aria-labelledby="tab-orders">
+      <div class="tools"><div class="chips" id="oChips"></div><input class="search" id="oSearch" type="search" placeholder="Search name, phone, order number, city"><button class="btn ghost small" type="button" id="oCsv">Download CSV</button></div>
+      <div class="list" id="oList"><p class="loading">Loading orders…</p></div>
+    </section>
+
+    <section id="p-tours" role="tabpanel" aria-labelledby="tab-tours" hidden>
+      <div class="tools"><div class="chips" id="tChips"></div><input class="search" id="tSearch" type="search" placeholder="Search name or phone"><button class="btn ghost small" type="button" id="tCsv">Download CSV</button></div>
+      <div class="list" id="tList"><p class="loading">Loading visits…</p></div>
+    </section>
+
+    <section id="p-news" role="tabpanel" aria-labelledby="tab-news" hidden>
+      <div class="tools"><p id="nCount" style="color:var(--ink-2)"></p><span class="spacer"></span><button class="btn ghost small" type="button" id="nCopy">Copy all emails</button><button class="btn ghost small" type="button" id="nCsv">Download CSV</button></div>
+      <div class="list" id="nList"><p class="loading">Loading sign-ups…</p></div>
+    </section>
+  </main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+  <div class="dh"><div><h2 id="dTitle"></h2><small id="dSub"></small></div><button class="x" id="dClose" aria-label="Close">×</button></div>
+  <div class="db" id="dBody"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function () {
+  /* Only this address can open the panel. The database rules enforce the same check. */
+  const OWNER = 'hebballiestate@gmail.com';
+
+  const app = firebase.apps.length ? firebase.app() : firebase.initializeApp({
+    apiKey: 'AIzaSyBWRxj7u2xjCQTwlN2WMM8Jo5No7xT7oQQ',
+    authDomain: 'hebballi-estate.firebaseapp.com',
+    projectId: 'hebballi-estate',
+    storageBucket: 'hebballi-estate.firebasestorage.app',
+    messagingSenderId: '10652617669',
+    appId: '1:10652617669:web:8a02d70a89f0a4422419ac'
+  });
+  const auth = app.auth(), db = app.firestore();
+  /* local testing only: on localhost with ?emulator, talk to the Firebase emulators instead of live data */
+  if (location.hostname === 'localhost' && new URLSearchParams(location.search).has('emulator')) {
+    auth.useEmulator('http://127.0.0.1:9099'); db.useEmulator('127.0.0.1', 8085);
+  }
+  const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+  const when = ts => ts && ts.toDate ? ts.toDate() : null;
+  const fmtWhen = d => d ? d.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : 'just now';
+  const fmtDay = s => { const d = new Date(s + 'T00:00'); return isNaN(d) ? s : d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); };
+  let tt; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2800); };
+
+  /* ---------- sign in ---------- */
+  const gate = $('#gate'), appEl = $('#app');
+  const show = id => { $$('.card > form, .card > div').forEach(el => { el.hidden = el.id !== id; }); gate.hidden = false; appEl.hidden = true; };
+  const say = (form, text, err) => { const m = $('.msg', form); m.textContent = text; m.classList.toggle('err', !!err); };
+  const errText = e => ({
+    'auth/invalid-credential': 'That email and password don\'t match. Try again, or use "Forgot password?".',
+    'auth/wrong-password': 'That password is not right. Try again, or use "Forgot password?".',
+    'auth/user-not-found': 'No owner account yet. Use "First time? Set a password".',
+    'auth/email-already-in-use': 'The owner account already exists. Sign in, or use "Forgot password?".',
+    'auth/weak-password': 'Choose a longer password (at least 8 characters).',
+    'auth/too-many-requests': 'Too many tries. Wait a few minutes, then try again.',
+    'auth/network-request-failed': 'No connection. Check the internet and try again.'
+  }[e && e.code] || 'Something went wrong. Please try again.');
+
+  $('#siEmail').value = OWNER; $('#suEmail').value = OWNER;
+  $$('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
+  $$('[data-out]').forEach(b => b.addEventListener('click', () => auth.signOut()));
+
+  $('#fSignin').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, email = $('#siEmail').value.trim().toLowerCase(), pass = $('#siPass').value;
+    if (!email || !pass) return say(f, 'Enter the email and password.', true);
+    say(f, 'Signing in…');
+    try { await auth.signInWithEmailAndPassword(email, pass); say(f, ''); } catch (err) { say(f, errText(err), true); }
+  });
+  $('#forgot').addEventListener('click', async () => {
+    const f = $('#fSignin');
+    try { await auth.sendPasswordResetEmail(OWNER); say(f, `We sent a password reset link to ${OWNER}.`); }
+    catch (err) { say(f, err && err.code === 'auth/user-not-found' ? 'No owner account yet. Use "First time? Set a password".' : errText(err), true); }
+  });
+  $('#fSetup').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, p1 = $('#suPass').value, p2 = $('#suPass2').value;
+    if (p1.length < 8) return say(f, 'Use at least 8 characters.', true);
+    if (p1 !== p2) return say(f, 'The two passwords are different.', true);
+    say(f, 'Creating the account…');
+    try {
+      const { user } = await auth.createUserWithEmailAndPassword(OWNER, p1);
+      await user.sendEmailVerification();
+    } catch (err) { say(f, errText(err), true); }
+  });
+  $('#vResend').addEventListener('click', async () => {
+    try { await auth.currentUser.sendEmailVerification(); say($('#fVerify'), 'Sent again. It can take a minute to arrive.'); }
+    catch (err) { say($('#fVerify'), errText(err), true); }
+  });
+  $('#vDone').addEventListener('click', async () => {
+    const f = $('#fVerify');
+    await auth.currentUser.reload();
+    if (!auth.currentUser.emailVerified) return say(f, "It's not confirmed yet. Open the link in the email first.", true);
+    await auth.currentUser.getIdToken(true);
+    start(auth.currentUser);
+  });
+
+  auth.onAuthStateChanged(u => {
+    stop();
+    if (!u) { show('fSignin'); return; }
+    if ((u.email || '').toLowerCase() !== OWNER) { $('#dEmail').textContent = u.email || 'another account'; show('fDenied'); return; }
+    if (!u.emailVerified) { $('#vEmail').textContent = OWNER; show('fVerify'); return; }
+    start(u);
+  });
+
+  /* ---------- live data ---------- */
+  const O_STEPS = ['new', 'confirmed', 'paid', 'shipped', 'delivered', 'cancelled'];
+  const T_STEPS = ['new', 'confirmed', 'completed', 'cancelled'];
+  const LABEL = { new: 'New', confirmed: 'Confirmed', paid: 'Paid', shipped: 'Shipped', delivered: 'Delivered', completed: 'Visited', cancelled: 'Cancelled' };
+  const PAY = { 'upi-on-call': 'UPI / bank transfer', cod: 'Cash on delivery' };
+  let orders = [], tours = [], news = [], unsub = [], firstLoad = { orders: true, tours: true };
+  let oFilter = 'all', tFilter = 'upcoming', openRef = null;
+
+  function stop() { unsub.forEach(f => f()); unsub = []; closeDrawer(); }
+  function start(u) {
+    gate.hidden = true; appEl.hidden = false;
+    $('#meEmail').textContent = u.email;
+    const h = new Date().getHours();
+    $('#greet').textContent = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+    $('#today').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+    firstLoad = { orders: true, tours: true };
+    const fail = (where, list) => err => {
+      $(list).innerHTML = `<p class="empty">Couldn't load ${where}. ${err && err.code === 'permission-denied' ? 'This account is not allowed to read it.' : 'Check the connection and reload.'}</p>`;
+    };
+    unsub.push(db.collection('orders').orderBy('createdAt', 'desc').limit(1000).onSnapshot(s => {
+      const added = s.docChanges().filter(c => c.type === 'added').length;
+      orders = s.docs.map(d => Object.assign({ _id: d.id }, d.data()));
+      if (!firstLoad.orders && added) toast(added > 1 ? `${added} new orders` : 'New order just came in');
+      firstLoad.orders = false; renderOrders(); renderStats(); refreshDrawer();
+    }, fail('orders', '#oList')));
+    unsub.push(db.collection('tourRequests').orderBy('createdAt', 'desc').limit(1000).onSnapshot(s => {
+      const added = s.docChanges().filter(c => c.type === 'added').length;
+      tours = s.docs.map(d => Object.assign({ _id: d.id }, d.data()));
+      if (!firstLoad.tours && added) toast('New estate visit request');
+      firstLoad.tours = false; renderTours(); renderStats(); refreshDrawer();
+    }, fail('visit requests', '#tList')));
+    unsub.push(db.collection('newsletter').orderBy('createdAt', 'desc').limit(5000).onSnapshot(s => {
+      news = s.docs.map(d => Object.assign({ _id: d.id }, d.data())); renderNews(); renderStats();
+    }, fail('sign-ups', '#nList')));
+  }
+
+  /* ---------- stats ---------- */
+  const todayIso = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+  function renderStats() {
+    const now = new Date(), m0 = new Date(now.getFullYear(), now.getMonth(), 1);
+    const newO = orders.filter(o => o.status === 'new').length;
+    const sales = orders.filter(o => ['paid', 'shipped', 'delivered'].includes(o.status) && (when(o.createdAt) || now) >= m0).reduce((n, o) => n + (o.subtotal || 0), 0);
+    const t0 = todayIso(), t7 = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+    const soon = tours.filter(t => t.date >= t0 && t.date <= t7 && !['cancelled', 'completed'].includes(t.status)).length;
+    const newT = tours.filter(t => t.status === 'new').length;
+    $('#stNew').textContent = newO; $('#stSales').textContent = fmt(sales);
+    $('#stTours').textContent = soon; $('#stToursNew').textContent = `${newT} new request${newT === 1 ? '' : 's'}`;
+    $('#stNews').textContent = news.length;
+    const b1 = $('#bOrders'), b2 = $('#bTours');
+    b1.textContent = newO; b1.hidden = !newO; b2.textContent = newT; b2.hidden = !newT;
+    document.title = (newO + newT ? `(${newO + newT}) ` : '') + 'Owner panel · Hebballi Estate';
+    const parts = [];
+    if (newO) parts.push(`${newO} order${newO > 1 ? 's' : ''} to confirm`);
+    if (newT) parts.push(`${newT} visit${newT > 1 ? 's' : ''} to confirm`);
+    $('#summary').textContent = parts.length ? 'You have ' + parts.join(' and ') + '.' : 'Nothing waiting. All caught up.';
+  }
+
+  /* ---------- orders ---------- */
+  function chips(el, steps, current, list, extra) {
+    const counts = Object.fromEntries(steps.map(s => [s, list.filter(x => (x.status || 'new') === s).length]));
+    el.innerHTML = (extra || []).concat([['all', 'All', list.length]], steps.map(s => [s, LABEL[s], counts[s]]))
+      .map(([k, l, n]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k === current}">${l}<em>${n}</em></button>`).join('');
+  }
+  const has = (q, ...vals) => !q || vals.some(v => String(v || '').toLowerCase().includes(q));
+  function renderOrders() {
+    chips($('#oChips'), O_STEPS, oFilter, orders);
+    const q = $('#oSearch').value.trim().toLowerCase();
+    const rows = orders.filter(o => (oFilter === 'all' || (o.status || 'new') === oFilter) &&
+      has(q, o.ref, o.customer && o.customer.name, o.customer && o.customer.phone, o.address && o.address.city, o.address && o.address.pin));
+    $('#oList').innerHTML = rows.length ? rows.map(o => {
+      const st = o.status || 'new', c = o.customer || {}, a = o.address || {};
+      const items = (o.items || []).map(i => `${i.qty}× ${i.name}`).join(', ');
+      return `<button type="button" class="rowi${st === 'new' ? ' is-new' : ''}" data-o="${esc(o._id)}">
+        <span><b>${esc(c.name)}</b><small>${esc(o.ref)} · ${fmtWhen(when(o.createdAt))}</small></span>
+        <span class="c2"><span style="display:block">${esc(items)}</span><small>${esc(a.city)}${a.state ? ', ' + esc(a.state) : ''} · ${esc(PAY[o.payment] || o.payment)}</small></span>
+        <span class="c3 amt">${fmt(o.subtotal)}</span>
+        <span class="pill s-${esc(st)}">${esc(LABEL[st] || st)}</span>
+      </button>`;
+    }).join('') : `<p class="empty">${orders.length ? 'No orders match.' : 'No orders yet. They show up here the moment someone checks out.'}</p>`;
+  }
+  $('#oChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { oFilter = b.dataset.k; renderOrders(); } });
+  $('#oSearch').addEventListener('input', renderOrders);
+  $('#oList').addEventListener('click', e => { const r = e.target.closest('[data-o]'); if (r) openDrawer('o', r.dataset.o); });
+
+  /* ---------- tours ---------- */
+  function renderTours() {
+    chips($('#tChips'), T_STEPS, tFilter, tours, [['upcoming', 'Upcoming', tours.filter(t => t.date >= todayIso() && !['cancelled', 'completed'].includes(t.status)).length]]);
+    const q = $('#tSearch').value.trim().toLowerCase(), t0 = todayIso();
+    let rows = tours.filter(t => (tFilter === 'all' || (tFilter === 'upcoming' ? t.date >= t0 && !['cancelled', 'completed'].includes(t.status) : (t.status || 'new') === tFilter)) && has(q, t.name, t.phone));
+    if (tFilter === 'upcoming') rows = rows.slice().sort((a, b) => (a.date + a.slot).localeCompare(b.date + b.slot));
+    $('#tList').innerHTML = rows.length ? rows.map(t => {
+      const st = t.status || 'new';
+      return `<button type="button" class="rowi${st === 'new' ? ' is-new' : ''}" data-t="${esc(t._id)}">
+        <span><b>${esc(t.name)}</b><small>Requested ${fmtWhen(when(t.createdAt))}</small></span>
+        <span class="c2"><span style="display:block">${esc(fmtDay(t.date))}</span><small>${esc(t.slot)}</small></span>
+        <span class="c3 amt">${esc(t.people)} ${t.people > 1 ? 'people' : 'person'}</span>
+        <span class="pill s-${esc(st)}">${esc(LABEL[st] || st)}</span>
+      </button>`;
+    }).join('') : `<p class="empty">${tours.length ? 'No visits match.' : 'No visit requests yet.'}</p>`;
+  }
+  $('#tChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { tFilter = b.dataset.k; renderTours(); } });
+  $('#tSearch').addEventListener('input', renderTours);
+  $('#tList').addEventListener('click', e => { const r = e.target.closest('[data-t]'); if (r) openDrawer('t', r.dataset.t); });
+
+  /* ---------- newsletter ---------- */
+  function renderNews() {
+    $('#nCount').textContent = `${news.length} ${news.length === 1 ? 'person' : 'people'} signed up`;
+    $('#nList').innerHTML = news.length ? news.map(n => `<div class="rowi" style="cursor:default;grid-template-columns:minmax(0,1fr) auto auto"><span><b>${esc(n.email)}</b></span><small>${fmtWhen(when(n.createdAt))}</small><button type="button" class="link danger" data-del-n="${esc(n._id)}">Remove</button></div>`).join('') : '<p class="empty">No sign-ups yet.</p>';
+  }
+  $('#nList').addEventListener('click', async e => {
+    const b = e.target.closest('[data-del-n]'); if (!b) return;
+    if (!confirm('Remove this email from the newsletter list?')) return;
+    try { await db.collection('newsletter').doc(b.dataset.delN).delete(); toast('Removed'); } catch (err) { toast("Couldn't remove it. Try again."); }
+  });
+  $('#nCopy').addEventListener('click', async () => {
+    const t = news.map(n => n.email).join(', ');
+    try { await navigator.clipboard.writeText(t); toast(`Copied ${news.length} emails`); } catch (e) { prompt('Copy these emails:', t); }
+  });
+
+  /* ---------- tabs ---------- */
+  $$('.tab').forEach(t => t.addEventListener('click', () => {
+    $$('.tab').forEach(x => x.setAttribute('aria-selected', String(x === t)));
+    $$('[role="tabpanel"]').forEach(p => { p.hidden = p.id !== t.getAttribute('aria-controls'); });
+  }));
+
+  /* ---------- detail drawer ---------- */
+  const drawer = $('#drawer'), scrim = $('#scrim');
+  const digits = p => { let d = String(p || '').replace(/\D/g, ''); if (d.length === 10) d = '91' + d; return d; };
+  function contactBtns(name, phone, waText) {
+    return `<div class="contact"><a class="btn small" href="tel:+${digits(phone)}">Call ${esc(name.split(' ')[0])}</a><a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/${digits(phone)}?text=${encodeURIComponent(waText)}">WhatsApp</a></div>`;
+  }
+  function openDrawer(kind, id) {
+    openRef = { kind, id }; refreshDrawer();
+    drawer.hidden = scrim.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => { drawer.classList.add('on'); scrim.classList.add('on'); }));
+    setTimeout(() => $('#dClose').focus(), 50);
+  }
+  function closeDrawer() {
+    openRef = null;
+    drawer.classList.remove('on'); scrim.classList.remove('on');
+    setTimeout(() => { if (!drawer.classList.contains('on')) drawer.hidden = scrim.hidden = true; }, 500);
+  }
+  $('#dClose').addEventListener('click', closeDrawer); scrim.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && openRef) closeDrawer(); });
+
+  function refreshDrawer() {
+    if (!openRef) return;
+    const body = $('#dBody');
+    if (body.contains(document.activeElement) && document.activeElement.classList.contains('note')) return; // don't wipe a note being typed
+    if (openRef.kind === 'o') {
+      const o = orders.find(x => x._id === openRef.id); if (!o) return closeDrawer();
+      const c = o.customer || {}, a = o.address || {}, st = o.status || 'new';
+      $('#dTitle').textContent = c.name || 'Order';
+      $('#dSub').textContent = `${o.ref} · placed ${fmtWhen(when(o.createdAt))}`;
+      const items = (o.items || []).map(i => `${i.qty} × ${i.name} (${i.grind})`).join(', ');
+      const wa = `Hello ${c.name || ''}, this is Hebballi Coffee Estate about your order ${o.ref}: ${items}, total ${fmt(o.subtotal)}${o.shipping === 'free' ? ' with free shipping' : ' plus shipping'}.`;
+      body.innerHTML = `
+        <div class="sec"><h3 class="label">Status</h3><div class="steps" data-coll="orders">${O_STEPS.map(s => `<button type="button" data-s="${s}" aria-pressed="${s === st}">${LABEL[s]}</button>`).join('')}</div></div>
+        <div class="sec"><h3 class="label">Customer</h3><div class="box"><p><b>${esc(c.name)}</b></p><p>${esc(c.phone)}</p>${c.email ? `<p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>` : ''}${contactBtns(c.name || '', c.phone, wa)}</div></div>
+        <div class="sec"><h3 class="label">Deliver to</h3><div class="box"><p>${esc(a.line1)}</p>${a.line2 ? `<p>${esc(a.line2)}</p>` : ''}<p>${esc(a.city)}, ${esc(a.state)} ${esc(a.pin)}</p>${a.notes ? `<p style="margin-top:10px;color:var(--ink-2)"><i>Note: ${esc(a.notes)}</i></p>` : ''}<div class="contact"><button type="button" class="btn ghost small" data-copy-addr>Copy address</button></div></div></div>
+        <div class="sec"><h3 class="label">Items</h3><div class="box"><ul class="items">${(o.items || []).map(i => `<li><span>${esc(i.qty)} × ${esc(i.name)}<small>${esc(i.grind)} · ${fmt(i.price)} each</small></span><span>${fmt(i.qty * i.price)}</span></li>`).join('')}</ul>
+          <div class="tot"><span>Total</span><span>${fmt(o.subtotal)}${o.shipping === 'free' ? '' : ' + shipping'}</span></div>
+          <p style="margin-top:8px;color:var(--ink-3);font-size:13px">${o.shipping === 'free' ? 'Free shipping' : 'Shipping to be agreed on the call'} · ${esc(PAY[o.payment] || o.payment)}</p></div></div>
+        <div class="sec"><h3 class="label">Your private note</h3><textarea class="note" data-coll="orders" placeholder="Tracking number, payment received, anything to remember">${esc(o.note || '')}</textarea><div class="note-row"><span>Only you can see this.</span><button type="button" class="btn ghost small" data-save-note>Save note</button></div></div>
+        <div class="sec"><button type="button" class="link danger" data-del="orders">Delete this order</button></div>`;
+      $('[data-copy-addr]', body).addEventListener('click', async () => {
+        const t = [c.name, c.phone, a.line1, a.line2, `${a.city}, ${a.state} ${a.pin}`].filter(Boolean).join('\n');
+        try { await navigator.clipboard.writeText(t); toast('Address copied'); } catch (e) { prompt('Copy the address:', t); }
+      });
+    } else {
+      const t = tours.find(x => x._id === openRef.id); if (!t) return closeDrawer();
+      const st = t.status || 'new';
+      $('#dTitle').textContent = t.name || 'Visit';
+      $('#dSub').textContent = `Requested ${fmtWhen(when(t.createdAt))}`;
+      const wa = `Hello ${t.name || ''}, this is Hebballi Coffee Estate about your plantation visit on ${fmtDay(t.date)}, ${t.slot}, for ${t.people} ${t.people > 1 ? 'people' : 'person'}.`;
+      body.innerHTML = `
+        <div class="sec"><h3 class="label">Status</h3><div class="steps" data-coll="tourRequests">${T_STEPS.map(s => `<button type="button" data-s="${s}" aria-pressed="${s === st}">${LABEL[s]}</button>`).join('')}</div></div>
+        <div class="sec"><h3 class="label">Visit</h3><div class="box"><p style="font:400 22px/1.2 var(--f-serif)">${esc(fmtDay(t.date))}</p><p>${esc(t.slot)}</p><p>${esc(t.people)} ${t.people > 1 ? 'people' : 'person'}</p></div></div>
+        <div class="sec"><h3 class="label">Guest</h3><div class="box"><p><b>${esc(t.name)}</b></p><p>${esc(t.phone)}</p>${contactBtns(t.name || '', t.phone, wa)}</div></div>
+        <div class="sec"><h3 class="label">Your private note</h3><textarea class="note" data-coll="tourRequests" placeholder="Price agreed, advance paid, special requests">${esc(t.note || '')}</textarea><div class="note-row"><span>Only you can see this.</span><button type="button" class="btn ghost small" data-save-note>Save note</button></div></div>
+        <div class="sec"><button type="button" class="link danger" data-del="tourRequests">Delete this request</button></div>`;
+    }
+  }
+  $('#dBody').addEventListener('click', async e => {
+    if (!openRef) return;
+    const coll = openRef.kind === 'o' ? 'orders' : 'tourRequests', ref = db.collection(coll).doc(openRef.id);
+    const s = e.target.closest('[data-s]');
+    if (s) {
+      try { await ref.update({ status: s.dataset.s, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); toast(`Marked ${LABEL[s.dataset.s].toLowerCase()}`); }
+      catch (err) { toast("Couldn't change the status. Try again."); }
+      return;
+    }
+    if (e.target.closest('[data-save-note]')) {
+      try { await ref.update({ note: $('.note', $('#dBody')).value.slice(0, 2000), updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); toast('Note saved'); document.activeElement.blur(); refreshDrawer(); }
+      catch (err) { toast("Couldn't save the note. Try again."); }
+      return;
+    }
+    if (e.target.closest('[data-del]')) {
+      if (!confirm(coll === 'orders' ? 'Delete this order for good?' : 'Delete this visit request for good?')) return;
+      try { await ref.delete(); closeDrawer(); toast('Deleted'); } catch (err) { toast("Couldn't delete it. Try again."); }
+    }
+  });
+
+  /* ---------- CSV downloads ---------- */
+  function csv(name, head, rows) {
+    const cell = v => { let s = String(v == null ? '' : v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+    const text = '﻿' + [head].concat(rows).map(r => r.map(cell).join(',')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+    a.download = `${name}-${todayIso()}.csv`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  const iso = ts => { const d = when(ts); return d ? d.toISOString().replace('T', ' ').slice(0, 16) : ''; };
+  $('#oCsv').addEventListener('click', () => csv('hebballi-orders',
+    ['Placed', 'Order', 'Status', 'Name', 'Phone', 'Email', 'Items', 'Total (Rs)', 'Shipping', 'Payment', 'Address', 'City', 'State', 'PIN', 'Delivery note', 'Your note'],
+    orders.map(o => { const c = o.customer || {}, a = o.address || {}; return [iso(o.createdAt), o.ref, LABEL[o.status] || o.status, c.name, c.phone, c.email, (o.items || []).map(i => `${i.qty} x ${i.name} (${i.grind})`).join('; '), o.subtotal, o.shipping === 'free' ? 'Free' : 'On call', PAY[o.payment] || o.payment, [a.line1, a.line2].filter(Boolean).join(', '), a.city, a.state, a.pin, a.notes, o.note]; })));
+  $('#tCsv').addEventListener('click', () => csv('hebballi-visits',
+    ['Visit date', 'Slot', 'People', 'Name', 'Phone', 'Status', 'Requested', 'Your note'],
+    tours.map(t => [t.date, t.slot, t.people, t.name, t.phone, LABEL[t.status] || t.status, iso(t.createdAt), t.note])));
+  $('#nCsv').addEventListener('click', () => csv('hebballi-newsletter', ['Email', 'Signed up'], news.map(n => [n.email, iso(n.createdAt)])));
+})();
+</script>
+</body>
+</html>
