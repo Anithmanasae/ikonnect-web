@@ -1153,6 +1153,9 @@ p{margin:0}
     { id:'strawberry', size:'100 g', kind:'flavoured coffee', groundNote:'Flavoured coffee', name:'Strawberry Coffee', word:'Strawberry', roast:'Strawberry flavour', notes:'Fruity, smooth and irresistible. Coffee with a sweet strawberry note.', price:400, tag:'Fruity', img:'photos/flavour-strawberry.webp', ground:true },
     { id:'caramel', size:'100 g', kind:'flavoured coffee', groundNote:'Flavoured coffee', name:'Caramel Coffee', word:'Caramel', roast:'Caramel flavour', notes:'Rich, smooth and perfectly balanced, with a sweet caramel finish.', price:400, tag:'Sweet', img:'photos/flavour-caramel.webp', ground:true },
     { id:'chocolate', size:'100 g', kind:'flavoured coffee', groundNote:'Flavoured coffee', name:'Chocolate Coffee', word:'Chocolate', roast:'Chocolate flavour', notes:'Rich, smooth and perfectly balanced, with deep chocolate notes.', price:400, tag:'Rich chocolate', img:'photos/flavour-chocolate.webp', ground:true },
+    { id:'kaju', size:'100 g', kind:'flavoured coffee', groundNote:'Flavoured coffee', name:'Kaju Coffee', word:'Kaju', roast:'Kaju flavour', notes:'Rich, smooth and perfectly balanced, with the creamy taste of cashew.', price:400, tag:'Cashew', img:'photos/flavour-kaju.webp', ground:true },
+    { id:'rob', size:'100 g', kind:'black coffee powder', groundNote:'Ground coffee, no chicory', name:'100% Robusta', word:'Black', roast:'Black coffee', notes:'Carefully roasted Robusta beans only. Bold, strong and full-bodied, with a rich aroma. No chicory.', price:200, tag:'Bold & strong', img:'photos/black-coffee-robusta.webp', ground:true },
+    { id:'alc', size:'100 g', kind:'filter powder', groundNote:'Ground for filter', name:'Arabica · Liberica · Chicory', word:'Filter', roast:'Filter coffee powder', notes:'50% Arabica, 30% Liberica, 20% chicory. A single origin blend, freshly roasted.', price:280, tag:'Liberica blend', img:'photos/blend-arabica-liberica.webp', ground:true },
   ];
   const byId = Object.fromEntries(P.map(p => [p.id, p]));
   // colours for the drawn pouches in the "Coffee for every cup" illustration only (not for sale)
@@ -1271,9 +1274,9 @@ p{margin:0}
 
   /* ---------- bestsellers ---------- */
   const GROUPS = [
-    ['Filter coffee', '250 g · with chicory, for the steel filter', ['a80', 'trad', 'a75']],
-    ['Black coffee', '100 g · no chicory', ['bc50', 'aaa', 'aa']],
-    ['Flavoured & instant', '100 g · ₹400 each', ['cinnamon', 'cardamom', 'hazelnut', 'caramel', 'chocolate', 'strawberry', 'instant']]
+    ['Filter coffee', 'with chicory, for the steel filter', ['a80', 'trad', 'a75', 'alc']],
+    ['Black coffee', '100 g · no chicory', ['bc50', 'aaa', 'aa', 'rob']],
+    ['Flavoured & instant', '100 g · ₹400 each', ['cinnamon', 'cardamom', 'hazelnut', 'caramel', 'chocolate', 'kaju', 'strawberry', 'instant']]
   ];
   const card = k => {
     const p = byId[k];
@@ -1577,7 +1580,7 @@ p{margin:0}
           <h3 class="qtitle" id="qResTitle" tabindex="-1">${best.name}</h3>
           <p class="roast">${best.roast}</p>
           <p class="notes">${best.notes}</p>
-          <p class="qgrind">${best.size}, ${best.id === 'a80' || best.id === 'a75' || best.id === 'trad' ? 'ground for the South Indian steel filter' : 'ground black coffee with no chicory'}.</p>
+          <p class="qgrind">${best.size}, ${best.kind === 'filter powder' ? 'ground for the South Indian steel filter' : 'ground black coffee with no chicory'}.</p>
           <div class="qacts">
             <button type="button" class="btn btn-forest" id="qAdd">Add to bag · ${fmt(best.price)}</button>
             <button type="button" class="tlink" id="qRestart">Start over</button>
