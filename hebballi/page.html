@@ -107,12 +107,12 @@ p{margin:0}
 @keyframes pan{from{background-position:50% 28%}to{background-position:50% 58%}}
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){.hero h1{background:none;color:var(--cream);-webkit-text-fill-color:var(--cream)}}
 .hero-rule{width:100%;height:1px;margin-top:clamp(24px,2.6vw,36px);background:linear-gradient(90deg,rgba(196,162,107,0),var(--brass) 20%,var(--brass) 80%,rgba(196,162,107,0))}
-.hero-foot{width:100%;margin-top:clamp(32px,3.6vw,52px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.hero-foot{width:100%;margin-top:clamp(32px,3.6vw,52px);display:flex;justify-content:center}
+.hero-foot .hero-side{align-items:center}
 .hero-statement{font:italic 300 clamp(1.7rem,2.7vw,2.45rem)/1.18 var(--f-serif);letter-spacing:-.01em}
 .hero-side{display:flex;flex-direction:column;align-items:flex-start;gap:26px}
 .hero-lead{max-width:46ch;font-size:15.5px;color:rgba(243,238,227,.8)}
 .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}
-@media (max-width:860px){.hero-foot{grid-template-columns:1fr;gap:24px}}
 @media (max-width:759px){.hero h1{font-size:calc((100vw - 44px) / 4.37)}}
 @media (max-width:620px){.hero-kicker .opt{display:none}.hero-kicker{letter-spacing:.32em}}
 
@@ -814,9 +814,7 @@ p{margin:0}
       <h1 id="heroTitle">HEBBALLI<span class="sr"> Coffee Estate</span></h1>
       <div class="hero-rule" aria-hidden="true"></div>
       <div class="hero-foot">
-        <p class="hero-statement">Single-estate coffee from Chikmagalur, grown slowly in the shade and picked by hand.</p>
         <div class="hero-side">
-          <p class="hero-lead">Every bag comes from our own estate near Chikmagalur. We dry the cherries in the sun, roast in small batches and ship within 72 hours.</p>
           <div class="ctas">
             <a class="btn btn-brass" href="#shop">Shop the harvest <svg class="i"><use href="#i-arrow"/></svg></a>
             <a class="tlink" href="#estate">Our story</a>
