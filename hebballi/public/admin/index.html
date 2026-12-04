@@ -317,7 +317,7 @@ button.stat:hover{border-color:#CFC8BA;transform:translateY(-1px)}
     <form id="fSignin" novalidate>
       <p class="label k">Welcome back</p>
       <h1>Sign in</h1>
-      <p class="sub">Orders, plantation visits and sign-ups, live as they come in.</p>
+      <p class="sub">Orders, plantation visits and products, live as they come in.</p>
       <div class="fld"><label class="label" for="siEmail">Email</label><input id="siEmail" type="email" autocomplete="username" required></div>
       <div class="fld"><label class="label" for="siPass">Password</label><input id="siPass" class="pw" type="password" autocomplete="current-password" required><button type="button" class="eye" id="siEye" aria-label="Show password" aria-pressed="false">Show</button></div>
       <p class="msg" role="status" aria-live="polite"></p>
@@ -370,7 +370,6 @@ button.stat:hover{border-color:#CFC8BA;transform:translateY(-1px)}
       <a class="nav-i" href="#visits" data-v="visits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Estate visits <span class="badge" id="bTours" hidden></span></a>
       <p class="nav-k">Shop</p>
       <a class="nav-i" href="#products" data-v="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5h9c.4 3 1 10 1.4 15.2.1.9-.6 1.8-1.6 1.8H7.7c-1 0-1.7-.9-1.6-1.8C6.5 13.5 7.1 6.5 7.5 3.5Z"/><path d="M9.5 10h5M9.5 13h5"/></svg>Products <span class="cnt" id="cProducts"></span></a>
-      <a class="nav-i" href="#newsletter" data-v="newsletter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Newsletter <span class="cnt" id="cNews"></span></a>
     </nav>
     <div class="side-foot">
       <a class="nav-i" href="/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>View website</a>
@@ -430,11 +429,6 @@ button.stat:hover{border-color:#CFC8BA;transform:translateY(-1px)}
       <div class="list" id="pList"><p class="loading">Loading products…</p></div>
     </section>
 
-    <!-- newsletter -->
-    <section class="view" id="v-newsletter" hidden>
-      <div class="ph"><div><p class="label">Shop</p><h1>Newsletter</h1><p class="sub" id="nCount"></p></div><div class="ph-act"><button class="btn ghost small" type="button" id="nCopy">Copy all emails</button><button class="btn ghost small" type="button" id="nCsv">Download CSV</button></div></div>
-      <div class="list" id="nList"><p class="loading">Loading sign-ups…</p></div>
-    </section>
   </main>
   </div>
 </div>
@@ -541,7 +535,7 @@ button.stat:hover{border-color:#CFC8BA;transform:translateY(-1px)}
   const T_STEPS = ['new', 'confirmed', 'completed', 'cancelled'];
   const LABEL = { new: 'New', confirmed: 'Confirmed', paid: 'Paid', shipped: 'Shipped', delivered: 'Delivered', completed: 'Visited', cancelled: 'Cancelled' };
   const PAY = { 'upi-on-call': 'UPI / bank transfer', cod: 'Cash on delivery' };
-  let orders = [], tours = [], news = [], products = [], productsLoaded = false, unsub = [], firstLoad = { orders: true, tours: true };
+  let orders = [], tours = [], products = [], productsLoaded = false, unsub = [], firstLoad = { orders: true, tours: true };
   let oFilter = 'all', tFilter = 'upcoming', openRef = null;
 
   function stop() { unsub.forEach(f => f()); unsub = []; closeDrawer(); }
@@ -567,9 +561,6 @@ button.stat:hover{border-color:#CFC8BA;transform:translateY(-1px)}
       if (!firstLoad.tours && added) toast('New estate visit request');
       firstLoad.tours = false; renderTours(); renderStats(); refreshDrawer();
     }, fail('visit requests', '#tList')));
-    unsub.push(db.collection('newsletter').orderBy('createdAt', 'desc').limit(5000).onSnapshot(s => {
-      news = s.docs.map(d => Object.assign({ _id: d.id }, d.data())); renderNews(); renderStats();
-    }, fail('sign-ups', '#nList')));
     unsub.push(db.collection('products').onSnapshot(s => {
       products = s.docs.map(d => Object.assign({ _id: d.id }, d.data())).sort((a, b) => (a.order || 0) - (b.order || 0));
       productsLoaded = true; renderProducts(); renderStats();
@@ -605,7 +596,7 @@ button.stat:hover{border-color:#CFC8BA;transform:translateY(-1px)}
     $('#stProductsSub').textContent = sold ? `${sold} sold out` : 'All in stock';
     const b1 = $('#bOrders'), b2 = $('#bTours');
     b1.textContent = newO; b1.hidden = !newO; b2.textContent = newT; b2.hidden = !newT;
-    $('#cProducts').textContent = list.length; $('#cNews').textContent = news.length || '';
+    $('#cProducts').textContent = list.length;
     document.title = (newO + newT ? `(${newO + newT}) ` : '') + 'Owner panel · Hebballi Estate';
     const parts = [];
     if (newO) parts.push(`${newO} order${newO > 1 ? 's' : ''} to confirm`);
@@ -719,23 +710,8 @@ button.stat:hover{border-color:#CFC8BA;transform:translateY(-1px)}
   $('#tSearch').addEventListener('input', renderTours);
   $('#tList').addEventListener('click', e => { const r = e.target.closest('[data-t]'); if (r) openDrawer('t', r.dataset.t); });
 
-  /* ---------- newsletter ---------- */
-  function renderNews() {
-    $('#nCount').textContent = `${news.length} ${news.length === 1 ? 'person' : 'people'} signed up`;
-    $('#nList').innerHTML = news.length ? news.map(n => `<div class="rowi" style="cursor:default;grid-template-columns:minmax(0,1fr) auto auto"><span><b>${esc(n.email)}</b></span><small>${fmtWhen(when(n.createdAt))}</small><button type="button" class="link danger" data-del-n="${esc(n._id)}">Remove</button></div>`).join('') : '<p class="empty">No sign-ups yet.</p>';
-  }
-  $('#nList').addEventListener('click', async e => {
-    const b = e.target.closest('[data-del-n]'); if (!b) return;
-    if (!confirm('Remove this email from the newsletter list?')) return;
-    try { await db.collection('newsletter').doc(b.dataset.delN).delete(); toast('Removed'); } catch (err) { toast("Couldn't remove it. Try again."); }
-  });
-  $('#nCopy').addEventListener('click', async () => {
-    const t = news.map(n => n.email).join(', ');
-    try { await navigator.clipboard.writeText(t); toast(`Copied ${news.length} emails`); } catch (e) { prompt('Copy these emails:', t); }
-  });
-
   /* ---------- sections (menu on the left) ---------- */
-  const VIEWS = ['overview', 'orders', 'visits', 'products', 'newsletter'];
+  const VIEWS = ['overview', 'orders', 'visits', 'products'];
   const side = $('#side'), sideScrim = $('#sideScrim');
   function setMenu(open) { side.classList.toggle('open', open); sideScrim.classList.toggle('on', open); $('#menuB').setAttribute('aria-expanded', String(open)); }
   $('#menuB').addEventListener('click', () => setMenu(!side.classList.contains('open')));
@@ -1011,7 +987,6 @@ button.stat:hover{border-color:#CFC8BA;transform:translateY(-1px)}
   $('#tCsv').addEventListener('click', () => csv('hebballi-visits',
     ['Visit date', 'Slot', 'People', 'Name', 'Phone', 'Status', 'Requested', 'Your note'],
     tours.map(t => [t.date, t.slot, t.people, t.name, t.phone, LABEL[t.status] || t.status, iso(t.createdAt), t.note])));
-  $('#nCsv').addEventListener('click', () => csv('hebballi-newsletter', ['Email', 'Signed up'], news.map(n => [n.email, iso(n.createdAt)])));
 })();
 </script>
 </body>
