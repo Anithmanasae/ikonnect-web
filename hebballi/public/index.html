@@ -323,7 +323,7 @@ p{margin:0}
 
 .tour-page.enter{animation:pageIn .5s cubic-bezier(.2,.7,.2,1)}
 @keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.tp-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:calc(100svh - 72px);min-height:max(560px,calc(100svh - 72px));color:var(--cream);background:var(--forest-deep);overflow:hidden}
+.tp-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:calc(100svh - 132px);min-height:max(560px,calc(100svh - 132px));color:var(--cream);background:var(--forest-deep);overflow:hidden}
 .tp-bg{position:absolute;inset:0;z-index:-2;margin:0}
 .tp-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 78%;animation:tpZoom 14s cubic-bezier(.2,.7,.2,1) both}
 @keyframes tpZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
@@ -332,23 +332,30 @@ p{margin:0}
 .tp-back:hover{color:var(--cream)}
 .tp-back .i{width:14px;height:14px}
 .tp-hero > .wrap{flex:1;display:flex;flex-direction:column;width:100%}
-.tp-hero-in{flex:1;display:flex;align-items:flex-end;padding-block:clamp(40px,6vw,72px) clamp(40px,6vw,72px)}
+.tp-hero-in{flex:1;display:flex;align-items:center;padding-block:clamp(40px,6vw,72px) clamp(40px,6vw,72px)}
 .tp-copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px;min-width:0;max-width:640px}
 .tp-copy .label{color:var(--brass);letter-spacing:.3em}
-.tp-hero h1{font:300 clamp(2.8rem,6vw,5.2rem)/1.02 var(--f-serif);letter-spacing:-.015em;text-wrap:balance}
+.tp-hero h1{font:300 clamp(2.8rem,6.2vw,5.6rem)/1 var(--f-serif);letter-spacing:-.015em;text-wrap:balance}
 .tp-hero h1 em{font-style:italic}
 .tp-lede{max-width:46ch;font-size:16.5px;color:rgba(243,238,227,.88)}
-.tp-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:6px 0 4px;border-top:1px solid rgba(243,238,227,.28)}
-.tp-facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:16px 14px 0 0}
-.tp-facts div + div{padding-left:18px;border-left:1px solid rgba(243,238,227,.28)}
-.tp-facts dt{margin-top:6px;font:500 10px/1.3 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(243,238,227,.7)}
-.tp-facts dd{margin:0;font:400 clamp(1.2rem,2vw,1.6rem)/1.1 var(--f-serif)}
+.tp-strip{position:relative;border-top:1px solid rgba(243,238,227,.18);background:rgba(14,30,24,.42);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.tp-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+.tp-facts div{display:flex;flex-direction:column-reverse;justify-content:center;gap:6px;padding:clamp(16px,2vw,24px) clamp(12px,2vw,28px)}
+.tp-facts div:first-child{padding-left:0}
+.tp-facts div + div{border-left:1px solid rgba(243,238,227,.18)}
+.tp-facts dt{font:500 10px/1.3 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(243,238,227,.66)}
+.tp-facts dd{margin:0;font:400 clamp(1.15rem,1.8vw,1.5rem)/1.1 var(--f-serif)}
+.tp-fact-rate dd{display:flex;align-items:center;gap:10px}
+.tp-fact-rate .stars{font-size:14px}
+.tp-fact-rate a{display:inline-flex;align-items:center;gap:6px;color:var(--brass)}
+.tp-fact-rate a .i{width:12px;height:12px;transition:transform .3s}
+.tp-fact-rate a:hover .i{transform:translateX(3px)}
+.tp-fact-rate a::after{content:"";position:absolute;inset:0}
+.tp-fact-rate{position:relative}
+.tp-fact-rate:hover{background:rgba(243,238,227,.05)}
 .tp-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
 .tp-ctas .tlink{color:var(--cream)}
-.tp-scroll{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(28px,5vw,64px);display:flex;flex-direction:column;align-items:center;gap:12px;font:500 10px/1 var(--f-sans);letter-spacing:.3em;text-transform:uppercase;color:rgba(243,238,227,.8);writing-mode:vertical-rl}
-.tp-scroll::after{content:"";width:1px;height:56px;background:linear-gradient(rgba(243,238,227,.8),rgba(243,238,227,0));animation:tpCue 2.2s ease-in-out infinite}
-@keyframes tpCue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
-@media (max-width:760px){.tp-hero::after{background:linear-gradient(0deg,rgba(14,30,24,.92) 0%,rgba(14,30,24,.72) 50%,rgba(14,30,24,.55) 100%)}.tp-bg img{object-position:50% 70%}.tp-scroll{display:none}}
+@media (max-width:760px){.tp-hero::after{background:linear-gradient(0deg,rgba(14,30,24,.92) 0%,rgba(14,30,24,.72) 50%,rgba(14,30,24,.55) 100%)}.tp-bg img{object-position:50% 70%}.tp-facts{grid-template-columns:1fr 1fr}.tp-facts div:nth-child(3){padding-left:0;border-left:0}.tp-facts div:nth-child(n+3){border-top:1px solid rgba(243,238,227,.18)}}
 
 /* the visit, step by step, with the estate's own photos */
 .tp-steps{margin:clamp(40px,5vw,72px) 0 0;padding:0;list-style:none;counter-reset:st}
@@ -387,10 +394,6 @@ p{margin:0}
 .tp-find-txt p{color:var(--ink-2)}
 .tp-find-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 .stars{letter-spacing:.08em;color:#E9B949}
-.tp-rate{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid rgba(243,238,227,.3);background:rgba(14,30,24,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:500 13px/1 var(--f-sans);color:var(--cream)}
-.tp-rate b{font:400 18px/1 var(--f-serif)}
-.tp-rate:hover{border-color:var(--brass)}
-.tp-rate span:last-child{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(243,238,227,.4)}
 .tp-reviews{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;margin-top:clamp(40px,5vw,64px);padding:clamp(24px,3vw,36px) clamp(24px,3vw,40px);background:var(--forest);color:var(--cream)}
 .tp-score{display:flex;align-items:center;gap:22px}
 .tp-score > b{font:300 clamp(3.4rem,6vw,4.6rem)/.9 var(--f-serif)}
@@ -412,7 +415,7 @@ p{margin:0}
 .tp-bar small{display:block;font:500 9.5px/1.3 var(--f-sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(243,238,227,.7)}
 .tp-bar .btn{padding:12px 16px;white-space:nowrap}
 @media (max-width:760px){.tp-bar{display:flex}}
-@media (prefers-reduced-motion:reduce){.tp-bg img,.tp-scroll::after{animation:none}.tp-bar{transition:none}}
+@media (prefers-reduced-motion:reduce){.tp-bg img{animation:none}.tp-bar{transition:none}}
 
 .tp-intro{max-width:720px}
 .tp-intro .label{color:var(--cherry)}
@@ -564,8 +567,8 @@ p{margin:0}
 @media (hover:none),(max-width:760px){.cols ul{gap:2px}.cols a{display:inline-block;padding:8px 0}}
 @media (max-width:480px){.ftr-brand img{height:64px!important}.ftr-brand small{letter-spacing:.26em}}
 @media (max-width:420px){
-  .facts div,.tp-facts div{padding-right:8px}
-  .facts div + div,.tp-facts div + div{padding-left:12px}
+  .facts div{padding-right:8px}
+  .facts div + div{padding-left:12px}
   .facts dd,.tp-facts dd{font-size:1.08rem}
   .facts dt,.tp-facts dt{letter-spacing:.14em}
 }
@@ -990,13 +993,7 @@ p{margin:0}
         <div class="tp-copy">
           <p class="label">Hebballi coffee plantation tour</p>
           <h1 id="tpTitle">Experience coffee, nature <em>and tradition.</em></h1>
-          <p class="tp-lede">Walk the shaded coffee rows of our estate near Chikmagalur with the owner, watch coffee being roasted and taste it fresh, right where it grows.</p>
-          <dl class="tp-facts">
-            <div><dt>Where</dt><dd>Chikmagalur</dd></div>
-            <div><dt>Your guide</dt><dd>The owner</dd></div>
-            <div><dt>Visit length</dt><dd>1 to 1½ hours</dd></div>
-          </dl>
-          <a class="tp-rate" href="https://share.google/5EuJ4kg6EUcbrl4zU" target="_blank" rel="noopener"><b>4.8</b><span class="stars" aria-hidden="true">★★★★★</span><span>140 Google reviews</span></a>
+          <p class="tp-lede">Walk the shaded coffee rows with the owner, watch it roast and taste it fresh, right where it grows.</p>
           <div class="tp-ctas">
             <a class="btn btn-brass" href="#book">Book a slot <svg class="i"><use href="#i-arrow"/></svg></a>
             <a class="tlink" href="#visit">See how a visit goes</a>
@@ -1004,7 +1001,16 @@ p{margin:0}
         </div>
       </div>
     </div>
-    <span class="tp-scroll" aria-hidden="true">Scroll</span>
+    <div class="tp-strip">
+      <div class="wrap">
+        <dl class="tp-facts">
+          <div><dt>Where</dt><dd>Chikmagalur</dd></div>
+          <div><dt>Your guide</dt><dd>The owner</dd></div>
+          <div><dt>Visit length</dt><dd>1 to 1½ hours</dd></div>
+          <div class="tp-fact-rate"><dt><a href="https://share.google/5EuJ4kg6EUcbrl4zU" target="_blank" rel="noopener">140 Google reviews <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></dt><dd>4.8 <span class="stars" aria-hidden="true">★★★★★</span></dd></div>
+        </dl>
+      </div>
+    </div>
   </section>
 
   <section class="sec" id="visit" aria-labelledby="visitTitle" style="scroll-margin-top:80px">
