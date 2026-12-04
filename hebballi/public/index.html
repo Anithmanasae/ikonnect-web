@@ -464,6 +464,40 @@ p{margin:0}
 .why-list p{margin-top:4px;font-size:15px;color:var(--ink-2)}
 @media (max-width:900px){.why{grid-template-columns:1fr}.why-head{position:static}}
 @media (max-width:560px){.why-list{grid-template-columns:1fr}.why-list li:nth-child(even){padding-left:0;border-left:0}}
+.wy-sec{position:relative;isolation:isolate;background:radial-gradient(90% 70% at 0% 0%,#2A4B3D 0%,var(--forest) 50%,var(--forest-deep) 100%);color:var(--cream);overflow:hidden}
+.wy-sec::before{content:"";position:absolute;right:-12%;top:-30%;z-index:-1;width:60%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(201,168,106,.14);box-shadow:0 0 0 70px rgba(201,168,106,.03),0 0 0 140px rgba(201,168,106,.02)}
+.wy-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.wy-head{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.wy-head .label{color:var(--brass)}
+.wy-head h2{font:300 clamp(2.4rem,4vw,3.6rem)/1.05 var(--f-serif);letter-spacing:-.015em}
+.wy-head h2 em{font-style:italic;color:var(--brass)}
+.wy-quote{font:italic 400 clamp(1.15rem,1.6vw,1.35rem)/1.4 var(--f-serif);color:rgba(243,238,227,.8)}
+.wy-rate{display:flex;align-items:center;gap:20px;width:100%;max-width:440px;margin:8px 0 6px;padding:20px 22px;border:1px solid rgba(243,238,227,.18);background:rgba(243,238,227,.05);color:var(--cream);transition:border-color .3s,background-color .3s}
+.wy-rate:hover{border-color:var(--brass);background:rgba(243,238,227,.08)}
+.wy-rate > b{font:300 clamp(3rem,4.6vw,3.8rem)/.9 var(--f-serif)}
+.wy-rate > span{display:flex;flex-direction:column;gap:6px}
+.wy-rate .stars{font-size:17px}
+.wy-rate-t{font-size:14px;color:rgba(243,238,227,.78)}
+.wy-rate-l{display:inline-flex;align-items:center;gap:8px;font:500 10.5px/1 var(--f-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+.wy-rate-l .i{width:14px;height:14px;transition:transform .3s}
+.wy-rate:hover .wy-rate-l .i{transform:translateX(4px)}
+.wy-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0;padding:0;list-style:none}
+.wy{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.4vw,30px);background:rgba(243,238,227,.05);border:1px solid rgba(243,238,227,.12);transition:border-color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.wy:hover{border-color:rgba(201,168,106,.6);transform:translateY(-3px)}
+.wy.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:22px;background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.wy.wide p{color:var(--ink-2)}
+.wy.wide .wy-ic{flex:none;width:58px;height:58px;color:var(--forest);background:rgba(201,168,106,.18);border-color:transparent}
+.wy.wide .wy-ic svg{width:26px;height:26px}
+.wy-ic{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(201,168,106,.5);border-radius:50%;color:var(--brass)}
+.wy-ic svg{width:20px;height:20px}
+.wy h3{font:400 clamp(1.2rem,1.6vw,1.4rem)/1.2 var(--f-serif)}
+.wy.wide h3{font-size:clamp(1.35rem,2vw,1.7rem)}
+.wy p{font-size:14.5px;line-height:1.55;color:rgba(243,238,227,.74)}
+.wy > div{display:flex;flex-direction:column;gap:8px}
+.wy.wide > div{gap:6px}
+@media (max-width:900px){.wy-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.wy-list{grid-template-columns:1fr;gap:10px}.wy,.wy.wide{flex-direction:row;align-items:flex-start;gap:16px;padding:20px}.wy-ic,.wy.wide .wy-ic{flex:none;width:42px;height:42px}.wy-rate{padding:16px 18px;gap:16px}}
+@media (prefers-reduced-motion:reduce){.wy,.wy-rate-l .i{transition:none}}
 .slots{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .slots .chip{padding:11px 12px}
 .slots .chip b{font-size:15.5px}
@@ -1018,32 +1052,25 @@ p{margin:0}
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="whyTitle" style="background:var(--white)">
-    <div class="wrap why">
-      <div class="why-head">
+  <section class="sec wy-sec" aria-labelledby="whyTitle">
+    <div class="wrap wy-grid">
+      <div class="wy-head">
         <p class="label">Why Hebballi</p>
         <h2 id="whyTitle">Why choose <em>Hebballi Coffee Estate?</em></h2>
-        <p class="quote">More than just coffee, it's an experience.</p>
-        <a class="btn btn-forest" href="#book" style="align-self:flex-start">Book a slot <svg class="i"><use href="#i-arrow"/></svg></a>
-      </div>
-      <ul class="why-list">
-          <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span><div><h3>Rated 4.8 on Google</h3><p>From 140 reviews by the coffee lovers who have visited us.</p></div></li>
-          <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-roast"/></svg></span><div><h3>See the real process</h3><p>Watch the actual roasting and grinding, not just the machines.</p></div></li>
-          <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-cups"/></svg></span><div><h3>The purest coffee to taste</h3><p>We serve our own estate coffee for tasting, with nothing added.</p></div></li>
-          <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><h3>Convenient time slots</h3><p>Nine slots through the day, so you can visit when it suits you.</p></div></li>
-          <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-sunrise"/></svg></span><div><h3>Early morning slots</h3><p>For nature lovers: fresh air, quiet and plantation views from 6 am.</p></div></li>
-          <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-person"/></svg></span><div><h3>Explained by the owner</h3><p>No hired guide. You hear the stories and the know-how from the owner.</p></div></li>
-      </ul>
-    </div>
-    <div class="wrap">
-      <div class="tp-reviews">
-        <div class="tp-score">
+        <p class="wy-quote">More than just coffee, it's an experience.</p>
+        <a class="wy-rate" href="https://share.google/5EuJ4kg6EUcbrl4zU" target="_blank" rel="noopener">
           <b>4.8</b>
-          <div><span class="stars" aria-hidden="true">★★★★★</span><p>Rated by <strong>140 visitors</strong> on Google</p></div>
-        </div>
-        <p class="tp-rv-txt">See what visitors say about the plantation walk, the roasting and the coffee.</p>
-        <a class="btn btn-brass" href="https://share.google/5EuJ4kg6EUcbrl4zU" target="_blank" rel="noopener">Read the reviews <svg class="i"><use href="#i-arrow"/></svg></a>
+          <span><span class="stars" aria-hidden="true">★★★★★</span><span class="wy-rate-t">Rated by 140 visitors on Google</span><span class="wy-rate-l">Read the reviews <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+        </a>
+        <a class="btn btn-brass" href="#book">Book a slot <svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
+      <ul class="wy-list">
+        <li class="wy wide"><span class="wy-ic"><svg aria-hidden="true"><use href="#i-person"/></svg></span><div><h3>Explained by the owner</h3><p>No hired guide. You hear the stories and the know-how straight from the person who grows the coffee.</p></div></li>
+        <li class="wy"><span class="wy-ic"><svg aria-hidden="true"><use href="#i-roast"/></svg></span><div><h3>See the real process</h3><p>Watch the actual roasting and grinding, not just the machines.</p></div></li>
+        <li class="wy"><span class="wy-ic"><svg aria-hidden="true"><use href="#i-cups"/></svg></span><div><h3>The purest coffee to taste</h3><p>We serve our own estate coffee for tasting, with nothing added.</p></div></li>
+        <li class="wy"><span class="wy-ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><h3>Convenient time slots</h3><p>Nine slots through the day, so you can visit when it suits you.</p></div></li>
+        <li class="wy"><span class="wy-ic"><svg aria-hidden="true"><use href="#i-sunrise"/></svg></span><div><h3>Early morning slots</h3><p>For nature lovers: fresh air, quiet and plantation views from 6 am.</p></div></li>
+      </ul>
     </div>
   </section>
 
@@ -1851,8 +1878,8 @@ p{margin:0}
   if (!mo) return;
 
   /* scroll reveals: text rises in, groups stagger, photos open like a window */
-  const one = '.sec .label:not(.hero-kicker), .h2, .sec .lede, .intro .tlink, .intro .btn, .story-copy > *, .tr-tease-copy > *, .tr-tease-cta, .quiz-copy > *, .qcard, .tp-intro > *, .tp-step-txt > *, .tp-find-txt > *, .why-head > *, .bk-info > *, .bk-card, .faq, .ftr .wrap > *';
-  const groups = ['.products > .card', '.formats > .fmt', '.xp-grid > .xp', '.why-list > *', '.facts > *', '.tp-facts > *', '.faq-list > *'];
+  const one = '.sec .label:not(.hero-kicker), .h2, .sec .lede, .intro .tlink, .intro .btn, .story-copy > *, .tr-tease-copy > *, .tr-tease-cta, .quiz-copy > *, .qcard, .tp-intro > *, .tp-step-txt > *, .tp-find-txt > *, .why-head > *, .wy-head > *, .bk-info > *, .bk-card, .faq, .ftr .wrap > *';
+  const groups = ['.products > .card', '.formats > .fmt', '.xp-grid > .xp', '.why-list > *', '.wy-list > *', '.facts > *', '.tp-facts > *', '.faq-list > *'];
   const photos = '.story-photo, .tr-tease-ph, .tp-step figure, .tp-find figure, .intro figure';
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   const mark = (el, cls, delay) => { if (el.closest('.hero') || el.classList.contains('rv') || el.classList.contains('rv-ph')) return; el.classList.add(cls); if (delay) el.style.setProperty('--d', delay + 's'); io.observe(el); };
