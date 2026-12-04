@@ -386,6 +386,21 @@ p{margin:0}
 .tp-find-txt address{font:normal 400 19px/1.45 var(--f-serif)}
 .tp-find-txt p{color:var(--ink-2)}
 .tp-find-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.stars{letter-spacing:.08em;color:#E9B949}
+.tp-rate{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid rgba(243,238,227,.3);background:rgba(14,30,24,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:500 13px/1 var(--f-sans);color:var(--cream)}
+.tp-rate b{font:400 18px/1 var(--f-serif)}
+.tp-rate:hover{border-color:var(--brass)}
+.tp-rate span:last-child{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(243,238,227,.4)}
+.tp-reviews{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;margin-top:clamp(40px,5vw,64px);padding:clamp(24px,3vw,36px) clamp(24px,3vw,40px);background:var(--forest);color:var(--cream)}
+.tp-score{display:flex;align-items:center;gap:22px}
+.tp-score > b{font:300 clamp(3.4rem,6vw,4.6rem)/.9 var(--f-serif)}
+.tp-score .stars{display:block;font-size:20px}
+.tp-score p{margin-top:8px;font-size:14.5px;color:rgba(243,238,227,.8)}
+.tp-score strong{color:var(--cream);font-weight:500}
+.tp-reviews .tp-rv-txt{flex:1 1 280px;max-width:420px;font:italic 400 clamp(1.15rem,1.8vw,1.4rem)/1.4 var(--f-serif);color:rgba(243,238,227,.9)}
+.tp-map{grid-column:1/-1;position:relative;min-width:0;margin-top:calc(clamp(32px,4vw,56px) - clamp(28px,6vw,96px));border:1px solid var(--line);background:var(--stone);height:clamp(320px,38vw,480px)}
+.tp-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.85)}
+@media (max-width:760px){.tp-reviews .btn{width:100%;justify-content:center}}
 .btn-line{border:1px solid var(--forest);color:var(--forest);background:transparent}
 .btn-line:hover{background:var(--forest);color:var(--cream)}
 @media (max-width:860px){.tp-find{grid-template-columns:1fr}}
@@ -947,6 +962,7 @@ p{margin:0}
             <div><dt>Your guide</dt><dd>The owner</dd></div>
             <div><dt>Visit length</dt><dd>1 to 1½ hours</dd></div>
           </dl>
+          <a class="tp-rate" href="https://share.google/5EuJ4kg6EUcbrl4zU" target="_blank" rel="noopener"><b>4.8</b><span class="stars" aria-hidden="true">★★★★★</span><span>140 Google reviews</span></a>
           <div class="tp-ctas">
             <a class="btn btn-brass" href="#book">Book a slot <svg class="i"><use href="#i-arrow"/></svg></a>
             <a class="tlink" href="#visit">See how a visit goes</a>
@@ -1032,13 +1048,23 @@ p{margin:0}
         <a class="btn btn-forest" href="#book" style="align-self:flex-start">Book a slot <svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
       <ul class="why-list">
-          <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span><div><h3>Top rated on Google</h3><p>Trusted and loved by the coffee lovers who have visited us.</p></div></li>
+          <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span><div><h3>Rated 4.8 on Google</h3><p>From 140 reviews by the coffee lovers who have visited us.</p></div></li>
           <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-roast"/></svg></span><div><h3>See the real process</h3><p>Watch the actual roasting and grinding, not just the machines.</p></div></li>
           <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-cups"/></svg></span><div><h3>The purest coffee to taste</h3><p>We serve our own estate coffee for tasting, with nothing added.</p></div></li>
           <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><h3>Convenient time slots</h3><p>Nine slots through the day, so you can visit when it suits you.</p></div></li>
           <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-sunrise"/></svg></span><div><h3>Early morning slots</h3><p>For nature lovers: fresh air, quiet and plantation views from 6 am.</p></div></li>
           <li><span class="xp-ic"><svg aria-hidden="true"><use href="#i-person"/></svg></span><div><h3>Explained by the owner</h3><p>No hired guide. You hear the stories and the know-how from the owner.</p></div></li>
       </ul>
+    </div>
+    <div class="wrap">
+      <div class="tp-reviews">
+        <div class="tp-score">
+          <b>4.8</b>
+          <div><span class="stars" aria-hidden="true">★★★★★</span><p>Rated by <strong>140 visitors</strong> on Google</p></div>
+        </div>
+        <p class="tp-rv-txt">See what visitors say about the plantation walk, the roasting and the coffee.</p>
+        <a class="btn btn-brass" href="https://share.google/5EuJ4kg6EUcbrl4zU" target="_blank" rel="noopener">Read the reviews <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
     </div>
   </section>
 
@@ -1051,10 +1077,11 @@ p{margin:0}
         <address>Bavikatte, Hebballi,<br>Mallenahalli Road,<br>Chikmagalur 577131</address>
         <p>The Hebballi Estate board stands at the gate on Mallenahalli Road. Call us when you are close and we'll guide you in.</p>
         <div class="tp-find-acts">
-          <a class="btn btn-forest" href="https://www.google.com/maps/search/?api=1&amp;query=Hebballi%20Estate%2C%20Mallenahalli%20Road%2C%20Chikmagalur%20577131" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> Get directions</a>
+          <a class="btn btn-forest" href="https://share.google/5EuJ4kg6EUcbrl4zU" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> Get directions</a>
           <a class="btn btn-line" href="tel:+918618491951"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> +91 86184 91951</a>
         </div>
       </div>
+      <div class="tp-map"><iframe src="https://www.google.com/maps?q=Hebballi%20Estate%20(Coffee%20Estate%20Tour)%2C%20Mallenahalli%20Road%2C%20Chikmagalur%20577131&amp;z=14&amp;output=embed" title="Map: Hebballi Estate (Coffee Estate Tour), Chikmagalur" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     </div>
   </section>
 
